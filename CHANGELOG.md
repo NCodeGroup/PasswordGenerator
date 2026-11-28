@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - The project is [project 17267](https://www.bestpractices.dev/projects/17267) at OpenSSF Best Practices, and `README.md` shows its badge.
 - `SECURITY.md`'s Verify a Release section says how to check a release tag's gitsign signature with `gitsign verify-tag`.
 
+### Changed
+
+- Package validation compares each package with the published 2.0.0 package.
+
 ## [2.0.0] - 2026-11-28
 
 ### Added

@@ -174,3 +174,43 @@ List<string> passwords = generator.Take(5).ToList();
 
 Enumerating a generator yields at most `MaxEnumerations` passwords (100 by default), each with the generator's own
 options.
+
+## Options
+
+`PasswordGeneratorOptions` holds the rules. Every setter returns the options, so calls chain.
+
+| Property | Setter | Default | Rule |
+| --- | --- | --- | --- |
+| `MinLength` | `SetMinLength` | `16` | The shortest password. |
+| `MaxLength` | `SetMaxLength` | `64` | The longest password. |
+| `ExactLength` (set only) | `SetExactLength` | none | Sets both length bounds to one value. |
+| `MinLowercaseCharacters` | `SetMinLowercaseCharacters` | `1` | The fewest lowercase characters. |
+| `MinUppercaseCharacters` | `SetMinUppercaseCharacters` | `1` | The fewest uppercase characters. |
+| `MinNumericCharacters` | `SetMinNumericCharacters` | `1` | The fewest numeric characters. |
+| `MinSpecialCharacters` | `SetMinSpecialCharacters` | `1` | The fewest special characters. |
+| `SpecialCharacters` | `SetSpecialCharacters` | listed below | The characters that count as special. |
+| `ExcludedCharacters` | `SetExcludedCharacters` | empty | Characters that never appear in a password. |
+| `MaxConsecutiveIdenticalCharacters` | `SetMaxConsecutiveIdenticalCharacters` | `2` | The longest run of one character. |
+| `MaxAttempts` | `SetMaxAttempts` | `10000` | The tries before the generator gives up. |
+| `MaxEnumerations` | `SetMaxEnumerations` | `100` | The passwords an enumeration yields. |
+
+`SetLengthRange(min, max)` sets both bounds at once. `Reset()` restores the defaults, and `Clone()` copies the options.
+`CharacterSet` is every character that a password can contain. `IsValid(password)` checks a password against the rules,
+and rejects one that holds an excluded character.
+
+### Character sets
+
+The lowercase characters are `a` to `z`, the uppercase characters are `A` to `Z`, and the numeric characters are `0` to
+`9`. The default special characters are these 29:
+
+```text
+!#$%&()*+,-./:;<=>?@[]^_`{|}~
+```
+
+`PasswordGeneratorOptions.AmbiguousCharacters` lists the characters that look alike:
+
+```text
+0O1Il|
+```
+
+A class whose minimum is 0 is left out of `CharacterSet`. Excluded characters are removed from every class.

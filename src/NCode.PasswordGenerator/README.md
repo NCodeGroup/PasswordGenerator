@@ -90,9 +90,8 @@ builder.Services.Configure<PasswordGeneratorOptions>(builder.Configuration.GetSe
 `Configure` with an `IConfiguration` comes from `Microsoft.Extensions.Options.ConfigurationExtensions`, which
 ASP.NET Core and the .NET Generic Host already reference.
 
-The `MinLength` and `MaxLength` setters each reject a value on the wrong side of the other bound's current value
-(`ArgumentOutOfRangeException`), and `MaxLength` starts at 64, so binding a `MinLength` above 64 throws. For such a
-range, call `SetLengthRange(min, max)` in code.
+The `MinLength` and `MaxLength` setters accept any value, so a section can set any range, such as a `MinLength` of 80
+and a `MaxLength` of 100, whatever the order of its keys. `AddPasswordGenerator` checks the pair when the host starts.
 
 ## Generating passwords
 
@@ -221,19 +220,19 @@ A class whose minimum is 0 is left out of `CharacterSet`. Excluded characters ar
 
 - every minimum count is 0;
 - `MinLength` is below 1;
+- `MinLength` is greater than `MaxLength`;
 - the minimum counts add up to more than `MaxLength`;
 - `MaxAttempts` or `MaxConsecutiveIdenticalCharacters` is below 1;
 - a class has a minimum above 0 and no character is left after the exclusions.
 
-The setters and the estimate throw `ArgumentOutOfRangeException` when:
+`SetLengthRange` and `EstimateEntropyBits` throw `ArgumentOutOfRangeException` when:
 
-- `MinLength` is set above `MaxLength`;
-- `MaxLength` is set below `MinLength`;
 - `SetLengthRange` gets a minimum above its maximum;
 - `EstimateEntropyBits` gets a negative length.
 
 `Generate` and `GeneratePinned` throw `InvalidOperationException` when:
 
+- `MinLength` is greater than `MaxLength`;
 - the length is outside the range from `MinLength` to `MaxLength`, or is 0 or less;
 - every minimum count is 0;
 - the minimum counts don't fit the length;

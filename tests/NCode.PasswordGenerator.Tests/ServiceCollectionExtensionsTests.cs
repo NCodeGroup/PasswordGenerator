@@ -100,5 +100,18 @@ public class ServiceCollectionExtensionsTests : BaseTests
         Assert.Equal(100, options.MaxLength);
     }
 
+    [Fact]
+    public async Task AddPasswordGenerator_WhenBoundMinLengthAboveBoundMaxLength_ThenStartupValidationThrows()
+    {
+        const string expected = "MinLength is 80, more than MaxLength (70).";
+        await using var provider = BuildBoundProvider("80", "70");
+        var startupValidator = provider.GetRequiredService<IAsyncStartupValidator>();
+
+        var exception = await Assert.ThrowsAsync<OptionsValidationException>(
+            () => startupValidator.ValidateAsync(CancellationToken.None));
+
+        Assert.Contains(expected, exception.Failures);
+    }
+
     #endregion
 }

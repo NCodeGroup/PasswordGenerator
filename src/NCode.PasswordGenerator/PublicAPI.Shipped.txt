@@ -1,4 +1,5 @@
 #nullable enable
+const NCode.PasswordGenerator.PasswordGeneratorOptions.AmbiguousCharacters = "0O1Il|" -> string!
 NCode.PasswordGenerator.IPasswordGenerator
 NCode.PasswordGenerator.IPasswordGenerator.Generate() -> string!
 NCode.PasswordGenerator.IPasswordGenerator.Generate(NCode.PasswordGenerator.PasswordGeneratorOptions! options, System.Span<char> password) -> void
@@ -6,12 +7,18 @@ NCode.PasswordGenerator.IPasswordGenerator.Generate(NCode.PasswordGenerator.Pass
 NCode.PasswordGenerator.IPasswordGenerator.Generate(System.Action<NCode.PasswordGenerator.PasswordGeneratorOptions!>! optionsConfigurator, System.Span<char> password) -> void
 NCode.PasswordGenerator.IPasswordGenerator.Generate(System.Action<NCode.PasswordGenerator.PasswordGeneratorOptions!>! optionsConfigurator) -> string!
 NCode.PasswordGenerator.IPasswordGenerator.Generate(System.Span<char> password) -> void
+NCode.PasswordGenerator.IPasswordGenerator.GeneratePinned() -> System.Buffers.IMemoryOwner<char>!
+NCode.PasswordGenerator.IPasswordGenerator.GeneratePinned(NCode.PasswordGenerator.PasswordGeneratorOptions! options) -> System.Buffers.IMemoryOwner<char>!
+NCode.PasswordGenerator.IPasswordGenerator.GeneratePinned(System.Action<NCode.PasswordGenerator.PasswordGeneratorOptions!>! optionsConfigurator) -> System.Buffers.IMemoryOwner<char>!
 NCode.PasswordGenerator.PasswordGenerator
 NCode.PasswordGenerator.PasswordGenerator.Generate() -> string!
 NCode.PasswordGenerator.PasswordGenerator.Generate(NCode.PasswordGenerator.PasswordGeneratorOptions! options, System.Span<char> password) -> void
 NCode.PasswordGenerator.PasswordGenerator.Generate(System.Action<NCode.PasswordGenerator.PasswordGeneratorOptions!>! optionsConfigurator, System.Span<char> password) -> void
 NCode.PasswordGenerator.PasswordGenerator.Generate(System.Action<NCode.PasswordGenerator.PasswordGeneratorOptions!>! optionsConfigurator) -> string!
 NCode.PasswordGenerator.PasswordGenerator.Generate(System.Span<char> password) -> void
+NCode.PasswordGenerator.PasswordGenerator.GeneratePinned() -> System.Buffers.IMemoryOwner<char>!
+NCode.PasswordGenerator.PasswordGenerator.GeneratePinned(NCode.PasswordGenerator.PasswordGeneratorOptions! options) -> System.Buffers.IMemoryOwner<char>!
+NCode.PasswordGenerator.PasswordGenerator.GeneratePinned(System.Action<NCode.PasswordGenerator.PasswordGeneratorOptions!>! optionsConfigurator) -> System.Buffers.IMemoryOwner<char>!
 NCode.PasswordGenerator.PasswordGenerator.GetEnumerator() -> System.Collections.Generic.IEnumerator<string!>!
 NCode.PasswordGenerator.PasswordGenerator.PasswordGenerator() -> void
 NCode.PasswordGenerator.PasswordGenerator.PasswordGenerator(Microsoft.Extensions.Options.IOptions<NCode.PasswordGenerator.PasswordGeneratorOptions!>! optionsAccessor) -> void
@@ -19,7 +26,10 @@ NCode.PasswordGenerator.PasswordGenerator.PasswordGenerator(NCode.PasswordGenera
 NCode.PasswordGenerator.PasswordGeneratorOptions
 NCode.PasswordGenerator.PasswordGeneratorOptions.CharacterSet.get -> string!
 NCode.PasswordGenerator.PasswordGeneratorOptions.Clone() -> NCode.PasswordGenerator.PasswordGeneratorOptions!
+NCode.PasswordGenerator.PasswordGeneratorOptions.EstimateEntropyBits(int length) -> double
 NCode.PasswordGenerator.PasswordGeneratorOptions.ExactLength.set -> void
+NCode.PasswordGenerator.PasswordGeneratorOptions.ExcludedCharacters.get -> string!
+NCode.PasswordGenerator.PasswordGeneratorOptions.ExcludedCharacters.set -> void
 NCode.PasswordGenerator.PasswordGeneratorOptions.IsValid(System.ReadOnlySpan<char> password) -> bool
 NCode.PasswordGenerator.PasswordGeneratorOptions.MaxAttempts.get -> int
 NCode.PasswordGenerator.PasswordGeneratorOptions.MaxAttempts.set -> void
@@ -42,6 +52,7 @@ NCode.PasswordGenerator.PasswordGeneratorOptions.MinUppercaseCharacters.set -> v
 NCode.PasswordGenerator.PasswordGeneratorOptions.PasswordGeneratorOptions() -> void
 NCode.PasswordGenerator.PasswordGeneratorOptions.Reset() -> NCode.PasswordGenerator.PasswordGeneratorOptions!
 NCode.PasswordGenerator.PasswordGeneratorOptions.SetExactLength(int value) -> NCode.PasswordGenerator.PasswordGeneratorOptions!
+NCode.PasswordGenerator.PasswordGeneratorOptions.SetExcludedCharacters(string! value) -> NCode.PasswordGenerator.PasswordGeneratorOptions!
 NCode.PasswordGenerator.PasswordGeneratorOptions.SetLengthRange(int minLength, int maxLength) -> NCode.PasswordGenerator.PasswordGeneratorOptions!
 NCode.PasswordGenerator.PasswordGeneratorOptions.SetMaxAttempts(int value) -> NCode.PasswordGenerator.PasswordGeneratorOptions!
 NCode.PasswordGenerator.PasswordGeneratorOptions.SetMaxConsecutiveIdenticalCharacters(int value) -> NCode.PasswordGenerator.PasswordGeneratorOptions!

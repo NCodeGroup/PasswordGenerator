@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-28
+
 ### Added
 
 - Public API tracking with `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt`; the public API of v1.0.1 is recorded as shipped and is unchanged.
@@ -29,9 +31,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - Each release is tagged, published as a GitHub release and pushed to nuget.org as its pull request merges into `main`: `AGENTS.md`'s Landing section sets `release: tag+release`, so `.github/workflows/tag-release.yml` tags the version of the changelog's newest section and starts `.github/workflows/publish.yml`.
 - Every C# file starts with the two-line SPDX header, `// Copyright © NCode Group` and `// SPDX-License-Identifier: Apache-2.0`, and the Rider settings generate it. ([#38](https://github.com/NCodeGroup/PasswordGenerator/issues/38))
 - The solution is `NCode.PasswordGenerator.slnx`, the build settings the project template already makes are no longer repeated, and no file starts with a UTF-8 byte order mark; the package's contents, Source Link and symbols are unchanged. ([#30](https://github.com/NCodeGroup/PasswordGenerator/issues/30))
-- **Breaking:** `AddPasswordGenerator` validates the options when the host starts, and when `IOptions<PasswordGeneratorOptions>` is first read, and throws `OptionsValidationException` naming each problem for options that can't generate a password: every minimum count at zero, `MinLength` below 1, minimum counts that add up to more than `MaxLength`, `MaxAttempts` or `MaxConsecutiveIdenticalCharacters` below 1, or a character class with a minimum above zero and no character left to choose from. Fix the options it names; such a host otherwise failed when it generated a password. ([ADR-1002](docs/decisions/1002-password-generator-options-are-validated-when-the-host-starts.md))
-- **Breaking:** `PasswordGeneratorOptions.SetLengthRange` throws `ArgumentOutOfRangeException` for `minLength`, with the message "minLength cannot be greater than maxLength.", when `minLength` is greater than `maxLength`, instead of an `InvalidOperationException` with no message, matching the `MinLength` and `MaxLength` setters; code that catches `InvalidOperationException` from it must catch `ArgumentOutOfRangeException` instead. ([#46](https://github.com/NCodeGroup/PasswordGenerator/issues/46), [ADR-1003](docs/decisions/1003-options-reject-an-out-of-range-value-with-argument-out-of-range-exception.md))
+- **Breaking:** `AddPasswordGenerator` validates the options when the host starts, and when `IOptions<PasswordGeneratorOptions>` is first read, and throws `OptionsValidationException` naming each problem for options that can't generate a password: every minimum count at zero, `MinLength` below 1, `MinLength` above `MaxLength`, minimum counts that add up to more than `MaxLength`, `MaxAttempts` or `MaxConsecutiveIdenticalCharacters` below 1, or a character class with a minimum above zero and no character left to choose from. Fix the options it names; such a host otherwise failed when it generated a password. ([ADR-1002](docs/decisions/1002-password-generator-options-are-validated-when-the-host-starts.md))
+- **Breaking:** `PasswordGeneratorOptions.SetLengthRange` throws `ArgumentOutOfRangeException` for `minLength`, with the message "minLength cannot be greater than maxLength.", when `minLength` is greater than `maxLength`, instead of an `InvalidOperationException` with no message; code that catches `InvalidOperationException` from it must catch `ArgumentOutOfRangeException` instead. ([#46](https://github.com/NCodeGroup/PasswordGenerator/issues/46), [ADR-1003](docs/decisions/1003-options-reject-an-out-of-range-value-with-argument-out-of-range-exception.md))
 - The repository's `README.md` is a landing page: CI, NuGet and OpenSSF Scorecard badges, requirements, installation, a quick start, the repository's layout and how to build from source; it links to the package's readme for the full guide.
+- **Breaking:** The `PasswordGeneratorOptions.MinLength` and `MaxLength` setters accept any value, so binding a configuration section such as `{ "MinLength": 80, "MaxLength": 100 }` sets both bounds instead of throwing `ArgumentOutOfRangeException` while `MaxLength` still holds its default of 64. Options whose `MinLength` is greater than `MaxLength` fail `AddPasswordGenerator`'s validation with `OptionsValidationException`, and `Generate` and `GeneratePinned` throw `InvalidOperationException` ("MinLength cannot be greater than MaxLength.") for them; code that relied on a setter to reject an inverted range calls `SetLengthRange(min, max)`, which still throws `ArgumentOutOfRangeException`. ([#51](https://github.com/NCodeGroup/PasswordGenerator/issues/51), [ADR-1004](docs/decisions/1004-the-length-bounds-are-checked-as-a-pair-not-by-their-setters.md))
 
 ### Removed
 
@@ -58,6 +61,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 - Initial release: `IPasswordGenerator`, its implementation `PasswordGenerator`, `PasswordGeneratorOptions` and the `AddPasswordGenerator` registration, for .NET Standard 2.1.
 
-[Unreleased]: https://github.com/NCodeGroup/PasswordGenerator/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/NCodeGroup/PasswordGenerator/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/NCodeGroup/PasswordGenerator/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/NCodeGroup/PasswordGenerator/releases/tag/v1.0.0

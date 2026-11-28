@@ -55,6 +55,19 @@ public class PasswordGeneratorOptionsValidatorTests : BaseTests
     }
 
     [Fact]
+    public void Validate_WhenMinLengthAboveMaxLength_ThenFails()
+    {
+        const string expected = "MinLength is 80, more than MaxLength (64).";
+        var options = new PasswordGeneratorOptions { MinLength = 80 };
+
+        var result = Validate(options);
+
+        Assert.True(result.Failed);
+        Assert.NotNull(result.Failures);
+        Assert.Contains(expected, result.Failures);
+    }
+
+    [Fact]
     public void Validate_WhenMinimumsExceedMaxLength_ThenFails()
     {
         const string expected = "The minimum character counts add up to 5, more than MaxLength (4).";

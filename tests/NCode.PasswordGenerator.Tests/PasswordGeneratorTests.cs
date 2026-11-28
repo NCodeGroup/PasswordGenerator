@@ -302,6 +302,33 @@ public class PasswordGeneratorTests : BaseTests
     }
 
     [Fact]
+    public void Generate_WhenMinLengthAboveMaxLength_ThenThrows()
+    {
+        const string expected = "MinLength cannot be greater than MaxLength.";
+        DefaultOptions.MinLength = 10;
+        DefaultOptions.MaxLength = 5;
+
+        var exception = Assert.Throws<InvalidOperationException>(() =>
+            PasswordGenerator.Generate(DefaultOptions));
+
+        Assert.Equal(expected, exception.Message);
+    }
+
+    [Fact]
+    public void Generate_GivenSpan_WhenMinLengthAboveMaxLength_ThenThrows()
+    {
+        const string expected = "MinLength cannot be greater than MaxLength.";
+        DefaultOptions.MinLength = 10;
+        DefaultOptions.MaxLength = 5;
+        var password = new char[8];
+
+        var exception = Assert.Throws<InvalidOperationException>(() =>
+            PasswordGenerator.Generate(DefaultOptions, password));
+
+        Assert.Equal(expected, exception.Message);
+    }
+
+    [Fact]
     public void Generate_GivenSpan_WhenTooManyAttempts_ThenCleared()
     {
         DefaultOptions.MaxAttempts = 3;
@@ -416,6 +443,19 @@ public class PasswordGeneratorTests : BaseTests
             PasswordGenerator.GeneratePinned(DefaultOptions));
 
         Assert.Equal("The requested password length is too small.", exception.Message);
+    }
+
+    [Fact]
+    public void GeneratePinned_WhenMinLengthAboveMaxLength_ThenThrows()
+    {
+        const string expected = "MinLength cannot be greater than MaxLength.";
+        DefaultOptions.MinLength = 10;
+        DefaultOptions.MaxLength = 5;
+
+        var exception = Assert.Throws<InvalidOperationException>(() =>
+            PasswordGenerator.GeneratePinned(DefaultOptions));
+
+        Assert.Equal(expected, exception.Message);
     }
 
     [Fact]

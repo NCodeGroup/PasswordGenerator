@@ -1,6 +1,6 @@
 # 1003. Options reject an out-of-range value with ArgumentOutOfRangeException
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 1004)
 - **Date:** 2026-11-26
 - **Deciders:** NCode Group maintainers
 

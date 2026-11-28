@@ -139,16 +139,14 @@ public class PasswordGeneratorOptions
     /// <summary>
     /// Gets or sets the minimum length for generated passwords.
     /// </summary>
+    /// <remarks>
+    /// Any value is accepted, so the bounds can be set in any order; options whose <see cref="MinLength"/> is greater
+    /// than <see cref="MaxLength"/> can't generate a password.
+    /// </remarks>
     public int MinLength
     {
         get => _minLength;
-        set
-        {
-            if (value > MaxLength)
-                throw new ArgumentOutOfRangeException(nameof(value), value, "MinLength cannot be greater than MaxLength.");
-
-            _minLength = value;
-        }
+        set => _minLength = value;
     }
 
     /// <summary>
@@ -163,16 +161,14 @@ public class PasswordGeneratorOptions
     /// <summary>
     /// Gets or sets the maximum length for generated passwords.
     /// </summary>
+    /// <remarks>
+    /// Any value is accepted, so the bounds can be set in any order; options whose <see cref="MinLength"/> is greater
+    /// than <see cref="MaxLength"/> can't generate a password.
+    /// </remarks>
     public int MaxLength
     {
         get => _maxLength;
-        set
-        {
-            if (value < MinLength)
-                throw new ArgumentOutOfRangeException(nameof(value), value, "MaxLength cannot be less than MinLength.");
-
-            _maxLength = value;
-        }
+        set => _maxLength = value;
     }
 
     /// <summary>
@@ -509,6 +505,9 @@ public class PasswordGeneratorOptions
 
         if (MinLength < 1)
             AddError(errors, $"MinLength must be at least 1, but is {MinLength}.");
+
+        if (MinLength > MaxLength)
+            AddError(errors, $"MinLength is {MinLength}, more than MaxLength ({MaxLength}).");
 
         if (sum > MaxLength)
             AddError(errors, $"The minimum character counts add up to {sum}, more than MaxLength ({MaxLength}).");

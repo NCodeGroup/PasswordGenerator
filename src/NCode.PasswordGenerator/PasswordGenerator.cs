@@ -114,6 +114,11 @@ public class PasswordGenerator : IPasswordGenerator
     private const string LengthTooSmallMessage = "The requested password length is too small.";
 
     /// <summary>
+    /// The message of the <see cref="InvalidOperationException"/> thrown when the minimum length is greater than the maximum length.
+    /// </summary>
+    private const string LengthRangeInvertedMessage = "MinLength cannot be greater than MaxLength.";
+
+    /// <summary>
     /// Gets a singleton instance for <see cref="IPasswordGenerator"/> that uses the default options.
     /// </summary>
     public static IPasswordGenerator Default { get; } = new PasswordGenerator();
@@ -201,6 +206,8 @@ public class PasswordGenerator : IPasswordGenerator
     /// <inheritdoc />
     public void Generate(PasswordGeneratorOptions options, Span<char> password)
     {
+        ThrowIfLengthRangeInverted(options);
+
         if (password.Length < options.MinLength)
             throw new InvalidOperationException(LengthTooSmallMessage);
 
@@ -245,14 +252,30 @@ public class PasswordGenerator : IPasswordGenerator
         });
 
     /// <summary>
+    /// Throws <see cref="InvalidOperationException"/> when <paramref name="options"/> set a minimum length greater
+    /// than the maximum length.
+    /// </summary>
+    /// <param name="options">The <see cref="PasswordGeneratorOptions"/> that set the length range.</param>
+    /// <exception cref="InvalidOperationException">The minimum length is greater than the maximum length.</exception>
+    private static void ThrowIfLengthRangeInverted(PasswordGeneratorOptions options)
+    {
+        if (options.MinLength > options.MaxLength)
+            throw new InvalidOperationException(LengthRangeInvertedMessage);
+    }
+
+    /// <summary>
     /// Picks the length of the next password: the minimum length when the minimum and maximum lengths are equal,
     /// and otherwise a random length from the minimum to the maximum, both included.
     /// </summary>
     /// <param name="options">The <see cref="PasswordGeneratorOptions"/> that set the length range.</param>
     /// <returns>The length to generate.</returns>
-    /// <exception cref="InvalidOperationException">The chosen length is zero or less.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// The minimum length is greater than the maximum length, or the chosen length is zero or less.
+    /// </exception>
     internal int GetLength(PasswordGeneratorOptions options)
     {
+        ThrowIfLengthRangeInverted(options);
+
         var length = options.MinLength == options.MaxLength
             ? options.MinLength
             : GetRandomInt32(options.MinLength, options.MaxLength + 1);

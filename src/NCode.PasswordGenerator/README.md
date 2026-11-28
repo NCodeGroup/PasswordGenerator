@@ -93,3 +93,84 @@ ASP.NET Core and the .NET Generic Host already reference.
 The `MinLength` and `MaxLength` setters each reject a value on the wrong side of the other bound's current value
 (`ArgumentOutOfRangeException`), and `MaxLength` starts at 64, so binding a `MinLength` above 64 throws. For such a
 range, call `SetLengthRange(min, max)` in code.
+
+## Generating passwords
+
+A generator is safe to share across threads. Don't change an options instance while a generator uses it.
+
+The samples below use a `generator` variable of type `IPasswordGenerator`, such as `PasswordGenerator.Default` or an
+instance from dependency injection.
+
+### Strings
+
+`Generate()` uses the generator's own options. The length of the string is drawn at random from `MinLength` to
+`MaxLength`, both included:
+
+```csharp
+string password = generator.Generate();
+```
+
+To change the rules for one call, pass a callback. The callback applies to a copy of the generator's options, so the
+generator's own options stay unchanged:
+
+```csharp
+string password = generator.Generate(options => options.SetExactLength(32));
+```
+
+You can also pass a `PasswordGeneratorOptions` instance:
+
+```csharp
+var options = new PasswordGeneratorOptions()
+    .SetExactLength(24)
+    .SetMinNumericCharacters(3);
+
+string password = generator.Generate(options);
+```
+
+Without dependency injection, `new PasswordGenerator(options)` makes a generator whose own options are `options`:
+
+```csharp
+var generator = new PasswordGenerator(options);
+```
+
+### Into a span
+
+To keep a password out of a `string`, generate it into your own `Span<char>`:
+
+```csharp
+Span<char> buffer = stackalloc char[20];
+generator.Generate(buffer);
+```
+
+The password fills the whole span. The length of the span is the length of the password, and it must be from `MinLength`
+to `MaxLength`, or the method throws `InvalidOperationException`. When no valid password is found, the method clears
+the span before it throws.
+
+### Pinned buffers
+
+`GeneratePinned()` returns the password in a buffer that you dispose when you finish with it:
+
+```csharp
+using System.Buffers;
+
+using IMemoryOwner<char> owner = generator.GeneratePinned();
+ReadOnlySpan<char> password = owner.Memory.Span;
+```
+
+The buffer is on the pinned object heap, so the garbage collector never copies it, and disposing the owner zeroes it.
+`Memory` throws `ObjectDisposedException` after you dispose the owner. The overloads take nothing, a callback, or
+options, like `Generate`. An `IPasswordGenerator` that is implemented outside the library throws
+`NotSupportedException` from them unless it overrides them.
+
+### Many passwords
+
+A generator is also an `IEnumerable<string>`, so you can use LINQ to take several passwords:
+
+```csharp
+using System.Linq;
+
+List<string> passwords = generator.Take(5).ToList();
+```
+
+Enumerating a generator yields at most `MaxEnumerations` passwords (100 by default), each with the generator's own
+options.

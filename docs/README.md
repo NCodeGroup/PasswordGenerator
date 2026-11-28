@@ -8,7 +8,7 @@ offers. Every document in `docs/` has a line here.
 - [architecture.md](architecture.md) and [assurance-case.md](assurance-case.md): the components and the rules the design
   keeps, and why the design meets its security requirements.
 - [best-practices-badge.md](best-practices-badge.md): where the repository meets each OpenSSF Best Practices criterion,
-  for registering at bestpractices.dev.
+  for answering them at bestpractices.dev, where the project is number 17267.
 - [best-practices-criteria.md](best-practices-criteria.md): every OpenSSF Best Practices criterion of the three levels,
   with the answer to expect, its evidence and the prompt that registers the project; the template owns it.
 - [decisions/](decisions/README.md): architecture decision records, one short file per decision, with the project

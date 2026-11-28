@@ -402,6 +402,49 @@ public class PasswordGeneratorTests : BaseTests
         Assert.Equal(count, passwords.Count);
     }
 
+    [Fact]
+    public void Enumerate_GivenNonGenericEnumerable_ThenMaxEnumerations()
+    {
+        const int count = 3;
+        DefaultOptions.MaxEnumerations = count;
+
+        var passwords = ((IEnumerable)PasswordGenerator).Cast<string>().ToList();
+
+        Assert.Equal(count, passwords.Count);
+    }
+
+    [Fact]
+    public void Generate_GivenConfigurator_ThenConfiguredLength()
+    {
+        var password = PasswordGenerator.Generate(options => options.SetExactLength(8));
+
+        Assert.Equal(8, password.Length);
+    }
+
+    [Fact]
+    public void Generate_GivenSpan_ThenUsesDefaultOptions()
+    {
+        DefaultOptions.SetExactLength(8);
+        var password = new char[8];
+
+        PasswordGenerator.Generate(password);
+
+        var isValid = DefaultOptions.IsValid(password);
+        Assert.True(isValid);
+    }
+
+    [Fact]
+    public void Generate_GivenConfiguratorAndSpan_ThenUsesConfiguredOptions()
+    {
+        var expected = new PasswordGeneratorOptions().SetExactLength(8);
+        var password = new char[8];
+
+        PasswordGenerator.Generate(options => options.SetExactLength(8), password);
+
+        var isValid = expected.IsValid(password);
+        Assert.True(isValid);
+    }
+
     #region GeneratePinned Tests
 
     [Fact]

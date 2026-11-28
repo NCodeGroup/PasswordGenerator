@@ -86,7 +86,8 @@ privilege and open design."
   `IsValid` (`PasswordGeneratorOptionsTests`), that `Generate` and `GeneratePinned` meet the options and throw when
   they can't be met or `MaxAttempts` runs out, that enumerating yields `MaxEnumerations` passwords
   (`PasswordGeneratorTests`), and that a pinned buffer is zeroed when disposed (`PinnedPasswordBufferTests`).
-  Coverage isn't measured.
+  `dotnet test --collect "XPlat Code Coverage"` measures the statement and branch coverage, and
+  `./.template/Test-Coverage.ps1` checks it against 90% of statements and 80% of branches; CI doesn't gate on it.
 - **Gate:** `./build/dod.ps1` builds in Release with warnings as errors
   ([ADR-0100](decisions/project-template/0100-warnings-are-errors-in-every-project.md)), runs the analyzers and the
   banned-API list in `build/BannedSymbols.txt`

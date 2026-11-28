@@ -214,3 +214,59 @@ The lowercase characters are `a` to `z`, the uppercase characters are `A` to `Z`
 ```
 
 A class whose minimum is 0 is left out of `CharacterSet`. Excluded characters are removed from every class.
+
+## Validation and errors
+
+`AddPasswordGenerator` rejects options with `OptionsValidationException` when:
+
+- every minimum count is 0;
+- `MinLength` is below 1;
+- the minimum counts add up to more than `MaxLength`;
+- `MaxAttempts` or `MaxConsecutiveIdenticalCharacters` is below 1;
+- a class has a minimum above 0 and no character is left after the exclusions.
+
+The setters and the estimate throw `ArgumentOutOfRangeException` when:
+
+- `MinLength` is set above `MaxLength`;
+- `MaxLength` is set below `MinLength`;
+- `SetLengthRange` gets a minimum above its maximum;
+- `EstimateEntropyBits` gets a negative length.
+
+`Generate` and `GeneratePinned` throw `InvalidOperationException` when:
+
+- the length is outside the range from `MinLength` to `MaxLength`, or is 0 or less;
+- every minimum count is 0;
+- the minimum counts don't fit the length;
+- no valid password is found in `MaxAttempts` tries (the message is "Too many attempts.").
+
+They throw `ArgumentException` when a class with a minimum above 0 has no character left. This happens only for options
+that `AddPasswordGenerator` didn't validate.
+
+## Password strength
+
+`EstimateEntropyBits(length)` returns the length times the base 2 logarithm of the number of distinct characters in
+`CharacterSet`. The result is an upper bound, because the minimum counts and the limit on identical characters in a row
+narrow the choices.
+
+```csharp
+double defaults = new PasswordGeneratorOptions().EstimateEntropyBits(16);
+// about 104 bits: 16 characters from a set of 91
+
+double unambiguous = new PasswordGeneratorOptions()
+    .SetExcludedCharacters(PasswordGeneratorOptions.AmbiguousCharacters)
+    .EstimateEntropyBits(16);
+// about 103 bits: 16 characters from a set of 85
+```
+
+## Learn more
+
+- [Repository](https://github.com/NCodeGroup/PasswordGenerator)
+- [Changelog](https://github.com/NCodeGroup/PasswordGenerator/blob/main/CHANGELOG.md)
+- [Issues and questions](https://github.com/NCodeGroup/PasswordGenerator/issues)
+- [Report a vulnerability privately](https://github.com/NCodeGroup/PasswordGenerator/blob/main/SECURITY.md)
+- [Contributing](https://github.com/NCodeGroup/PasswordGenerator/blob/main/CONTRIBUTING.md)
+
+## License
+
+NCode.PasswordGenerator is licensed under the
+[Apache License 2.0](https://github.com/NCodeGroup/PasswordGenerator/blob/main/LICENSE.txt).

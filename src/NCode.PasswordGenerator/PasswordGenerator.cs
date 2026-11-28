@@ -269,7 +269,9 @@ public class PasswordGenerator : IPasswordGenerator
     /// </summary>
     /// <param name="options">The <see cref="PasswordGeneratorOptions"/> that set the length range.</param>
     /// <returns>The length to generate.</returns>
-    /// <exception cref="InvalidOperationException">The minimum length is greater than the maximum length, or the chosen length is zero or less.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// The minimum length is greater than the maximum length, or the chosen length is zero or less.
+    /// </exception>
     internal int GetLength(PasswordGeneratorOptions options)
     {
         ThrowIfLengthRangeInverted(options);

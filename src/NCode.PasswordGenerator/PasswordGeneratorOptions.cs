@@ -139,7 +139,10 @@ public class PasswordGeneratorOptions
     /// <summary>
     /// Gets or sets the minimum length for generated passwords.
     /// </summary>
-    /// <remarks>Any value is accepted, so the bounds can be set in any order; options whose <see cref="MinLength"/> is greater than <see cref="MaxLength"/> can't generate a password.</remarks>
+    /// <remarks>
+    /// Any value is accepted, so the bounds can be set in any order; options whose <see cref="MinLength"/> is greater
+    /// than <see cref="MaxLength"/> can't generate a password.
+    /// </remarks>
     public int MinLength
     {
         get => _minLength;
@@ -158,7 +161,10 @@ public class PasswordGeneratorOptions
     /// <summary>
     /// Gets or sets the maximum length for generated passwords.
     /// </summary>
-    /// <remarks>Any value is accepted, so the bounds can be set in any order; options whose <see cref="MinLength"/> is greater than <see cref="MaxLength"/> can't generate a password.</remarks>
+    /// <remarks>
+    /// Any value is accepted, so the bounds can be set in any order; options whose <see cref="MinLength"/> is greater
+    /// than <see cref="MaxLength"/> can't generate a password.
+    /// </remarks>
     public int MaxLength
     {
         get => _maxLength;

@@ -5,15 +5,15 @@ The unit tests for [NCode.PasswordGenerator](../../src/NCode.PasswordGenerator/R
 
 ## What it covers
 
-| File                                        | Covers                                                                    |
-|---------------------------------------------|---------------------------------------------------------------------------|
-| `PasswordGeneratorTests.cs`                 | Generation, lengths, retries and errors                                   |
+| File                                        | Covers                                                                           |
+|---------------------------------------------|----------------------------------------------------------------------------------|
+| `PasswordGeneratorTests.cs`                 | Generation, lengths, retries and errors                                          |
 | `PasswordGeneratorOptionsTests.cs`          | Options, setters, `IsValid`, `CharacterSet`, exclusions and the entropy estimate |
-| `PasswordGeneratorOptionsValidatorTests.cs` | The validation rules                                                      |
-| `PinnedPasswordBufferTests.cs`              | The pinned buffer and its zeroing                                         |
-| `ServiceCollectionExtensionsTests.cs`       | `AddPasswordGenerator` registration and startup validation                |
-| `BaseTests.cs`                              | The base class that the other test classes inherit                        |
-| `Usings.cs`                                 | Global usings for `Xunit` and `Moq`                                       |
+| `PasswordGeneratorOptionsValidatorTests.cs` | The validation rules                                                             |
+| `PinnedPasswordBufferTests.cs`              | The pinned buffer and its zeroing                                                |
+| `ServiceCollectionExtensionsTests.cs`       | `AddPasswordGenerator` registration and startup validation                       |
+| `BaseTests.cs`                              | The base class that the other test classes inherit                               |
+| `Usings.cs`                                 | Global usings for `Xunit` and `Moq`                                              |
 
 ## Running the tests
 

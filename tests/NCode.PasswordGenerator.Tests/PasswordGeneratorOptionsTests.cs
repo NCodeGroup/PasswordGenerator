@@ -400,4 +400,116 @@ public class PasswordGeneratorOptionsTests : BaseTests
 
         Assert.Throws<ArgumentOutOfRangeException>(() => options.EstimateEntropyBits(-1));
     }
+
+    [Fact]
+    public void SetMaxEnumerations_GivenValue_ThenSetsAndReturnsSameInstance()
+    {
+        var options = new PasswordGeneratorOptions();
+
+        var result = options.SetMaxEnumerations(7);
+
+        Assert.Same(options, result);
+        Assert.Equal(7, options.MaxEnumerations);
+    }
+
+    [Fact]
+    public void SetMaxAttempts_GivenValue_ThenSetsAndReturnsSameInstance()
+    {
+        var options = new PasswordGeneratorOptions();
+
+        var result = options.SetMaxAttempts(7);
+
+        Assert.Same(options, result);
+        Assert.Equal(7, options.MaxAttempts);
+    }
+
+    [Fact]
+    public void SetMinLength_GivenValue_ThenSetsAndReturnsSameInstance()
+    {
+        var options = new PasswordGeneratorOptions();
+
+        var result = options.SetMinLength(7);
+
+        Assert.Same(options, result);
+        Assert.Equal(7, options.MinLength);
+        Assert.Equal(64, options.MaxLength);
+    }
+
+    [Fact]
+    public void SetMaxLength_GivenValue_ThenSetsAndReturnsSameInstance()
+    {
+        var options = new PasswordGeneratorOptions();
+
+        var result = options.SetMaxLength(70);
+
+        Assert.Same(options, result);
+        Assert.Equal(16, options.MinLength);
+        Assert.Equal(70, options.MaxLength);
+    }
+
+    [Fact]
+    public void SetMaxConsecutiveIdenticalCharacters_GivenValue_ThenSetsAndReturnsSameInstance()
+    {
+        var options = new PasswordGeneratorOptions();
+
+        var result = options.SetMaxConsecutiveIdenticalCharacters(7);
+
+        Assert.Same(options, result);
+        Assert.Equal(7, options.MaxConsecutiveIdenticalCharacters);
+    }
+
+    [Fact]
+    public void SetMinLowercaseCharacters_GivenValue_ThenSetsAndReturnsSameInstance()
+    {
+        var options = new PasswordGeneratorOptions();
+
+        var result = options.SetMinLowercaseCharacters(7);
+
+        Assert.Same(options, result);
+        Assert.Equal(7, options.MinLowercaseCharacters);
+    }
+
+    [Fact]
+    public void SetMinUppercaseCharacters_GivenValue_ThenSetsAndReturnsSameInstance()
+    {
+        var options = new PasswordGeneratorOptions();
+
+        var result = options.SetMinUppercaseCharacters(7);
+
+        Assert.Same(options, result);
+        Assert.Equal(7, options.MinUppercaseCharacters);
+    }
+
+    [Fact]
+    public void SetMinNumericCharacters_GivenValue_ThenSetsAndReturnsSameInstance()
+    {
+        var options = new PasswordGeneratorOptions();
+
+        var result = options.SetMinNumericCharacters(7);
+
+        Assert.Same(options, result);
+        Assert.Equal(7, options.MinNumericCharacters);
+    }
+
+    [Fact]
+    public void SetMinSpecialCharacters_GivenValue_ThenSetsAndReturnsSameInstance()
+    {
+        var options = new PasswordGeneratorOptions();
+
+        var result = options.SetMinSpecialCharacters(7);
+
+        Assert.Same(options, result);
+        Assert.Equal(7, options.MinSpecialCharacters);
+    }
+
+    [Fact]
+    public void SetSpecialCharacters_GivenValue_ThenSetsAndReturnsSameInstance()
+    {
+        var options = new PasswordGeneratorOptions();
+
+        var result = options.SetSpecialCharacters("!?");
+
+        Assert.Same(options, result);
+        Assert.Equal("!?", options.SpecialCharacters);
+    }
 }

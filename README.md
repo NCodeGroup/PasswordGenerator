@@ -1,101 +1,70 @@
-[DI]: https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection
-[.NET Standard 2.1]: https://learn.microsoft.com/en-us/dotnet/standard/net-standard?tabs=net-standard-2-1
-[.NET 10]: https://learn.microsoft.com/dotnet/core/whats-new/dotnet-10/overview
+# NCode.PasswordGenerator
 
-![ci](https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml/badge.svg)](https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml)
+[![NuGet](https://img.shields.io/nuget/v/NCode.PasswordGenerator)](https://www.nuget.org/packages/NCode.PasswordGenerator)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NCodeGroup/PasswordGenerator/badge)](https://scorecard.dev/viewer/?uri=github.com/NCodeGroup/PasswordGenerator)
 
-# Overview
-This [DI] friendly library provides the ability to generate strong cryptographically random passwords that meet the OWASP requirements (length, lower case, upper case, numeric, and special characters).
+NCode.PasswordGenerator is a .NET library that generates cryptographically random passwords that meet configurable
+rules. You can use it with dependency injection or on its own.
 
-# Requirements
-- [.NET 10] or later. Version 1.x of the package targets [.NET Standard 2.1], for apps on older runtimes.
+## Requirements
 
-# Usage
+.NET 10 or later. The package targets `net10.0`. Version 1.x targets .NET Standard 2.1, for apps on older runtimes.
+
+## Installation
+
+```shell
+dotnet add package NCode.PasswordGenerator
+```
+
+## Quick start
+
+With dependency injection, register the generator and take `IPasswordGenerator` in a constructor:
+
 ```csharp
-void ConfigureServices(IServiceCollection services)
+using NCode.PasswordGenerator;
+
+builder.Services.AddPasswordGenerator();
+
+public class AccountService(IPasswordGenerator passwordGenerator)
 {
-    services.AddPasswordGenerator();
-
-    // or configure options...
-    services.AddPasswordGenerator(options => options
-        // values shown here are the defaults
-        .SetMaxEnumerations(100)
-        .SetMaxAttempts(10000)
-        .SetLengthRange(16, 64)
-        .SetMaxConsecutiveIdenticalCharacters(2)
-        .SetMinLowercaseCharacters(1)
-        .SetMinUppercaseCharacters(1)
-        .SetMinNumericCharacters(1)
-        .SetMinSpecialCharacters(1)
-        .SetSpecialCharacters("!#$%&()*+,-./:;<=>?@[]^_`{|}~")
-        .SetExcludedCharacters("")
-    );
-    // invalid options stop the host when it starts
-
-    // or configure from appsettings...
-    services.Configure<PasswordGeneratorOptions>(
-        configuration.GetSection("PasswordGenerator"));
-}
-
-void SimpleUsage(IPasswordGenerator generator)
-{
-    var password = generator.Generate();
-}
-
-void UsageWithSpan(IPasswordGenerator generator)
-{
-    Span<char> password = stackalloc char[16];
-    generator.Generate(password);
-}
-
-void UsageWithPinnedBuffer(IPasswordGenerator generator)
-{
-    // pinned so the GC never copies it, and zeroed when disposed
-    using var password = generator.GeneratePinned();
-    var span = password.Memory.Span;
-}
-
-void UsageWithoutAmbiguousCharacters(IPasswordGenerator generator)
-{
-    // leaves out look-alike characters such as 0, O, 1, I and l
-    var password = generator.Generate(options =>
-        options.SetExcludedCharacters(PasswordGeneratorOptions.AmbiguousCharacters));
-}
-
-void UsageWithEntropyEstimate()
-{
-    var bits = new PasswordGeneratorOptions().EstimateEntropyBits(16); // about 104 bits
-}
-
-void UsageWithCustomOptions(IPasswordGenerator generator)
-{
-    var options = new PasswordGeneratorOptions
-    {
-        // ...
-    };
-    var password = generator.Generate(options);
-}
-
-void UsageWithOptionsConfigurator(IPasswordGenerator generator)
-{
-    var password = generator.Generate(options =>
-    {
-        // ...
-    });
-}
-
-void UsageWithEnumerable(IPasswordGenerator generator)
-{
-    // enumerating yields MaxEnumerations passwords, 100 by default
-    var passwords = generator.Take(5);
-}
-
-void UsageWithoutDI()
-{
-    // all other variants (span, options, enumerable, etc) are available
-    var password = PasswordGenerator.Default.Generate();
+    public string CreateTemporaryPassword() => passwordGenerator.Generate();
 }
 ```
+
+Without dependency injection, use the default generator:
+
+```csharp
+using NCode.PasswordGenerator;
+
+string password = PasswordGenerator.Default.Generate();
+```
+
+## Documentation
+
+The [package README](src/NCode.PasswordGenerator/README.md) is the full guide: the options and their defaults,
+binding from configuration, spans, pinned buffers, errors and entropy. It is also the page that nuget.org shows.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `src/NCode.PasswordGenerator/` | The library and its package. |
+| `tests/NCode.PasswordGenerator.Tests/` | The unit tests. See its [README](tests/NCode.PasswordGenerator.Tests/README.md). |
+| `docs/` | The architecture, the assurance case and the decision records. See its [README](docs/README.md). |
+| `build/` | The Definition of Done script and the build helpers. |
+
+## Building from source
+
+From the repository root, in PowerShell 7:
+
+```shell
+dotnet build
+dotnet test
+./build/dod.ps1
+```
+
+[CONTRIBUTING.md](CONTRIBUTING.md) lists the prerequisites and describes the workflow.
 
 ## Project
 

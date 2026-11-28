@@ -6,33 +6,21 @@ namespace NCode.PasswordGenerator.Tests;
 public class PasswordGeneratorOptionsTests : BaseTests
 {
     [Fact]
-    public void MinLength_Valid()
+    public void MinLength_WhenSetAboveMaxLength_ThenKeepsValue()
     {
-        var options = new PasswordGeneratorOptions
-        {
-            MinLength = 5,
-            MaxLength = 10
-        };
+        var options = new PasswordGeneratorOptions { MinLength = 80 };
 
-        options.MinLength = options.MaxLength;
-
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
-            options.MinLength = options.MaxLength + 1);
+        Assert.Equal(80, options.MinLength);
+        Assert.Equal(64, options.MaxLength);
     }
 
     [Fact]
-    public void MaxLength_Valid()
+    public void MaxLength_WhenSetBelowMinLength_ThenKeepsValue()
     {
-        var options = new PasswordGeneratorOptions
-        {
-            MinLength = 5,
-            MaxLength = 10
-        };
+        var options = new PasswordGeneratorOptions { MaxLength = 8 };
 
-        options.MaxLength = options.MinLength;
-
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
-            options.MaxLength = options.MinLength - 1);
+        Assert.Equal(16, options.MinLength);
+        Assert.Equal(8, options.MaxLength);
     }
 
     [Fact]

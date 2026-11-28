@@ -1,18 +1,18 @@
 # OpenSSF Best Practices Badge
 
-A maintainer registers NCode.PasswordGenerator at [bestpractices.dev](https://www.bestpractices.dev) and answers the criteria
-there, which is the source of truth; this page doesn't copy the answers. It maps the criteria that need a document to
-the evidence this repository holds, so registering is answering, not researching.
+NCode.PasswordGenerator is [project 17267](https://www.bestpractices.dev/projects/17267) at
+[bestpractices.dev](https://www.bestpractices.dev), where a maintainer answers the criteria; the site is the source of
+truth, and this page doesn't copy the answers. It maps the criteria that need a document to the evidence this
+repository holds, so answering isn't researching.
 [best-practices-criteria.md](best-practices-criteria.md), which the template keeps current, maps every criterion of the
-three levels to the answer to expect and its evidence, and holds the prompt that registers the project.
-
-[//]: # "Maintainers: once registered, name the project's number here and in the badge below, in place of PROJECT_ID."
+three levels to the answer to expect and its evidence, and holds the prompts that answer them.
 
 ## The Badge
 
-```html
-<a href="https://www.bestpractices.dev/projects/PROJECT_ID"><img alt="OpenSSF Best Practices"
-  src="https://www.bestpractices.dev/projects/PROJECT_ID/badge"></a>
+[README.md](../README.md) shows it, as `documentation_achievements` asks:
+
+```markdown
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17267/badge)](https://www.bestpractices.dev/projects/17267)
 ```
 
 OpenSSF Scorecard's CII-Best-Practices check scores the badge level: in progress 2, passing 5, silver 7, gold 10
@@ -30,15 +30,18 @@ The silver criteria that need a document point to these:
 | `documentation_architecture` | [architecture.md](architecture.md) |
 | `documentation_security`, `assurance_case`, `implement_secure_design` | [assurance-case.md](assurance-case.md) |
 | `signed_releases` | [SECURITY.md](../SECURITY.md#verify-a-package) and each GitHub release's `<tag>.intoto.jsonl` |
+| `version_tags_signed` | [SECURITY.md](../SECURITY.md#verify-a-release) |
 | Vulnerability response and credit | [SECURITY.md](../SECURITY.md) |
 | Coding standards and their enforcement | [CONTRIBUTING.md](../CONTRIBUTING.md), `.editorconfig` and the analyzers in `./build/dod.ps1` |
 | Test policy (`test_policy_mandated`) | [CONTRIBUTING.md](../CONTRIBUTING.md), which says that a change that adds or changes behavior adds or updates the automated tests that cover it |
 
 ## Where It Stands
 
-[//]: # "Maintainers: once registered, say which level the site shows and what keeps the next one from being earned, naming the criteria, not a percentage."
+[//]: # "Maintainers: say which level the site shows and what keeps the next one from being earned, naming the criteria, not a percentage."
 
-Not registered yet. With one maintainer, silver stops below 100%: `access_continuity` is a MUST that only a second owner meets.
+The site shows passing. Silver stops at `access_continuity`, a MUST that only a second owner meets. Gold also needs the
+criteria under Needs a Person, and `small_tasks`, which is met while an open issue carries the `good first issue`
+label.
 
 ## Needs a Person
 
@@ -47,8 +50,8 @@ Not registered yet. With one maintainer, silver stops below 100%: `access_contin
 - `bus_factor` (silver SHOULD, gold MUST): a bus factor of 2 or more, which the same second owner gives.
 - `two_person_review` (gold MUST): a second maintainer.
 - `contributors_unassociated` (gold MUST): two significant contributors from different organizations.
-- `require_2FA` (gold MUST) and `secure_2FA` (gold SHOULD): the GitHub organization requires two-factor authentication, with
-  secure methods only, which only an owner can set and confirm.
+- `secure_2FA` (gold SHOULD): the GitHub organization allows only secure two-factor methods, which only an owner can set
+  and confirm. NCodeGroup requires two-factor authentication (`require_2FA`, gold MUST), as its settings show.
 - `security_review` (gold MUST): a security review in the last five years, recorded in
   [assurance-case.md](assurance-case.md#security-reviews).
 - `dco` (silver SHOULD): unmet. The project doesn't ask for `Signed-off-by`

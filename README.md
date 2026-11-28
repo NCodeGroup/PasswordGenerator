@@ -3,6 +3,7 @@
 [![CI](https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml/badge.svg)](https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/NCode.PasswordGenerator)](https://www.nuget.org/packages/NCode.PasswordGenerator)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NCodeGroup/PasswordGenerator/badge)](https://scorecard.dev/viewer/?uri=github.com/NCodeGroup/PasswordGenerator)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17267/badge)](https://www.bestpractices.dev/projects/17267)
 
 NCode.PasswordGenerator is a .NET library that generates cryptographically random passwords that meet configurable
 rules. You can use it with dependency injection or on its own.

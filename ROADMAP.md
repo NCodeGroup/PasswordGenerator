@@ -14,10 +14,11 @@ the maintainers say whether it fits.
 
 [//]: # "Maintainers: list what the project plans to do in the next twelve months, one bullet each."
 
-- **Publishing.** Publish the first release through `.github/workflows/publish.yml`, which pushes to nuget.org through
-  trusted publishing from the protected `nuget` environment; its one-time setup is done
-  ([#40](https://github.com/NCodeGroup/PasswordGenerator/issues/40)). Then revoke any old nuget.org API key that is
-  still active ([#43](https://github.com/NCodeGroup/PasswordGenerator/issues/43)).
+- **Releases.** Publish each release through `.github/workflows/publish.yml`, which pushes to nuget.org through trusted
+  publishing from the protected `nuget` environment, as v2.0.0 was, with signed tags and build provenance.
+- **OpenSSF Best Practices.** Keep the answers of [project 17267](https://www.bestpractices.dev/projects/17267) current,
+  and add property tests ([#55](https://github.com/NCodeGroup/PasswordGenerator/issues/55)). Silver needs a second
+  owner, as [GOVERNANCE.md](GOVERNANCE.md#continuity) says.
 - **Supply chain.** Keep external inputs pinned and current
   ([ADR-0008](docs/decisions/project-template/0008-external-inputs-are-pinned-and-kept-current.md)), and raise the
   OpenSSF Scorecard score where the repository controls it

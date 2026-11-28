@@ -4,7 +4,7 @@
 
 Report a vulnerability in NCode.PasswordGenerator privately. Never put it in a public issue, pull request or discussion: that tells attackers about it before a fix exists.
 
-On the repository's **Security** tab, choose **Report a vulnerability**. The report reaches the maintainers only, and the fix is discussed in a private security advisory until it is released. If the tab has no such button, open an issue that asks for a private contact, and leave out every detail of the vulnerability.
+On the repository's **Security** tab, choose **Report a vulnerability**, or open <https://github.com/NCodeGroup/PasswordGenerator/security/advisories/new>. The report reaches the maintainers only, and the fix is discussed in a private security advisory until it is released. If the tab has no such button, open an issue that asks for a private contact, and leave out every detail of the vulnerability.
 
 Include:
 
@@ -36,6 +36,16 @@ The packages are built in CI from a tagged commit of this repository, determinis
 - Each package's PDB maps every source file to its commit in this repository, and its symbol package (`.snupkg`) is on the nuget.org symbol server. With Source Link and the nuget.org symbol server turned on in your debugger, you step into the exact source a package was built from. NuGet Package Explorer shows whether a package's Source Link and deterministic build are valid.
 - nuget.org signs every package it accepts: `dotnet nuget verify --all <package>.nupkg` checks that signature.
 - Each release carries build provenance: `gh attestation verify <package>.nupkg --repo NCodeGroup/PasswordGenerator` checks that a package was built by this repository's workflows from the tagged commit.
+
+## Verify a Release
+
+Each release tag from v2.0.0 on is signed by `.github/workflows/tag-release.yml` with [gitsign](https://github.com/sigstore/gitsign), Sigstore's keyless signing, so no key is kept anywhere. In a clone with gitsign installed, this checks that the tag was signed by that workflow on `main`:
+
+```shell
+gitsign verify-tag --certificate-identity https://github.com/NCodeGroup/PasswordGenerator/.github/workflows/tag-release.yml@refs/heads/main --certificate-oidc-issuer https://token.actions.githubusercontent.com v2.0.0
+```
+
+GitHub shows such a signature as unverified, because its certificate authority isn't GitHub's; `gitsign verify-tag` is the check that counts. The tags of v1.0.0 and v1.0.1 predate it and are unsigned.
 
 ## Scope
 

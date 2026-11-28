@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-28
+
 ### Added
 
 - Public API tracking with `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt`; the public API of v1.0.1 is recorded as shipped and is unchanged.
@@ -59,6 +61,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 - Initial release: `IPasswordGenerator`, its implementation `PasswordGenerator`, `PasswordGeneratorOptions` and the `AddPasswordGenerator` registration, for .NET Standard 2.1.
 
-[Unreleased]: https://github.com/NCodeGroup/PasswordGenerator/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/NCodeGroup/PasswordGenerator/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/NCodeGroup/PasswordGenerator/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/NCodeGroup/PasswordGenerator/releases/tag/v1.0.0

@@ -206,8 +206,7 @@ public class PasswordGenerator : IPasswordGenerator
     /// <inheritdoc />
     public void Generate(PasswordGeneratorOptions options, Span<char> password)
     {
-        if (options.MinLength > options.MaxLength)
-            throw new InvalidOperationException(LengthRangeInvertedMessage);
+        ThrowIfLengthRangeInverted(options);
 
         if (password.Length < options.MinLength)
             throw new InvalidOperationException(LengthTooSmallMessage);
@@ -253,6 +252,18 @@ public class PasswordGenerator : IPasswordGenerator
         });
 
     /// <summary>
+    /// Throws <see cref="InvalidOperationException"/> when <paramref name="options"/> set a minimum length greater
+    /// than the maximum length.
+    /// </summary>
+    /// <param name="options">The <see cref="PasswordGeneratorOptions"/> that set the length range.</param>
+    /// <exception cref="InvalidOperationException">The minimum length is greater than the maximum length.</exception>
+    private static void ThrowIfLengthRangeInverted(PasswordGeneratorOptions options)
+    {
+        if (options.MinLength > options.MaxLength)
+            throw new InvalidOperationException(LengthRangeInvertedMessage);
+    }
+
+    /// <summary>
     /// Picks the length of the next password: the minimum length when the minimum and maximum lengths are equal,
     /// and otherwise a random length from the minimum to the maximum, both included.
     /// </summary>
@@ -261,8 +272,7 @@ public class PasswordGenerator : IPasswordGenerator
     /// <exception cref="InvalidOperationException">The minimum length is greater than the maximum length, or the chosen length is zero or less.</exception>
     internal int GetLength(PasswordGeneratorOptions options)
     {
-        if (options.MinLength > options.MaxLength)
-            throw new InvalidOperationException(LengthRangeInvertedMessage);
+        ThrowIfLengthRangeInverted(options);
 
         var length = options.MinLength == options.MaxLength
             ? options.MinLength

@@ -1,18 +1,32 @@
-# NCode.PasswordGenerator
+<!-- template:readme-header -->
+<p align="center">
+  <img src="NCodeGroup.png" alt="NCode Group" width="96" height="96">
+</p>
 
-[![CI](https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml/badge.svg)](https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml)
-[![NuGet](https://img.shields.io/nuget/v/NCode.PasswordGenerator)](https://www.nuget.org/packages/NCode.PasswordGenerator)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NCodeGroup/PasswordGenerator/badge)](https://scorecard.dev/viewer/?uri=github.com/NCodeGroup/PasswordGenerator)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17267/badge)](https://www.bestpractices.dev/projects/17267)
+<h1 align="center">NCode.PasswordGenerator</h1>
+
+<p align="center">
+  <a href="https://www.nuget.org/packages/NCode.PasswordGenerator/"><img alt="NuGet version" src="https://img.shields.io/nuget/v/NCode.PasswordGenerator?logo=nuget"></a>
+  <a href="https://www.nuget.org/packages/NCode.PasswordGenerator/"><img alt="NuGet downloads" src="https://img.shields.io/nuget/dt/NCode.PasswordGenerator?logo=nuget"></a>
+  <a href="https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI" src="https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://www.nuget.org/packages/NCode.PasswordGenerator#supportedframeworks-body-tab"><img alt="Target framework" src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FPasswordGenerator%2Fmain%2Fsrc%2FNCode.PasswordGenerator%2FNCode.PasswordGenerator.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4"></a>
+  <a href="LICENSE.txt"><img alt="License" src="https://img.shields.io/github/license/NCodeGroup/PasswordGenerator"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/NCodeGroup/PasswordGenerator"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/NCodeGroup/PasswordGenerator/badge"></a>
+  <a href="https://www.bestpractices.dev/projects/17267"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17267/badge"></a>
+</p>
+<!-- /template:readme-header -->
 
 NCode.PasswordGenerator is a .NET library that generates cryptographically random passwords that meet configurable
 rules. You can use it with dependency injection or on its own.
 
-## Requirements
+Issues and discussion are welcome, and code is by invitation while the design settles, as
+[CONTRIBUTING.md](CONTRIBUTING.md) says.
+
+## Installation
 
 .NET 10 or later. The package targets `net10.0`. Version 1.x targets .NET Standard 2.1, for apps on older runtimes.
 
-## Installation
+Add the package to a project:
 
 ```shell
 dotnet add package NCode.PasswordGenerator
@@ -41,7 +55,22 @@ using NCode.PasswordGenerator;
 string password = PasswordGenerator.Default.Generate();
 ```
 
-## Documentation
+## Usage
+
+### Set the rules for one call
+
+```csharp
+using NCode.PasswordGenerator;
+
+string password = PasswordGenerator.Default.Generate(options => options
+    .SetLengthRange(20, 32)
+    .SetMinSpecialCharacters(2)
+    .SetExcludedCharacters(PasswordGeneratorOptions.AmbiguousCharacters));
+```
+
+The callback applies to a copy of the generator's options, so the generator's own options stay unchanged.
+
+### More
 
 The [package README](src/NCode.PasswordGenerator/README.md) is the full guide: the options and their defaults,
 binding from configuration, spans, pinned buffers, errors and entropy. It is also the page that nuget.org shows.
@@ -69,11 +98,13 @@ dotnet test
 
 ## Project
 
+- [Issues](https://github.com/NCodeGroup/PasswordGenerator/issues): report a bug or ask for a feature.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build, test and propose a change.
 - [SECURITY.md](SECURITY.md): how to report a vulnerability privately.
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md) and [ROADMAP.md](ROADMAP.md): how we work together, who decides, and where the project is going.
 - [docs/architecture.md](docs/architecture.md) and [docs/assurance-case.md](docs/assurance-case.md): how the project is built, and why it meets its security requirements.
 - [docs/decisions/](docs/decisions/README.md): the decisions behind the design, the project's and the template's.
+- [docs/replies.md](docs/replies.md): the replies the maintainers post to people outside the project.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release, in the Keep a Changelog format.
 - [LICENSE.txt](LICENSE.txt): the license.
 

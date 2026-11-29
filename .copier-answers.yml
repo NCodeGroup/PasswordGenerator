@@ -1,19 +1,22 @@
 # Written by Copier; never edit by hand. Change an answer with .template\Update-Project.ps1 -Data.
-_commit: v0.114.1
+_commit: v0.145.0
 _src_path: https://github.com/NCodeGroup/project-template.git
 author_name: NCode Group
 best_practices_project: '17267'
 build_command: dotnet build
 code_review: true
 conduct_contact: ''
+contributions: curated
 coverage_gate: false
 csharp_format: false
-git_host: github
+docs_url: ''
 license: Apache-2.0
+main_project: src/NCode.PasswordGenerator/NCode.PasswordGenerator.csproj
 nuget_package: true
 package_icon: NCodeGroup.png
 project_description: ''
 project_name: NCode.PasswordGenerator
+repository: NCodeGroup/PasswordGenerator
 stack: dotnet
 test_command: dotnet test
 uses_node: false

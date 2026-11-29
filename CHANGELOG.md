@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-29
+
 ### Added
 
 - The project is [project 17267](https://www.bestpractices.dev/projects/17267) at OpenSSF Best Practices, and `README.md` shows its badge.
@@ -14,6 +16,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 ### Changed
 
 - Package validation compares each package with the published 2.0.0 package.
+- Updated the project to project-template v0.145.0: the contribution policy is `curated`, as `README.md` and `CONTRIBUTING.md` say: issues and discussion are welcome, and code is by invitation while the design settles; the package icon is NCodeGroup's current icon; `README.md` opens with the template's header; CodeQL runs from `.github/workflows/codeql.yml`, on pull requests from forks too; and NCode Review reviews a fork's pull request once it is ready and Dependabot's after each push. ([#57](https://github.com/NCodeGroup/PasswordGenerator/issues/57))
 
 ## [2.0.0] - 2026-11-28
 
@@ -70,7 +73,8 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 - Initial release: `IPasswordGenerator`, its implementation `PasswordGenerator`, `PasswordGeneratorOptions` and the `AddPasswordGenerator` registration, for .NET Standard 2.1.
 
-[Unreleased]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/NCodeGroup/PasswordGenerator/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/NCodeGroup/PasswordGenerator/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/NCodeGroup/PasswordGenerator/releases/tag/v1.0.0

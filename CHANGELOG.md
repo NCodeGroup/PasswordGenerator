@@ -16,7 +16,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 ### Changed
 
 - Package validation compares each package with the published 2.0.0 package.
-- Updated the project to project-template v0.145.0: the contribution policy is `curated`, as `README.md` and `CONTRIBUTING.md` say: issues and discussion are welcome, and code is by invitation while the design settles; the package icon is NCodeGroup's current icon; `README.md` opens with the template's header; CodeQL runs from `.github/workflows/codeql.yml`, on pull requests from forks too; and NCode Review reviews a fork's pull request once it is ready and Dependabot's after each push. ([#57](https://github.com/NCodeGroup/PasswordGenerator/issues/57))
+- Updated the project to project-template v0.145.0: the contribution policy is `curated`, as `README.md` and `CONTRIBUTING.md` say: issues and discussion are welcome, and code is by invitation while the design settles; the package icon is NCodeGroup's current icon; `README.md` opens with the template's header and shows how to set the rules for one call; CodeQL runs from `.github/workflows/codeql.yml`, on pull requests from forks too; and NCode Review reviews a fork's pull request once it is ready and Dependabot's after each push. ([#57](https://github.com/NCodeGroup/PasswordGenerator/issues/57))
 
 ## [2.0.0] - 2026-11-28
 

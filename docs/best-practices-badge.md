@@ -40,8 +40,8 @@ The silver criteria that need a document point to these:
 [//]: # "Maintainers: say which level the site shows and what keeps the next one from being earned, naming the criteria, not a percentage."
 
 The site shows passing. Silver stops at `access_continuity`, a MUST that only a second owner meets. Gold also needs the
-criteria under Needs a Person, and `small_tasks`, which is met while an open issue carries the `good first issue`
-label.
+criteria under Needs a Person, and `small_tasks`, which stays unmet while the `contributions` answer is `curated`: the
+project takes no outside code yet, so it offers no small tasks to new contributors.
 
 ## Needs a Person
 
@@ -54,8 +54,8 @@ label.
   and confirm. NCodeGroup requires two-factor authentication (`require_2FA`, gold MUST), as its settings show.
 - `security_review` (gold MUST): a security review in the last five years, recorded in
   [assurance-case.md](assurance-case.md#security-reviews).
-- `dco` (silver SHOULD): unmet. The project doesn't ask for `Signed-off-by`
-  ([ADR-0023](decisions/project-template/0023-a-project-ships-the-documents-the-best-practices-silver-level-asks-for.md)).
+- `dco` (silver SHOULD): unmet by choice. The project asks for `Signed-off-by` only once its `contributions` answer is
+  `open` ([ADR-0053](decisions/project-template/0053-an-open-repository-asks-outside-contributors-to-sign-off-their-commits.md)).
 
 ## Also Supported
 

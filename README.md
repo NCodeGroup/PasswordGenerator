@@ -19,13 +19,14 @@
 NCode.PasswordGenerator is a .NET library that generates cryptographically random passwords that meet configurable
 rules. You can use it with dependency injection or on its own.
 
-Issues and discussion are welcome, and code is by invitation while the design settles, as [CONTRIBUTING.md](CONTRIBUTING.md) says.
+Issues and discussion are welcome, and code is by invitation while the design settles, as
+[CONTRIBUTING.md](CONTRIBUTING.md) says.
 
-## Requirements
+## Installation
 
 .NET 10 or later. The package targets `net10.0`. Version 1.x targets .NET Standard 2.1, for apps on older runtimes.
 
-## Installation
+Add the package to a project:
 
 ```shell
 dotnet add package NCode.PasswordGenerator

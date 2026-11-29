@@ -12,7 +12,7 @@ the maintainers say whether it fits.
 
 ## Next Twelve Months
 
-[//]: # "Maintainers: list what the project plans to do in the next twelve months, one bullet each."
+[//]: # "Maintainers: list what the project plans to do in the next twelve months, one bullet each, linking its epic rather than listing its stories."
 
 - **Releases.** Publish each release through `.github/workflows/publish.yml`, which pushes to nuget.org through trusted
   publishing from the protected `nuget` environment, as v2.0.0 was, with signed tags and build provenance.

@@ -26,7 +26,7 @@ packages of the previous major version stay on nuget.org for those consumers. A 
 so an app already on the target it moves to upgrades without code changes.
 
 The library's project file, `src/NCode.PasswordGenerator/NCode.PasswordGenerator.csproj`, names the current target,
-and [README.md](../../README.md#requirements) states the runtime it needs.
+and [README.md](../../README.md#installation) states the runtime it needs.
 
 ## Options considered
 

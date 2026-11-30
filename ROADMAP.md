@@ -29,4 +29,4 @@ the maintainers say whether it fits.
 [//]: # "Maintainers: list what the project rules out, and why."
 
 - **.NET Framework.** The library is built on span APIs that .NET Framework lacks, as
-  [README.md](README.md#requirements) says.
+  [README.md](README.md#installation) says.

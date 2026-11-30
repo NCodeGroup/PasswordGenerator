@@ -15,7 +15,7 @@ the maintainers say whether it fits.
 [//]: # "Maintainers: list what the project plans to do in the next twelve months, one bullet each, linking its epic rather than listing its stories."
 
 - **Releases.** Publish each release through `.github/workflows/publish.yml`, which pushes to nuget.org through trusted
-  publishing from the protected `nuget` environment, as v2.0.0 was, with signed tags and build provenance.
+  publishing from the `nuget` environment, which takes release tags only, with signed tags and build provenance.
 - **OpenSSF Best Practices.** Keep the answers of [project 17267](https://www.bestpractices.dev/projects/17267) current,
   and add property tests ([#55](https://github.com/NCodeGroup/PasswordGenerator/issues/55)). Silver needs a second
   owner, as [GOVERNANCE.md](GOVERNANCE.md#continuity) says.

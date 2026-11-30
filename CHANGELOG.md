@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 - Package validation compares each package with the published 2.1.1 package.
 - `.github/workflows/code-review.yml` drops the comment that recorded ADR-0009's cooldown exception for the NCode Review v1.7.0 pin; the pin stays at v1.7.0. ([#59](https://github.com/NCodeGroup/PasswordGenerator/issues/59), [ADR-0009](docs/decisions/project-template/0009-new-dependency-versions-wait-a-cooldown.md))
-- Updated the project to project-template v0.154.0: the repository's `.copier-answers.yml`, `AGENTS.md` Landing section and default-branch workflows are its manifest, from which the template's `tools/Set-RepositoryBaseline.ps1 -Repo NCodeGroup/PasswordGenerator` derives the checks a pull request must pass; CI's Markdown checks leave out Markdown files under a `vendor/` folder; and the merge gate and the workflow commands take a repository whose name starts with a dot. ([ADR-0068](docs/decisions/project-template/0068-a-repositorys-answers-are-its-manifest-and-the-baseline-needs-only-its-name.md))
+- Updated the project to project-template v0.154.0: the repository's `.copier-answers.yml`, `AGENTS.md` Landing section and default-branch workflows are its manifest, from which the template's `tools/Set-RepositoryBaseline.ps1 -Repo NCodeGroup/PasswordGenerator` derives the checks a pull request must pass, and CI's Markdown checks leave out Markdown files under a `vendor/` folder. ([ADR-0068](docs/decisions/project-template/0068-a-repositorys-answers-are-its-manifest-and-the-baseline-needs-only-its-name.md))
 
 ## [2.1.1] - 2026-11-30
 

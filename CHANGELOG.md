@@ -6,9 +6,17 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-11-30
+
 ### Changed
 
 - Package validation compares each package with the published 2.1.0 package.
+- The package's readme, which nuget.org shows, opens with the project template's package header: the package name and its CI, target framework and license badges. ([ADR-0061](docs/decisions/project-template/0061-a-librarys-package-readmes-and-project-list-are-template-owned-blocks.md))
+- Updated the project to project-template v0.153.0: a dev container in `.devcontainer/` sets up a GitHub Codespace or VS Code with PowerShell 7 and the .NET SDK; CI fails on a broken relative Markdown link and on a gap in the READMEs' template blocks; a dependency review fails a pull request that adds a dependency with a known vulnerability; and packages are published from the `nuget` environment, which takes release tags only, with no approval after the merge.
+
+### Fixed
+
+- `ROADMAP.md` and ADR-1000 link to the Installation section of `README.md`, which states the runtime the package needs.
 
 ## [2.1.0] - 2026-11-29
 
@@ -77,7 +85,8 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 - Initial release: `IPasswordGenerator`, its implementation `PasswordGenerator`, `PasswordGeneratorOptions` and the `AddPasswordGenerator` registration, for .NET Standard 2.1.
 
-[Unreleased]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/NCodeGroup/PasswordGenerator/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/NCodeGroup/PasswordGenerator/compare/v1.0.0...v1.0.1

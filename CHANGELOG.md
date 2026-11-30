@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 ### Changed
 
 - Package validation compares each package with the published 2.1.1 package.
-- `.github/workflows/code-review.yml` drops the comment that recorded ADR-0009's cooldown exception for the NCode Review v1.7.0 pin, whose three-day cooldown ends on 2026-11-30T21:24Z; the pin stays at v1.7.0. ([#59](https://github.com/NCodeGroup/PasswordGenerator/issues/59), [ADR-0009](docs/decisions/project-template/0009-new-dependency-versions-wait-a-cooldown.md))
+- `.github/workflows/code-review.yml` drops the comment that recorded ADR-0009's cooldown exception for the NCode Review v1.7.0 pin; the pin stays at v1.7.0. ([#59](https://github.com/NCodeGroup/PasswordGenerator/issues/59), [ADR-0009](docs/decisions/project-template/0009-new-dependency-versions-wait-a-cooldown.md))
 
 ## [2.1.1] - 2026-11-30
 

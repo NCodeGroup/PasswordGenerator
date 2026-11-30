@@ -86,6 +86,10 @@ binding from configuration, spans, pinned buffers, errors and entropy. It is als
 
 ## Building from source
 
+The quickest way to start is the dev container: open the repository in a GitHub Codespace, or in VS Code with the Dev
+Containers extension, and [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) installs PowerShell 7 and
+the project's tools and packages, so the commands below run as they are.
+
 From the repository root, in PowerShell 7:
 
 ```shell

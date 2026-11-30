@@ -112,7 +112,7 @@ privilege and open design."
 - **Release integrity:** packages are deterministic and source-linked
   ([ADR-0130](decisions/project-template/0130-source-link-and-symbol-packages.md)).
   `.github/workflows/publish.yml` builds them from a tagged commit the default branch holds and pushes them through
-  nuget.org trusted publishing with no stored key, after a maintainer approves
+  nuget.org trusted publishing with no stored key, from the `nuget` environment, which takes release tags only
   ([ADR-0135](decisions/project-template/0135-packages-are-published-from-a-github-release-through-trusted-publishing.md),
   [ADR-0137](decisions/project-template/0137-the-release-workflow-starts-package-publishing.md)), and each release
   carries signed provenance and an SBOM

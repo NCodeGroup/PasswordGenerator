@@ -86,6 +86,10 @@ binding from configuration, spans, pinned buffers, errors and entropy. It is als
 
 ## Building from source
 
+The quickest way to start is the dev container: open the repository in a GitHub Codespace, or in VS Code with the Dev
+Containers extension, and [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) installs PowerShell 7 and
+the project's tools and packages, so the commands below run as they are.
+
 From the repository root, in PowerShell 7:
 
 ```shell
@@ -98,6 +102,7 @@ dotnet test
 
 ## Project
 
+<!-- template:readme-project -->
 - [Issues](https://github.com/NCodeGroup/PasswordGenerator/issues): report a bug or ask for a feature.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build, test and propose a change.
 - [SECURITY.md](SECURITY.md): how to report a vulnerability privately.
@@ -105,8 +110,9 @@ dotnet test
 - [docs/architecture.md](docs/architecture.md) and [docs/assurance-case.md](docs/assurance-case.md): how the project is built, and why it meets its security requirements.
 - [docs/decisions/](docs/decisions/README.md): the decisions behind the design, the project's and the template's.
 - [docs/replies.md](docs/replies.md): the replies the maintainers post to people outside the project.
-- [CHANGELOG.md](CHANGELOG.md): what changed in each release, in the Keep a Changelog format.
+- `CHANGELOG.md`: in the Keep a Changelog format, what the product does until its first stable release, and what changed in each release from then on. The first plan creates it.
 - [LICENSE.txt](LICENSE.txt): the license.
+<!-- /template:readme-project -->
 
 ## License
 

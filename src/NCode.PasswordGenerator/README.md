@@ -1,6 +1,9 @@
+<!-- template:package-header -->
 # NCode.PasswordGenerator
 
-[![CI](https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml/badge.svg)](https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml)
+[![CI](https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml?query=branch%3Amain) [![Target framework](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FPasswordGenerator%2Fmain%2Fsrc%2FNCode.PasswordGenerator%2FNCode.PasswordGenerator.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4)](https://www.nuget.org/packages/NCode.PasswordGenerator#supportedframeworks-body-tab) [![License](https://img.shields.io/github/license/NCodeGroup/PasswordGenerator)](https://github.com/NCodeGroup/PasswordGenerator/blob/main/LICENSE.txt)
+<!-- /template:package-header -->
+
 [![NuGet](https://img.shields.io/nuget/v/NCode.PasswordGenerator)](https://www.nuget.org/packages/NCode.PasswordGenerator)
 
 NCode.PasswordGenerator is a .NET library that generates cryptographically random passwords that meet configurable

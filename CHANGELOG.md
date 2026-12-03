@@ -14,6 +14,20 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - Updated the project to project-template v0.154.5: template updates keep Copier's clone of the template in a folder of their own, so several updates running at once on one PC no longer fail; `/run-feedback` and `/run-issues` recommend the merge of a pull request whose first review has no finding; and CodeQL's JavaScript analysis counts no script under a folder whose name starts with a dot, as `.github/workflows/codeql.yml` now explains in the template's words.
 - Updated the project to project-template v0.156.0: `/run-epic #<number>` takes an epic from open to closed one pass at a time, advancing each story by at most one action and keeping one status comment on the epic up to date; `/run-issues`, `/run-issues-all-in` and `/run-feedback` open their merge recommendation with `Autopilot: ready to merge at <head commit>.`; and `/plan-template-update` judges the open follow-up issues against the update, so a template update's pull request closes each follow-up it completes.
 - Updated the project to project-template v0.158.0: Stop the Line in `/run-issues`, `/run-issues-all-in`, `/run-feedback` and `/run-epic` leaves Dependabot's update jobs out of the runs on the default branch's newest commit; `/plan-template-update` takes a project-owned hunk an open follow-up asks for once the reason an earlier update deferred it has passed; `/run-epic <owner/repo>#<number>` runs an epic in another repository across the repositories its stories name, and holds a story until its blocker's release is published, and its container images' digests are in the registry; `tag-release.yml` starts the new `publish-image.yml`, which pushes a release's container images to the GitHub container registry, in a project that builds them, which this one doesn't; and `publish.yml` names the default branch when it refuses a release tag whose commit isn't on it. ([ADR-0069](docs/decisions/project-template/0069-a-dependabot-update-job-doesnt-stop-the-line.md), [ADR-0070](docs/decisions/project-template/0070-a-story-blocked-by-a-release-starts-once-the-release-is-published.md), [ADR-0071](docs/decisions/project-template/0071-a-release-publishes-its-container-image-to-the-github-container-registry.md), [ADR-0072](docs/decisions/project-template/0072-a-story-blocked-by-an-image-release-starts-once-the-registry-lists-its-digest.md))
+- Updated the project to project-template v0.162.0: `publish.yml` publishes packages from a release tag whose commit
+  the default branch or a protected release line holds, a branch whose rulesets require a pull request and refuse
+  force pushes and deletion, as `docs/assurance-case.md` now says; `tag-release.yml` also runs every hour, so a
+  release whose push event GitHub dropped is still tagged and published, and a release whose notes pass GitHub's
+  125,000 characters attaches them as a file; a release's version carries no prerelease label;
+  `code-review-auto-merge.yml` turns on auto-merge for an NCode Review pin bump only where the rules of the branch it
+  merges into require a status check; Stop the Line counts a push workflow that never ran on a merge commit within
+  two hours as failed; a Claude Code cloud session's clone runs `.githooks/pre-push`; and a dependent issue that
+  names a version its blocker releases starts once that release is published.
+  ([ADR-0016](docs/decisions/project-template/0016-releases-are-tagged-and-published-when-their-pull-request-merges.md),
+  [ADR-0070](docs/decisions/project-template/0070-a-story-blocked-by-a-release-starts-once-the-release-is-published.md),
+  [ADR-0074](docs/decisions/project-template/0074-images-publish-from-protected-release-lines-and-only-where-releases-publish-and-their-check-caches-layers.md),
+  [ADR-0075](docs/decisions/project-template/0075-a-releases-version-carries-no-prerelease-label.md),
+  [ADR-0080](docs/decisions/project-template/0080-a-push-workflow-that-doesnt-run-on-a-merge-commit-stops-the-line.md))
 
 ## [2.1.1] - 2026-11-30
 

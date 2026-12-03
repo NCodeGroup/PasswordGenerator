@@ -30,7 +30,8 @@ Versions follow Semantic Versioning. Releases are tagged when `AGENTS.md`'s Land
 published too with `tag+release`, as
 [ADR-0016](docs/decisions/project-template/0016-releases-are-tagged-and-published-when-their-pull-request-merges.md)
 records. `.github/workflows/publish.yml` publishes the packages to nuget.org from a release tag whose commit the default
-branch holds, through the `nuget` environment, which takes release tags only and waits for no approval.
+branch or a protected release line holds, through the `nuget` environment, which takes release tags only and waits for
+no approval.
 [SECURITY.md](SECURITY.md) says how to verify a package.
 
 ## Continuity

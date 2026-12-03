@@ -28,6 +28,19 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
   [ADR-0074](docs/decisions/project-template/0074-images-publish-from-protected-release-lines-and-only-where-releases-publish-and-their-check-caches-layers.md),
   [ADR-0075](docs/decisions/project-template/0075-a-releases-version-carries-no-prerelease-label.md),
   [ADR-0080](docs/decisions/project-template/0080-a-push-workflow-that-doesnt-run-on-a-merge-commit-stops-the-line.md))
+- Updated the project to project-template v0.165.0: each plan writes its changelog entries to a file of its own in
+  `changelog.d/`, and the release its pull request makes publishes them as its notes, under the version its `Release:`
+  line names or the next free one, so plans that run at the same time don't conflict on the changelog, and
+  `./.template/Publish-Release.ps1 -Fold` later writes each published release's entries into this file; the plan state
+  names a decision record whose number another record took first; CodeQL skips its jobs in a merge queue, where the push
+  run analyzes the same merge commit; `tag-release.yml` fails, naming the exit code, when it can't find the commit to
+  tag; `AGENTS.md`'s Landing section says that a push workflow with no run on a merge commit two hours after it landed
+  stops the line; and `GOVERNANCE.md` says packages publish from a release tag whose commit the default branch or a
+  protected release line holds.
+  ([ADR-0074](docs/decisions/project-template/0074-images-publish-from-protected-release-lines-and-only-where-releases-publish-and-their-check-caches-layers.md),
+  [ADR-0080](docs/decisions/project-template/0080-a-push-workflow-that-doesnt-run-on-a-merge-commit-stops-the-line.md),
+  [ADR-0081](docs/decisions/project-template/0081-changelog-entries-are-a-file-per-plan-and-the-merge-settles-the-version.md),
+  [ADR-0084](docs/decisions/project-template/0084-a-merge-queues-codeql-run-analyzes-nothing.md))
 
 ## [2.1.1] - 2026-11-30
 

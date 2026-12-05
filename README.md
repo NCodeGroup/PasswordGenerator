@@ -90,7 +90,7 @@ The quickest way to start is the dev container: open the repository in a GitHub 
 Containers extension, and [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) installs PowerShell 7 and
 the project's tools and packages, so the commands below run as they are.
 
-From the repository root, in PowerShell 7:
+From the repository root, in PowerShell 7.6 or later:
 
 ```shell
 dotnet build

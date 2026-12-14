@@ -1,0 +1,77 @@
+---
+title: How it relates to OWASP guidance
+description: Which OWASP requirements for generated passwords a password from NCode.PasswordGenerator meets by default, which ones your application meets, and how to draw from OWASP's list of special characters.
+sidebar:
+  order: 2
+  label: OWASP guidance
+---
+
+OWASP's
+[Application Security Verification Standard](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x15-V6-Authentication.md)
+(ASVS) 5.0 and its
+[Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+set requirements for the passwords an application generates and for the ones it accepts. NCode.PasswordGenerator
+generates passwords, so a password it returns can meet the first kind by default. This page names each requirement,
+what a password from the library has, and what stays with your application. It claims no compliance: ASVS verifies an
+application, and only your application as a whole can meet it.
+
+## Passwords you generate
+
+ASVS V6.4.1 asks that a system-generated initial password be securely randomly generated, follow the existing password
+policy, and expire after a short period of time or after it is first used. It also asks that the password never become
+the long-term password.
+
+- **Securely random.**
+  - *The library:* every character of the password and its position come from `RandomNumberGenerator`, as
+    [What it protects](/security/what-it-protects/) says in R1.
+  - *Your application:* nothing to add.
+- **Follows the password policy.**
+  - *The library:* a password meets the rules you set: the length range, the minimum count of each character class, the
+    excluded characters and the longest run of one character. The defaults are 16 to 64 characters, one of each class
+    and no run longer than 2.
+  - *Your application:* set the rules to your policy, as [Set the rules](/guides/set-the-rules/) shows.
+- **Expires, and never becomes the long-term password.**
+  - *The library:* keeps no copy of a password, so there is nothing for it to expire.
+  - *Your application:* expire the password after a short time or its first use, and make the user choose another.
+
+## Passwords people choose
+
+These requirements apply to a password a person sets, so they govern what your application accepts. The library accepts
+no password, but its defaults and `IsValid` relate to each one.
+
+- **A minimum length: at least 8 characters, with 15 strongly recommended** (ASVS V6.2.1). The Authentication Cheat
+  Sheet calls a password shorter than 15 characters weak when no multifactor authentication is in use.
+  - *The library:* `MinLength` defaults to 16. It sets no floor, so `SetLengthRange(4, 4)` yields four characters.
+  - *Your application:* enforce your own minimum on the passwords you accept, and keep the generator's range at or
+    above it.
+- **Passwords of at least 64 characters are permitted, and checked exactly as received** (ASVS V6.2.8 and V6.2.9).
+  - *The library:* `MaxLength` defaults to 64.
+  - *Your application:* accept 64 characters or more, and never truncate a password.
+- **No composition rules** (ASVS V6.2.5): no minimum count of uppercase, lowercase, numeric or special characters.
+  - *The library:* the class minimums shape a password it generates, and `SetMinSpecialCharacters(0)` and the other
+    minimum setters drop a class. `IsValid` checks those rules on any password, so do not use it to accept a password
+    a person chose.
+  - *Your application:* accept a password of any composition from a person.
+- **A check against breached and common passwords** (ASVS V6.2.4 and V6.2.12).
+  - *The library:* checks a password against no list.
+  - *Your application:* check each password a person sets, such as against the
+    [Pwned Passwords](https://haveibeenpwned.com/Passwords) service that the Authentication Cheat Sheet names.
+
+## OWASP's special characters
+
+OWASP lists [33 special characters](https://owasp.org/www-community/password-special-characters) that passwords often
+use. The default special characters are 29 of them: all but the space, `"`, `'` and `\`. The
+[options page](/reference/options/#the-default-special-characters) lists the 29. To draw special characters from all
+33, set them:
+
+```cs snippet=OwaspSpecialCharacters
+```
+
+The space is a special character like any other here, so a generated password can hold one.
+
+## What it does not do
+
+The library does not store, hash, send or expire a password, or check one against a list of breached passwords.
+OWASP's
+[Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+covers storing one. This page follows ASVS 5.0 and the Authentication Cheat Sheet as they read on 2026-12-14.

@@ -23,6 +23,8 @@ or its Build Tools on Windows, or `clang` and `zlib1g-dev` on Ubuntu. From the r
 ./build/Test-Aot.ps1
 ```
 
-The script publishes the application into `artifacts/aot-smoke`, checks that the output is a native executable, runs
-it and fails unless it exits 0. CI runs it in the `native-aot` job of `.github/workflows/ci.yml`. The decision is
+The script publishes the application into `artifacts/NCode.PasswordGenerator.AotSmoke`, which it empties first,
+checks that the output is a native executable, runs it and fails unless it exits 0. With `-Output <folder>`, it
+publishes into that folder's `NCode.PasswordGenerator.AotSmoke` subfolder and leaves the rest of the folder as it is.
+CI runs it in the `native-aot` job of `.github/workflows/ci.yml`. The decision is
 [ADR-1006](../../docs/decisions/1006-the-library-is-native-aot-compatible-and-ci-publishes-a-smoke-application.md).

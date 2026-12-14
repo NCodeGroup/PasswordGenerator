@@ -19,7 +19,8 @@
     The build configuration to publish. Defaults to Release.
 
 .PARAMETER Output
-    The folder to publish into, which the script empties first. Defaults to artifacts/aot-smoke.
+    The folder that holds the output. The script publishes into its NCode.PasswordGenerator.AotSmoke subfolder,
+    which it empties first, and leaves the rest of the folder as it is. Defaults to artifacts.
 
 .EXAMPLE
     ./build/Test-Aot.ps1
@@ -28,26 +29,27 @@
 [CmdletBinding()]
 param(
     [string]$Configuration = 'Release',
-    [string]$Output = (Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) 'artifacts') 'aot-smoke')
+    [string]$Output = (Join-Path (Split-Path -Parent $PSScriptRoot) 'artifacts')
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $name = 'NCode.PasswordGenerator.AotSmoke'
 $project = Join-Path (Join-Path (Join-Path $root 'tests') $name) "$name.csproj"
-if (Test-Path -LiteralPath $Output) { Remove-Item -LiteralPath $Output -Recurse -Force }
+$publish = Join-Path $Output $name
+if (Test-Path -LiteralPath $publish) { Remove-Item -LiteralPath $publish -Recurse -Force }
 
-dotnet publish $project --configuration $Configuration --output $Output --nologo
+dotnet publish $project --configuration $Configuration --output $publish --nologo
 if ($LASTEXITCODE) {
     'Native AOT smoke: FAILED, the publish exited with code ' + $LASTEXITCODE
     exit 1
 }
 
-$executable = Join-Path $Output ($IsWindows ? "$name.exe" : $name)
+$executable = Join-Path $publish ($IsWindows ? "$name.exe" : $name)
 if (-not (Test-Path -LiteralPath $executable)) {
     "Native AOT smoke: FAILED, the publish wrote no $executable"
     exit 1
 }
-if (Test-Path -LiteralPath (Join-Path $Output 'NCode.PasswordGenerator.dll')) {
+if (Test-Path -LiteralPath (Join-Path $publish 'NCode.PasswordGenerator.dll')) {
     'Native AOT smoke: FAILED, the output holds the managed library, so it is not a native image'
     exit 1
 }

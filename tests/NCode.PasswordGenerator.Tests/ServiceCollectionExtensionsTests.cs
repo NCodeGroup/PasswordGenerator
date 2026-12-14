@@ -113,5 +113,102 @@ public class ServiceCollectionExtensionsTests : BaseTests
         Assert.Contains(expected, exception.Failures);
     }
 
+    [Fact]
+    public async Task AddPasswordGenerator_GivenAProfileAndACallback_ThenTheCallbackChangesTheProfile()
+    {
+        await using var provider = new ServiceCollection()
+            .AddPasswordGenerator(PasswordProfiles.Owasp, options => options.SetExactLength(20))
+            .BuildServiceProvider();
+        var accessor = provider.GetRequiredService<IOptions<PasswordGeneratorOptions>>();
+
+        var options = accessor.Value;
+
+        Assert.Equal(20, options.MinLength);
+        Assert.Equal(20, options.MaxLength);
+        Assert.Equal(33, options.SpecialCharacters.Length);
+    }
+
+    [Fact]
+    public async Task AddPasswordGenerator_GivenAProfileAndConfigureAfterwards_ThenConfigureChangesTheProfile()
+    {
+        var services = new ServiceCollection().AddPasswordGenerator(PasswordProfiles.Owasp);
+        services.Configure<PasswordGeneratorOptions>(options => options.MinLength = 30);
+        await using var provider = services.BuildServiceProvider();
+        var accessor = provider.GetRequiredService<IOptions<PasswordGeneratorOptions>>();
+
+        var options = accessor.Value;
+
+        Assert.Equal(30, options.MinLength);
+        Assert.Equal(33, options.SpecialCharacters.Length);
+    }
+
+    [Fact]
+    public async Task AddPasswordGenerator_GivenAProfileThatTheConfigurationDefines_ThenGeneratorUsesIt()
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection([new("Profiles:Admin:Base", "Owasp"), new("Profiles:Admin:MinLength", "40")])
+            .Build();
+        var services = new ServiceCollection().AddPasswordGenerator("Admin");
+        services.AddPasswordProfiles(configuration.GetSection("Profiles"));
+        await using var provider = services.BuildServiceProvider();
+        var generator = provider.GetRequiredService<IPasswordGenerator>();
+
+        var password = generator.Generate();
+
+        Assert.InRange(password.Length, 40, 64);
+    }
+
+    [Fact]
+    public async Task AddPasswordGenerator_GivenAnUnknownProfile_ThenReadingOptionsThrows()
+    {
+        await using var provider = new ServiceCollection()
+            .AddPasswordGenerator("Strict")
+            .BuildServiceProvider();
+        var accessor = provider.GetRequiredService<IOptions<PasswordGeneratorOptions>>();
+
+        var exception = Assert.Throws<ArgumentException>(() => accessor.Value);
+
+        Assert.Equal("name", exception.ParamName);
+        Assert.StartsWith("Unknown password profile 'Strict'.", exception.Message);
+    }
+
+    #endregion
+
+    #region AddPasswordProfiles Tests
+
+    [Fact]
+    public async Task AddPasswordProfiles_WhenAProfileIsInvalid_ThenStartupValidationThrows()
+    {
+        const string expected = "Profile 'Admin' has the base profile 'Missing', which doesn't exist.";
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection([new("Profiles:Admin:Base", "Missing")])
+            .Build();
+        await using var provider = new ServiceCollection()
+            .AddPasswordProfiles(configuration.GetSection("Profiles"))
+            .BuildServiceProvider();
+        var startupValidator = provider.GetRequiredService<IAsyncStartupValidator>();
+
+        var exception = await Assert.ThrowsAsync<OptionsValidationException>(
+            () => startupValidator.ValidateAsync(CancellationToken.None));
+
+        Assert.Equal([expected], exception.Failures);
+    }
+
+    [Fact]
+    public async Task AddPasswordProfiles_WhenAProfileIsInvalid_ThenResolvingTheProviderThrows()
+    {
+        const string expected = "Profile 'Admin' has no value for 'MinLength'.";
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection([new("Profiles:Admin:MinLength", null)])
+            .Build();
+        await using var provider = new ServiceCollection()
+            .AddPasswordProfiles(configuration.GetSection("Profiles"))
+            .BuildServiceProvider();
+
+        var exception = Assert.Throws<OptionsValidationException>(() => provider.GetRequiredService<IPasswordProfileProvider>());
+
+        Assert.Equal([expected], exception.Failures);
+    }
+
     #endregion
 }

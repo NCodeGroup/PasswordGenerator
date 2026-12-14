@@ -70,6 +70,14 @@ public class PasswordGeneratorOptions
 
     private PasswordGeneratorOptions(PasswordGeneratorOptions other)
     {
+        CopyFrom(other);
+    }
+
+    /// <summary>
+    /// Replaces every rule with the value it has in <paramref name="other"/>.
+    /// </summary>
+    internal void CopyFrom(PasswordGeneratorOptions other)
+    {
         _minLength = other._minLength;
         _maxLength = other._maxLength;
         MaxEnumerations = other.MaxEnumerations;

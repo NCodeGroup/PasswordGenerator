@@ -1,1 +1,8 @@
 #nullable enable
+const NCode.PasswordGenerator.PasswordProfiles.Default = "Default" -> string!
+const NCode.PasswordGenerator.PasswordProfiles.Nist = "Nist" -> string!
+const NCode.PasswordGenerator.PasswordProfiles.Owasp = "Owasp" -> string!
+const NCode.PasswordGenerator.PasswordProfiles.PciDss = "PciDss" -> string!
+NCode.PasswordGenerator.PasswordProfiles
+static NCode.PasswordGenerator.PasswordProfiles.Create(string! name) -> NCode.PasswordGenerator.PasswordGeneratorOptions!
+static NCode.PasswordGenerator.PasswordProfiles.Names.get -> System.Collections.Generic.IReadOnlyList<string!>!

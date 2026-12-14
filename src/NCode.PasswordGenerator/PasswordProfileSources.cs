@@ -8,7 +8,7 @@ namespace NCode.PasswordGenerator;
 /// <summary>
 /// Holds the configuration sections whose children are password profiles.
 /// </summary>
-internal class PasswordProfileSources
+internal sealed class PasswordProfileSources
 {
     /// <summary>
     /// Gets the configuration sections whose children are password profiles, in the order they were added.

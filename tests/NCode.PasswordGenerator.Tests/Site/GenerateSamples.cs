@@ -7,6 +7,25 @@ namespace NCode.PasswordGenerator.Tests.Site;
 
 public class GenerateSamples
 {
+    #region Constructor Tests
+
+    [Fact]
+    public void Constructor_WithOptions_GeneratesWithThoseOptions()
+    {
+        // begin-snippet: ConstructGenerator
+        var options = new PasswordGeneratorOptions().SetExactLength(24);
+        var generator = new PasswordGenerator(options);
+
+        string password = generator.Generate();
+        // end-snippet
+
+        Assert.Equal(24, password.Length);
+    }
+
+    #endregion
+
+    #region Generate Tests
+
     [Fact]
     public void Generate_WithDefaultGenerator_ReturnsPasswordThatMeetsTheDefaultRules()
     {
@@ -59,31 +78,6 @@ public class GenerateSamples
     }
 
     [Fact]
-    public void Constructor_WithOptions_GeneratesWithThoseOptions()
-    {
-        // begin-snippet: ConstructGenerator
-        var options = new PasswordGeneratorOptions().SetExactLength(24);
-        var generator = new PasswordGenerator(options);
-
-        string password = generator.Generate();
-        // end-snippet
-
-        Assert.Equal(24, password.Length);
-    }
-
-    [Fact]
-    public void Enumerate_WithDefaultGenerator_YieldsTheRequestedPasswords()
-    {
-        IPasswordGenerator generator = PasswordGenerator.Default;
-
-        // begin-snippet: GenerateMany
-        List<string> passwords = generator.Take(5).ToList();
-        // end-snippet
-
-        Assert.Equal(5, passwords.Count);
-    }
-
-    [Fact]
     public void Generate_IntoSpan_FillsTheWholeSpan()
     {
         IPasswordGenerator generator = PasswordGenerator.Default;
@@ -99,8 +93,12 @@ public class GenerateSamples
         Assert.True(isValid);
     }
 
+    #endregion
+
+    #region GeneratePinned Tests
+
     [Fact]
-    public void GeneratePinned_ReturnsPasswordThatMeetsTheDefaultRules()
+    public void GeneratePinned_WithDefaultGenerator_ReturnsPasswordThatMeetsTheDefaultRules()
     {
         IPasswordGenerator generator = PasswordGenerator.Default;
 
@@ -114,4 +112,22 @@ public class GenerateSamples
 
         Assert.True(isValid);
     }
+
+    #endregion
+
+    #region GetEnumerator Tests
+
+    [Fact]
+    public void GetEnumerator_WithTake_YieldsTheRequestedPasswords()
+    {
+        IPasswordGenerator generator = PasswordGenerator.Default;
+
+        // begin-snippet: GenerateMany
+        List<string> passwords = generator.Take(5).ToList();
+        // end-snippet
+
+        Assert.Equal(5, passwords.Count);
+    }
+
+    #endregion
 }

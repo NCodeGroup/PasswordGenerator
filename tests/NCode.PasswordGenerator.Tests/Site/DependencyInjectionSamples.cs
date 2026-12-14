@@ -9,8 +9,10 @@ namespace NCode.PasswordGenerator.Tests.Site;
 
 public class DependencyInjectionSamples
 {
+    #region AddPasswordGenerator Tests
+
     [Fact]
-    public void AddPasswordGenerator_WithCallback_ResolvesAServiceThatGeneratesWithThoseOptions()
+    public async Task AddPasswordGenerator_WithCallback_ResolvesAServiceThatGeneratesWithThoseOptions()
     {
         // begin-snippet: AddPasswordGenerator
         var services = new ServiceCollection();
@@ -20,7 +22,7 @@ public class DependencyInjectionSamples
             .SetExcludedCharacters(PasswordGeneratorOptions.AmbiguousCharacters));
         services.AddSingleton<AccountService>();
 
-        using var provider = services.BuildServiceProvider();
+        await using var provider = services.BuildServiceProvider();
         var accountService = provider.GetRequiredService<AccountService>();
 
         string password = accountService.CreateTemporaryPassword();
@@ -30,7 +32,7 @@ public class DependencyInjectionSamples
     }
 
     [Fact]
-    public void AddPasswordGenerator_WithAnIPasswordGeneratorRegisteredEarlier_KeepsIt()
+    public async Task AddPasswordGenerator_WithAnIPasswordGeneratorRegisteredEarlier_KeepsIt()
     {
         // begin-snippet: KeepYourOwnRegistration
         var services = new ServiceCollection();
@@ -38,19 +40,19 @@ public class DependencyInjectionSamples
         services.AddPasswordGenerator();
         // end-snippet
 
-        using var provider = services.BuildServiceProvider();
+        await using var provider = services.BuildServiceProvider();
         var generator = provider.GetRequiredService<IPasswordGenerator>();
 
         Assert.Same(PasswordGenerator.Default, generator);
     }
 
     [Fact]
-    public void AddPasswordGenerator_WithOptionsThatCannotGenerate_ThrowsOnFirstUseAndListsEveryFailure()
+    public async Task AddPasswordGenerator_WithOptionsThatCannotGenerate_ThrowsOnFirstUseAndListsEveryFailure()
     {
         // begin-snippet: ValidationFailures
         var services = new ServiceCollection();
         services.AddPasswordGenerator(options => options.SetMinLength(0).SetMaxLength(2));
-        using var provider = services.BuildServiceProvider();
+        await using var provider = services.BuildServiceProvider();
 
         IEnumerable<string> failures = [];
         try
@@ -71,20 +73,25 @@ public class DependencyInjectionSamples
             failures);
     }
 
+    #endregion
+
+    #region Configure Tests
+
     [Fact]
-    public void Configure_WithAConfigurationSection_BindsTheOptions()
+    public async Task Configure_WithAConfigurationSection_BindsTheOptions()
     {
         // begin-snippet: BindFromConfiguration
         var configuration = new ConfigurationBuilder()
             .AddJsonFile("Site/appsettings.json")
             .Build();
+        var section = configuration.GetSection("PasswordGenerator");
 
         var services = new ServiceCollection();
         services.AddPasswordGenerator();
-        services.Configure<PasswordGeneratorOptions>(configuration.GetSection("PasswordGenerator"));
+        services.Configure<PasswordGeneratorOptions>(section);
         // end-snippet
 
-        using var provider = services.BuildServiceProvider();
+        await using var provider = services.BuildServiceProvider();
         var options = provider.GetRequiredService<IOptions<PasswordGeneratorOptions>>().Value;
 
         Assert.Equal(20, options.MinLength);
@@ -92,4 +99,6 @@ public class DependencyInjectionSamples
         Assert.Equal(2, options.MinSpecialCharacters);
         Assert.Equal(PasswordGeneratorOptions.AmbiguousCharacters, options.ExcludedCharacters);
     }
+
+    #endregion
 }

@@ -172,6 +172,16 @@ public class ServiceCollectionExtensionsTests : BaseTests
         Assert.StartsWith("Unknown password profile 'Strict'.", exception.Message);
     }
 
+    [Fact]
+    public void AddPasswordGenerator_GivenANullProfile_ThenThrows()
+    {
+        var services = new ServiceCollection();
+
+        var exception = Assert.Throws<ArgumentNullException>(() => services.AddPasswordGenerator(null!, _ => { }));
+
+        Assert.Equal("profile", exception.ParamName);
+    }
+
     #endregion
 
     #region AddPasswordProfiles Tests
@@ -208,6 +218,33 @@ public class ServiceCollectionExtensionsTests : BaseTests
         var exception = Assert.Throws<OptionsValidationException>(() => provider.GetRequiredService<IPasswordProfileProvider>());
 
         Assert.Equal([expected], exception.Failures);
+    }
+
+    [Fact]
+    public async Task AddPasswordProfiles_WhenTheProfilesAreValid_ThenStartupValidationSucceeds()
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection([new("Profiles:Admin:MinLength", "24")])
+            .Build();
+        var section = configuration.GetSection("Profiles");
+        await using var provider = new ServiceCollection()
+            .AddPasswordProfiles(section)
+            .BuildServiceProvider();
+        var startupValidator = provider.GetRequiredService<IAsyncStartupValidator>();
+
+        var exception = await Record.ExceptionAsync(() => startupValidator.ValidateAsync(CancellationToken.None));
+
+        Assert.Null(exception);
+    }
+
+    [Fact]
+    public void AddPasswordProfiles_GivenANullSection_ThenThrows()
+    {
+        var services = new ServiceCollection();
+
+        var exception = Assert.Throws<ArgumentNullException>(() => services.AddPasswordProfiles(null!));
+
+        Assert.Equal("profiles", exception.ParamName);
     }
 
     #endregion

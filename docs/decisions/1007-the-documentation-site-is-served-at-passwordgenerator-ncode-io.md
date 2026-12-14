@@ -39,6 +39,9 @@ and the package's project website, read `site.url` in `docs/site/site.config.jso
   as the package's project website from the next published release.
 - A pull request that removes a test region a page includes fails the site's build.
 - The test project references `Microsoft.Extensions.Configuration.Json`, which only the configuration sample reads.
+- `node build/site.mjs build` and `node build/site.mjs check` build and check the site locally, from the main checkout
+  or any worktree, with the toolchain in the `docs` folder beside the main checkout. `build/site.mjs` is a copy of the
+  toolchain's `fixture/build/site.mjs`.
 
 ## References
 

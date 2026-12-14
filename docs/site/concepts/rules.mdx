@@ -1,8 +1,62 @@
 ---
 title: Rules, character sets and strength
+description: How the four character classes, excluded characters and length bounds shape a password, what IsValid checks, and how EstimateEntropyBits estimates strength.
 sidebar:
   order: 2
   label: Rules and strength
 ---
 
-Written by a later step.
+A rule is a property of `PasswordGeneratorOptions`. The generator builds a password to satisfy the rules, and `IsValid`
+checks a password against them. This page covers the character classes, the length, what `IsValid` checks and the
+strength estimate. [Set the rules](/guides/set-the-rules/) shows each option in use.
+
+## The four character classes
+
+A password draws on four classes: lowercase, uppercase, numeric and special. Each class has a minimum count, and the
+default minimum is 1 for every class. The special class holds 29 characters by default.
+
+`ExcludedCharacters` leaves every class. A character that you exclude never appears in a password, whichever class it
+belongs to.
+
+## What a minimum of zero does
+
+A class whose minimum is 0 leaves `CharacterSet`, so a password has none of its characters. The minimum is also the
+only way to ask for a class, so no setting allows a class without requiring it.
+
+```cs snippet=RulesNoSpecial
+```
+
+## How the length is chosen
+
+The generated length is never below the sum of the minimum counts. The `MinLength` and `MaxLength` setters accept any
+value, so the pair is checked as a whole when a password is generated or when `AddPasswordGenerator` validates the
+options. [ADR-1004](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1004-the-length-bounds-are-checked-as-a-pair-not-by-their-setters.md)
+records the pair check, and
+[ADR-1005](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1005-the-generated-length-is-never-below-the-minimum-character-counts.md)
+records the floor. [How a password is generated](/concepts/how-it-works/) shows where the length is picked.
+
+## What IsValid checks
+
+`IsValid` checks the length, the excluded characters, the longest run of one character and each class's minimum. A
+character counts as special when it is in `SpecialCharacters`. It also counts as numeric, lowercase or uppercase when it
+is one, by `char.IsNumber`, `char.IsLower` and `char.IsUpper`, so a custom special character `a` counts twice.
+
+With a length range of 8 to 12, the sample accepts "Abcdef1!x" and rejects "Ab1!".
+
+```cs snippet=RulesIsValid
+```
+
+## Estimate the strength
+
+`EstimateEntropyBits(length)` returns the length times the base-2 logarithm of the distinct characters in
+`CharacterSet`, and 0 when `CharacterSet` is empty. The result is an upper bound, because the minimum counts and the
+limit on the longest run narrow the choices.
+
+With the defaults, a password of 16 characters has about 104 bits: the set holds 91 characters, 26 lowercase, 26
+uppercase, 10 numeric and 29 special. Excluding `AmbiguousCharacters` leaves a set of 85 and about 103 bits.
+
+```cs snippet=EstimateEntropy
+```
+
+The library sets no floor on strength. `SetLengthRange(4, 4)` yields passwords of four characters, so check the estimate
+against the strength that your application needs.

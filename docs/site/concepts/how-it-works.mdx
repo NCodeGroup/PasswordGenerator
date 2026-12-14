@@ -1,8 +1,51 @@
 ---
 title: How a password is generated
+description: How the generator picks a length, fills each class and shuffles, checks every attempt with IsValid and retries, all from RandomNumberGenerator.
 sidebar:
   order: 1
   label: How it generates
 ---
 
-Written by a later step.
+`PasswordGenerator` builds a password in three stages: it picks a length, it fills and shuffles one attempt, and it
+checks the attempt against your rules. A rejected attempt is replaced by a new one. This page follows one call through
+those stages and names where the randomness comes from.
+
+## The length
+
+When `MinLength` and `MaxLength` are equal, the password has that length. Otherwise the length is a random integer from
+the larger of `MinLength` and the sum of the minimum character counts, capped at `MaxLength`, to `MaxLength`. Both ends
+are included. `RandomNumberGenerator.GetInt32` picks it.
+
+The floor is the larger value because a password never gets shorter than the sum of the minimums, however small
+`MinLength` is.
+
+## One attempt
+
+Each character class has a pool: its characters minus `ExcludedCharacters`. The character set is the pools of the
+classes whose minimum is above 0, shuffled once per call.
+
+An attempt runs in three moves:
+
+1. It fills each class's minimum from that class's pool, with `RandomNumberGenerator.GetItems`.
+2. It fills the remaining positions from the character set, with `RandomNumberGenerator.GetItems`.
+3. It shuffles the whole password with `RandomNumberGenerator.Shuffle`.
+
+## The check and the retries
+
+Each attempt goes through `IsValid`, the same check that you can call on your own options. A rejected attempt is
+replaced by a new one. The generator stops after `MaxAttempts` attempts, 10000 by default. Then it clears the buffer and
+throws `InvalidOperationException` with the message "Too many attempts.". The generator returns a password only after
+`IsValid` accepts it.
+
+[Rules, character sets and strength](/concepts/rules/) says what the check covers.
+
+## Where the randomness comes from
+
+`RandomNumberGenerator` supplies the length, the characters and their order. Nothing else chooses.
+
+- Every overload ends in `Generate(PasswordGeneratorOptions, Span<char>)`, so every way to ask for a password goes
+  through the same stages.
+- The library keeps no copy of a password. It logs, stores and sends nothing.
+- A generator is safe to share across threads. Do not change an options instance while a generator uses it.
+
+To keep a password out of a `string`, see [Keep a password out of a string](/guides/keep-a-password-out-of-a-string/).

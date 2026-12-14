@@ -51,8 +51,8 @@ makes a profile the generator's options. `IPasswordGenerator` gets no member.
 ## References
 
 - [PasswordProfiles.cs](../../src/NCode.PasswordGenerator/PasswordProfiles.cs): the built-in profiles.
-- [PasswordProfileProvider.cs](../../src/NCode.PasswordGenerator/PasswordProfileProvider.cs): the provider that reads
-  configuration.
+- [DefaultPasswordProfileProvider.cs](../../src/NCode.PasswordGenerator/DefaultPasswordProfileProvider.cs): the provider
+  that reads configuration.
 - [ADR-1002](1002-password-generator-options-are-validated-when-the-host-starts.md): the options are validated when the
   host starts.
 - [project-template ADR-0131](project-template/0131-public-api-is-tracked-and-evolves-compatibly.md): the public API is

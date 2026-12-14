@@ -6,7 +6,7 @@ using Microsoft.Extensions.Options;
 
 namespace NCode.PasswordGenerator.Tests;
 
-public class PasswordProfileProviderTests : BaseTests
+public class DefaultPasswordProfileProviderTests : BaseTests
 {
     private const string UnknownKeyMessage =
         "Profile 'Admin' has the unknown key 'MinLenght'. The keys are Base, MinLength, MaxLength, " +
@@ -25,7 +25,7 @@ public class PasswordProfileProviderTests : BaseTests
         return sources;
     }
 
-    private static PasswordProfileProvider BuildProvider(params IConfiguration[] configurations) =>
+    private static DefaultPasswordProfileProvider BuildProvider(params IConfiguration[] configurations) =>
         new(Options.Create(BuildSources(configurations)));
 
     private static string[] GetFailures(IConfiguration configuration)

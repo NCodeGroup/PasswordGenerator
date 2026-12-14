@@ -10,9 +10,9 @@ namespace NCode.PasswordGenerator;
 /// <summary>
 /// Creates the options of the built-in profiles and of the profiles that are read from configuration sections.
 /// </summary>
-internal class PasswordProfileProvider : IPasswordProfileProvider
+internal class DefaultPasswordProfileProvider(IOptions<PasswordProfileSources> sourcesAccessor) : IPasswordProfileProvider
 {
-    private static readonly string[] Keys =
+    private static string[] Keys { get; } =
     [
         "Base",
         nameof(PasswordGeneratorOptions.MinLength),
@@ -28,19 +28,14 @@ internal class PasswordProfileProvider : IPasswordProfileProvider
         nameof(PasswordGeneratorOptions.MaxEnumerations),
     ];
 
-    private readonly PasswordProfileSources _sources;
-
-    public PasswordProfileProvider(IOptions<PasswordProfileSources> sourcesAccessor)
-    {
-        _sources = sourcesAccessor.Value;
-    }
+    private PasswordProfileSources Sources { get; } = sourcesAccessor.Value;
 
     /// <inheritdoc />
     public IReadOnlyList<string> Names
     {
         get
         {
-            var configured = _sources.Sections
+            var configured = Sources.Sections
                 .SelectMany(section => section.GetChildren())
                 .Select(child => child.Key)
                 .Where(key => !PasswordProfiles.Names.Contains(key, StringComparer.OrdinalIgnoreCase))
@@ -80,7 +75,7 @@ internal class PasswordProfileProvider : IPasswordProfileProvider
     internal IReadOnlyList<string> GetErrors()
     {
         var errors = new List<string>();
-        foreach (var section in _sources.Sections)
+        foreach (var section in Sources.Sections)
         {
             foreach (var child in section.GetChildren())
             {
@@ -100,9 +95,9 @@ internal class PasswordProfileProvider : IPasswordProfileProvider
 
     private IConfigurationSection? FindSection(string name)
     {
-        for (var index = _sources.Sections.Count - 1; index >= 0; index--)
+        for (var index = Sources.Sections.Count - 1; index >= 0; index--)
         {
-            var section = _sources.Sections[index].GetSection(name);
+            var section = Sources.Sections[index].GetSection(name);
             if (section.Exists())
             {
                 return section;

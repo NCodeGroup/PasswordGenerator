@@ -13,7 +13,7 @@ internal class PasswordProfileSourcesValidator : IValidateOptions<PasswordProfil
     /// <inheritdoc />
     public ValidateOptionsResult Validate(string? name, PasswordProfileSources options)
     {
-        var errors = new PasswordProfileProvider(Options.Create(options)).GetErrors();
+        var errors = new DefaultPasswordProfileProvider(Options.Create(options)).GetErrors();
         return errors.Count == 0 ? ValidateOptionsResult.Success : ValidateOptionsResult.Fail(errors);
     }
 }

@@ -138,7 +138,7 @@ public static class ServiceCollectionExtensions
 
     private static void AddProfileServices(IServiceCollection services)
     {
-        services.TryAdd(ServiceDescriptor.Singleton<IPasswordProfileProvider, PasswordProfileProvider>());
+        services.TryAdd(ServiceDescriptor.Singleton<IPasswordProfileProvider, DefaultPasswordProfileProvider>());
         var validator = ServiceDescriptor.Singleton<IValidateOptions<PasswordProfileSources>, PasswordProfileSourcesValidator>();
         services.TryAddEnumerable(validator);
         services.AddOptions<PasswordProfileSources>().ValidateOnStart();

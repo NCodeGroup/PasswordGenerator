@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/NCodeGroup/docs/main/schema/site.config.schema.json",
+  "title": "NCode.PasswordGenerator",
+  "description": "Generate cryptographically random passwords that meet rules you set, as a string, into a span or into a pinned buffer that is zeroed on dispose.",
+  "product": "PasswordGenerator",
+  "package": { "id": "NCode.PasswordGenerator", "bestPractices": "17267" },
+  "repository": { "url": "https://github.com/NCodeGroup/PasswordGenerator", "branch": "main" },
+  "site": { "url": "https://passwordgenerator.ncode.io" },
+  "sidebar": [
+    { "label": "Start", "items": [{ "slug": "index", "label": "Overview" }, "start/quick-start"] },
+    { "label": "Concepts", "items": [{ "autogenerate": { "directory": "concepts" } }] },
+    { "label": "Guides", "items": [{ "autogenerate": { "directory": "guides" } }] },
+    { "label": "Security", "items": [{ "autogenerate": { "directory": "security" } }] },
+    { "label": "Reference", "items": [{ "autogenerate": { "directory": "reference" } }] }
+  ]
+}

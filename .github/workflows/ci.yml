@@ -102,13 +102,18 @@ jobs:
         if: hashFiles('**/*.csproj', '**/*.sln', '**/*.slnx') != ''
         run: ./.template/Test-ReproducibleBuild.ps1
 
-  # Publishes the Native AOT smoke application and runs it, so a change that breaks trimming or Native AOT fails
-  # here (ADR-1006). Native AOT links with clang and zlib1g-dev, which the runner image may lack. It holds no
-  # permission beyond the workflow's contents: read.
+  # Publishes the Native AOT smoke application and runs it on Linux and Windows, so a change that breaks trimming
+  # or Native AOT fails here (ADR-1006). On Linux, Native AOT links with clang and zlib1g-dev, which the runner
+  # image may lack; the Windows image has Visual Studio's C++ tools. It holds no permission beyond the workflow's
+  # contents: read.
   native-aot:
-    name: Native AOT smoke test
-    runs-on: ubuntu-latest
+    name: Native AOT smoke test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
     defaults:
       run:
         shell: pwsh
@@ -119,6 +124,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/install-dotnet
       - name: Install the native toolchain
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends clang zlib1g-dev

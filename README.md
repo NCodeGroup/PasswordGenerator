@@ -70,6 +70,12 @@ string password = PasswordGenerator.Default.Generate(options => options
 
 The callback applies to a copy of the generator's options, so the generator's own options stay unchanged.
 
+### Trimming and Native AOT
+
+The package is trim-compatible and Native AOT-compatible, and CI publishes and runs a Native AOT smoke application
+to prove it. The [package README](src/NCode.PasswordGenerator/README.md#trimming-and-native-aot) says how to bind
+the options from configuration in a trimmed or Native AOT app.
+
 ### More
 
 The [package README](src/NCode.PasswordGenerator/README.md) is the full guide: the options and their defaults,
@@ -81,8 +87,9 @@ binding from configuration, spans, pinned buffers, errors and entropy. It is als
 | --- | --- |
 | `src/NCode.PasswordGenerator/` | The library and its package. |
 | `tests/NCode.PasswordGenerator.Tests/` | The unit tests. See its [README](tests/NCode.PasswordGenerator.Tests/README.md). |
+| `tests/NCode.PasswordGenerator.AotSmoke/` | The Native AOT smoke application. See its [README](tests/NCode.PasswordGenerator.AotSmoke/README.md). |
 | `docs/` | The architecture, the assurance case and the decision records. See its [README](docs/README.md). |
-| `build/` | The Definition of Done script and the build helpers. |
+| `build/` | The Definition of Done script, the Native AOT check and the build helpers. |
 
 ## Building from source
 

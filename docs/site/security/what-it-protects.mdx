@@ -1,7 +1,53 @@
 ---
 title: What it protects
+description: What NCode.PasswordGenerator guarantees about a password it returns, what it leaves to your application, and how to report a vulnerability.
 sidebar:
   order: 1
 ---
 
-Written by a later step.
+NCode.PasswordGenerator draws every random choice from the operating system's cryptographic random number generator and
+returns a password only after your rules accept it. It does not choose your rules, clear a `string` it returns, or
+decide where a password goes next. The trust boundary is the calling process. This page names each side, so you know
+what to add around it.
+
+## What it guarantees
+
+The [assurance case](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/assurance-case.md) states four
+requirements.
+
+- **R1. Every random choice is cryptographic.** The password's length, each of its characters and their order come from
+  `System.Security.Cryptography.RandomNumberGenerator`.
+- **R2. A password meets its options.** A password that `Generate` or `GeneratePinned` returns or writes has a length
+  from `MinLength` to `MaxLength`, at least the minimum count of lowercase, uppercase, numeric and special characters,
+  no character repeated more than `MaxConsecutiveIdenticalCharacters` times in a row, and none of `ExcludedCharacters`.
+- **R3. Options that can't be met throw.** When the length drawn from the options is 0 or less, the buffer's length is
+  outside the length range, the minimum counts add up to zero or to more than the length, or no attempt within
+  `MaxAttempts` passes `IsValid`, `Generate` and `GeneratePinned` throw `InvalidOperationException` instead of
+  returning a weaker password. When no attempt passes, they first clear the buffer, so the last rejected attempt isn't
+  left in it.
+- **R4. The library keeps nothing.** It keeps no copy of a password it generates, and it logs, stores and sends
+  nothing.
+
+## What it does not protect
+
+- **The strength of your options.** The library enforces the options it is given and sets no floor of its own. The
+  defaults ask for 16 to 64 characters with at least one of each character class, but `SetLengthRange(4, 4)` produces
+  four-character passwords.
+- **A password in a `string`.** A password that `Generate()` returns as a `string` stays in memory until the garbage
+  collector reclaims it. To clear a password after use, call `GeneratePinned`, which returns it in a pinned buffer that
+  is zeroed when you dispose it, or generate it into a `Span<char>` you own and clear that. A `string` you copy out of
+  either one isn't cleared. The guide
+  [Keep a password out of a string](/guides/keep-a-password-out-of-a-string/) shows both.
+- **Where a password goes.** How your application stores, sends or shows a password is outside the trust boundary.
+- **A memory dump.** A password read from the process's memory or a crash dump is outside what the library protects:
+  the application owns its process.
+
+## Report a vulnerability
+
+Report a vulnerability privately, as the
+[security policy](https://github.com/NCodeGroup/PasswordGenerator/blob/main/SECURITY.md) says: on the repository's
+**Security** tab, choose **Report a vulnerability**. Never put it in a public issue, pull request or discussion, because
+that tells attackers about it before a fix exists. The policy also has what a report includes, the supported versions
+and how to verify a package. The
+[assurance case](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/assurance-case.md) holds the threat
+model.

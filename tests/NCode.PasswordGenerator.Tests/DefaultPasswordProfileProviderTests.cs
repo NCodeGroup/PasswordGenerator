@@ -47,6 +47,35 @@ public class DefaultPasswordProfileProviderTests : BaseTests
         return [.. result.Failures];
     }
 
+    #region Names Property Tests
+
+    [Fact]
+    public void Names_WhenTwoSectionsDefineTheSameName_ThenListsItOnce()
+    {
+        var first = BuildConfiguration(("Profiles:Admin:MinLength", "24"));
+        var second = BuildConfiguration(("Profiles:ADMIN:MinLength", "28"), ("Profiles:Team:MinLength", "20"));
+        var provider = BuildProvider(first, second);
+        string[] expected = [.. PasswordProfiles.Names, "Admin", "Team"];
+
+        var names = provider.Names;
+
+        Assert.Equal(expected, names);
+    }
+
+    [Fact]
+    public void Names_WhenASectionDefinesABuiltInName_ThenListsItOnlyAsBuiltIn()
+    {
+        var configuration = BuildConfiguration(("Profiles:owasp:MinLength", "24"), ("Profiles:Team:MinLength", "20"));
+        var provider = BuildProvider(configuration);
+        string[] expected = [.. PasswordProfiles.Names, "Team"];
+
+        var names = provider.Names;
+
+        Assert.Equal(expected, names);
+    }
+
+    #endregion
+
     #region Create Tests
 
     [Fact]
@@ -150,6 +179,31 @@ public class DefaultPasswordProfileProviderTests : BaseTests
 
         Assert.Equal([UnknownKeyMessage], exception.Failures);
         Assert.Equal("Admin", exception.OptionsName);
+    }
+
+    [Fact]
+    public void Create_GivenAnUnknownName_ThenThrowsAndListsTheProfiles()
+    {
+        var configuration = BuildConfiguration(("Profiles:Admin:MinLength", "24"));
+        var provider = BuildProvider(configuration);
+        string[] profiles = [.. PasswordProfiles.Names, "Admin"];
+        var names = string.Join(", ", profiles);
+        var expected = $"Unknown password profile 'Strict'. The profiles are {names}. (Parameter 'name')";
+
+        var exception = Assert.Throws<ArgumentException>(() => provider.Create("Strict"));
+
+        Assert.Equal(expected, exception.Message);
+        Assert.Equal("name", exception.ParamName);
+    }
+
+    [Fact]
+    public void Create_GivenANullName_ThenThrows()
+    {
+        var provider = BuildProvider();
+
+        var exception = Assert.Throws<ArgumentNullException>(() => provider.Create(null!));
+
+        Assert.Equal("name", exception.ParamName);
     }
 
     #endregion

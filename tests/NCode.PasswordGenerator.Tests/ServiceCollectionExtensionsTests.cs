@@ -157,8 +157,9 @@ public class ServiceCollectionExtensionsTests : BaseTests
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection([new("Profiles:Admin:Base", "Owasp"), new("Profiles:Admin:MinLength", "40")])
             .Build();
+        var section = configuration.GetSection("Profiles");
         var services = new ServiceCollection().AddPasswordGenerator("Admin");
-        services.AddPasswordProfiles(configuration.GetSection("Profiles"));
+        services.AddPasswordProfiles(section);
         await using var provider = services.BuildServiceProvider();
         var generator = provider.GetRequiredService<IPasswordGenerator>();
 
@@ -202,8 +203,9 @@ public class ServiceCollectionExtensionsTests : BaseTests
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection([new("Profiles:Admin:Base", "Missing")])
             .Build();
+        var section = configuration.GetSection("Profiles");
         await using var provider = new ServiceCollection()
-            .AddPasswordProfiles(configuration.GetSection("Profiles"))
+            .AddPasswordProfiles(section)
             .BuildServiceProvider();
         var startupValidator = provider.GetRequiredService<IAsyncStartupValidator>();
 
@@ -220,8 +222,9 @@ public class ServiceCollectionExtensionsTests : BaseTests
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection([new("Profiles:Admin:MinLength", null)])
             .Build();
+        var section = configuration.GetSection("Profiles");
         await using var provider = new ServiceCollection()
-            .AddPasswordProfiles(configuration.GetSection("Profiles"))
+            .AddPasswordProfiles(section)
             .BuildServiceProvider();
 
         var exception = Assert.Throws<OptionsValidationException>(() => provider.GetRequiredService<IPasswordProfileProvider>());

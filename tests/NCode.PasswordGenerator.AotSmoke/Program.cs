@@ -88,9 +88,11 @@ var profileSettings = new Dictionary<string, string?>
 };
 var profileConfiguration = new ConfigurationBuilder().AddInMemoryCollection(profileSettings).Build();
 
+var profileSection = profileConfiguration.GetSection("Profiles");
+
 var profileServices = new ServiceCollection();
 profileServices.AddPasswordGenerator("Admin");
-profileServices.AddPasswordProfiles(profileConfiguration.GetSection("Profiles"));
+profileServices.AddPasswordProfiles(profileSection);
 using var profileProvider = profileServices.BuildServiceProvider();
 
 var profiles = profileProvider.GetRequiredService<IPasswordProfileProvider>();

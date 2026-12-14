@@ -18,9 +18,10 @@ public class ProfileSamples
 
         string password = PasswordGenerator.Default.Generate(options);
         // end-snippet
+        var isValid = options.IsValid(password);
 
         Assert.InRange(password.Length, 15, 64);
-        Assert.True(options.IsValid(password));
+        Assert.True(isValid);
     }
 
     #endregion
@@ -49,11 +50,12 @@ public class ProfileSamples
         // end-snippet
 
         var wifiOptions = profiles.Create("Wifi");
+        var isValid = adminOptions.IsValid(password);
 
         Assert.Equal(24, adminOptions.MinLength);
         Assert.Equal(33, adminOptions.SpecialCharacters.Length);
         Assert.Equal(PasswordGeneratorOptions.AmbiguousCharacters, adminOptions.ExcludedCharacters);
-        Assert.True(adminOptions.IsValid(password));
+        Assert.True(isValid);
         Assert.Equal(12, wifiOptions.MaxLength);
         Assert.Equal(0, wifiOptions.MinSpecialCharacters);
         Assert.Equal(["Default", "Owasp", "Nist", "PciDss", "Admin", "Wifi"], profiles.Names);

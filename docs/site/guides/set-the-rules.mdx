@@ -1,7 +1,79 @@
 ---
 title: Set the rules
+description: Set the length, the minimum counts, the special characters and the excluded characters, and check a password you already have against the rules.
 sidebar:
   order: 2
 ---
 
-Written by a later step.
+import { Pitfalls } from '@ncodegroup/docs/components';
+
+You need passwords of a certain length that contain certain kinds of characters, and you set that as options. Each
+option has a `Set<Name>` method that returns the options, so the calls chain. The samples pass the options to
+`PasswordGenerator.Default.Generate`. [Rules, character sets and strength](/concepts/rules/) explains how the rules fit
+together.
+
+## Set the length
+
+`SetLengthRange(min, max)` sets the shortest and the longest length, both included. `SetLengthRange` throws
+`ArgumentOutOfRangeException` when `min` is above `max`. `SetExactLength(n)` sets both bounds to `n`.
+
+```cs snippet=RulesLengthRange
+```
+
+The generated length is never below the sum of the minimum counts. [ADR-1005](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1005-the-generated-length-is-never-below-the-minimum-character-counts.md)
+records that floor, and [ADR-1004](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1004-the-length-bounds-are-checked-as-a-pair-not-by-their-setters.md)
+records why the pair of bounds is checked as a whole.
+
+## Set the minimum counts
+
+Each of the four classes has a minimum count, 1 by default: `SetMinLowercaseCharacters`, `SetMinUppercaseCharacters`,
+`SetMinNumericCharacters` and `SetMinSpecialCharacters`. A password has at least that many characters of the class.
+
+```cs snippet=RulesMinimumCounts
+```
+
+## Choose the special characters
+
+`SetSpecialCharacters` replaces the characters that count as special. A password has only those special characters, and
+at least `MinSpecialCharacters` of them.
+
+```cs snippet=RulesSpecialCharacters
+```
+
+## Exclude characters
+
+`SetExcludedCharacters` removes characters from every class. `PasswordGeneratorOptions.AmbiguousCharacters` is
+`0O1Il|`, the characters that look alike. The longest run of one character is 2 by default, and
+`SetMaxConsecutiveIdenticalCharacters` changes it.
+
+```cs snippet=RulesExcludeAmbiguous
+```
+
+## Check a password you already have
+
+`IsValid` returns whether a password meets the rules. The generator calls it on every attempt, and you can call it on a
+password from elsewhere.
+
+```cs snippet=RulesIsValid
+```
+
+## Pitfalls
+
+<Pitfalls>
+
+- **A minimum of 0 to make a class optional.**
+  - *You write* `SetMinSpecialCharacters(0)` and expect passwords that may contain a special character.
+  - *What happens:* the class leaves the character set, so no password has a special character.
+  - *Write instead:* keep a minimum of 1 or more to include the class. No setting allows a class without requiring it.
+- **An exact length below the minimums.**
+  - *You write* `SetExactLength(3)` with minimum counts that add up to 4.
+  - *What happens:* `Generate` throws `InvalidOperationException`, and `AddPasswordGenerator` refuses the options when
+    the host starts.
+  - *Write instead:* lower the minimum counts or raise the length.
+- **Excluding a whole class that needs one.**
+  - *You write* `SetExcludedCharacters("0123456789")` with `MinNumericCharacters` at 1.
+  - *What happens:* `AddPasswordGenerator` refuses the options at start with "MinNumericCharacters is 1, but no numeric
+    character is left to choose from.", and `Generate` throws `ArgumentException`.
+  - *Write instead:* set that class's minimum to 0.
+
+</Pitfalls>

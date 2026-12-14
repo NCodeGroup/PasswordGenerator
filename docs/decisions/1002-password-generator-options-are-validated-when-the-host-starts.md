@@ -1,6 +1,6 @@
 # 1002. Password generator options are validated when the host starts
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 1005)
 - **Date:** 2026-11-27
 - **Deciders:** NCode Group maintainers
 

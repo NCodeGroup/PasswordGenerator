@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-13
 - **Deciders:** NCode Group maintainers
+- **Amends:** 1002
 
 ## Context
 
@@ -19,6 +20,11 @@ options. A test run can pass and production still fail.
 `MaxLength`. Equal bounds are unchanged, and options whose sum is above `MaxLength` still fail, as the validator
 reports.
 
+The validator keeps refusing a `MinLength` below 1, because a password has at least one character and the bound would
+mean nothing. This amends [ADR-1002](1002-password-generator-options-are-validated-when-the-host-starts.md), whose
+account of a `MinLength` below 1 as a random failure no longer holds when the minimum counts add up to at least 1:
+`Generate` never draws below that sum.
+
 ## Options considered
 
 - **Draw at least the sum (chosen).** Every option set the validator accepts generates, and no caller that works
@@ -31,7 +37,8 @@ reports.
 
 - `MinLength` is a lower bound on the password length, and a larger sum raises the shortest password drawn.
 - A password is never shorter than the sum of the minimum counts.
-- A `MinLength` below 1 is still reported by the validator.
+- ADR-1002 stays accepted; its description of a `MinLength` below 1 as a random failure is amended by this record, and
+  the validator's `MinLength` rule is unchanged.
 
 ## References
 

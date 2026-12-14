@@ -103,9 +103,13 @@ public class DefaultPasswordProfileProviderTests : BaseTests
             ("Profiles:Team:MinSpecialCharacters", "2"));
         var provider = BuildProvider(configuration);
 
+        var defaults = new PasswordGeneratorOptions();
+        var pciDss = PasswordProfiles.Create(PasswordProfiles.PciDss);
+        Assert.NotEqual(defaults.MinLength, pciDss.MinLength);
+
         var options = provider.Create("Admin");
 
-        Assert.Equal(12, options.MinLength);
+        Assert.Equal(pciDss.MinLength, options.MinLength);
         Assert.Equal(40, options.MaxLength);
         Assert.Equal(2, options.MinSpecialCharacters);
     }
@@ -233,8 +237,12 @@ public class DefaultPasswordProfileProviderTests : BaseTests
 
         var failures = GetFailures(configuration);
 
-        Assert.Contains("Profile 'Admin' has a cycle of base profiles: Admin -> Team -> Admin.", failures);
-        Assert.Contains("Profile 'Team' has a cycle of base profiles: Team -> Admin -> Team.", failures);
+        Assert.Equal(
+            [
+                "Profile 'Admin' has a cycle of base profiles: Admin -> Team -> Admin.",
+                "Profile 'Team' has a cycle of base profiles: Team -> Admin -> Team.",
+            ],
+            failures);
     }
 
     [Fact]

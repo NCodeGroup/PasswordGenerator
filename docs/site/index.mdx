@@ -21,6 +21,13 @@ hero:
 
 import { Badges, Card, CardGrid, LinkCard, Situations } from '@ncodegroup/docs/components';
 
+:::note[OWASP guidance for generated passwords]
+Every character of a password comes from `RandomNumberGenerator`, as OWASP's ASVS 5.0 V6.4.1 asks of a system-generated
+password. The defaults ask for 16 to 64 characters, above the 15 below which OWASP's Authentication Cheat Sheet calls a
+password weak when no multifactor authentication is in use. Expiring a generated password and what you accept from users
+stay with your application. [See each OWASP requirement and who meets it](/security/owasp-guidance/).
+:::
+
 ## Start here
 
 <CardGrid>
@@ -73,6 +80,7 @@ import { Badges, Card, CardGrid, LinkCard, Situations } from '@ncodegroup/docs/c
   - [see what it protects](/security/what-it-protects/)
 - **I review the library, and I need to know…**
   - [what it guarantees and what it does not protect](/security/what-it-protects/)
+  - [how it relates to OWASP guidance](/security/owasp-guidance/)
   - [how the rules, the character sets and the strength estimate work](/concepts/rules/)
   - [why it is built this way](/reference/decisions/)
 

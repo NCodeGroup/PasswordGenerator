@@ -35,10 +35,8 @@ generator.Generate(spanOptions, span);
 var spanIsValid = spanOptions.IsValid(span);
 Check(spanIsValid, "span");
 
-using (var owner = generator.GeneratePinned())
-{
-    Check(owner.Memory.Length >= 16, "pinned buffer");
-}
+using var owner = generator.GeneratePinned();
+Check(owner.Memory.Length >= 16, "pinned buffer");
 
 var enumerated = generator.Take(3).Count();
 Check(enumerated == 3, "enumeration");

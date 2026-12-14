@@ -1,14 +1,1 @@
 #nullable enable
-const NCode.PasswordGenerator.PasswordProfiles.Default = "Default" -> string!
-const NCode.PasswordGenerator.PasswordProfiles.Nist = "Nist" -> string!
-const NCode.PasswordGenerator.PasswordProfiles.Owasp = "Owasp" -> string!
-const NCode.PasswordGenerator.PasswordProfiles.PciDss = "PciDss" -> string!
-NCode.PasswordGenerator.IPasswordProfileProvider
-NCode.PasswordGenerator.IPasswordProfileProvider.Create(string! name) -> NCode.PasswordGenerator.PasswordGeneratorOptions!
-NCode.PasswordGenerator.IPasswordProfileProvider.Names.get -> System.Collections.Generic.IReadOnlyList<string!>!
-NCode.PasswordGenerator.PasswordProfiles
-static NCode.PasswordGenerator.PasswordProfiles.Create(string! name) -> NCode.PasswordGenerator.PasswordGeneratorOptions!
-static NCode.PasswordGenerator.PasswordProfiles.Names.get -> System.Collections.Generic.IReadOnlyList<string!>!
-static NCode.PasswordGenerator.ServiceCollectionExtensions.AddPasswordGenerator(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! profile, System.Action<NCode.PasswordGenerator.PasswordGeneratorOptions!>! configureOptions) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
-static NCode.PasswordGenerator.ServiceCollectionExtensions.AddPasswordGenerator(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! profile) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
-static NCode.PasswordGenerator.ServiceCollectionExtensions.AddPasswordProfiles(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! profiles) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

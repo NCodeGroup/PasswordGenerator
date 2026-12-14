@@ -102,6 +102,35 @@ jobs:
         if: hashFiles('**/*.csproj', '**/*.sln', '**/*.slnx') != ''
         run: ./.template/Test-ReproducibleBuild.ps1
 
+  # Publishes the Native AOT smoke application and runs it on Linux and Windows, so a change that breaks trimming
+  # or Native AOT fails here (ADR-1006). Native AOT links with the platform's native toolchain: on Linux the job
+  # installs clang and zlib1g-dev itself, and on Windows it relies on the runner image for Visual Studio's C++
+  # tools, so the publish fails if the image drops them. It holds no permission beyond the workflow's contents: read.
+  native-aot:
+    name: Native AOT smoke test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/install-dotnet
+      - name: Install the native toolchain
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends clang zlib1g-dev
+      - name: Publish and run the smoke application
+        run: ./build/Test-Aot.ps1
+
   # Checks every Markdown file Git tracks outside a vendor/ folder, whose copies keep their source's links: each
   # relative link and heading anchor points to something that exists. The merge gate requires this job (the template's
   # ADR-0064). It runs on the runner's own Node.js, in any stack, and holds no permission beyond the workflow's

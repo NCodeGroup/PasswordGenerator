@@ -9,6 +9,7 @@ A GitHub Codespace or a dev container has all of these: [.devcontainer/devcontai
 - Git, and PowerShell 7.6 or later (`pwsh`), in which every command here runs from the repository root.
 - The .NET SDK that [global.json](global.json) selects, and the runtime of each older .NET a test project targets, which `./build/Get-TestRuntimes.ps1` names. `./build/Install-Dotnet.ps1` installs both beside the .NET that runs `dotnet`, or into the folder `-InstallDir` names; run it as an administrator, or with `sudo`, when .NET is installed system-wide.
 - On Windows, `git config --global core.longpaths true`, once: a plan's worktree under `.claude/worktrees/` can pass Windows' 260-character path limit.
+- To run `./build/Test-Aot.ps1`, the platform's native toolchain: the "Desktop development with C++" workload of Visual Studio or its Build Tools on Windows, or `clang` and `zlib1g-dev` on Ubuntu. The Definition of Done doesn't need it.
 
 ## Set Up
 
@@ -23,6 +24,7 @@ Once in each clone, run `git config core.hooksPath .githooks`. It turns on `.git
 | Definition of Done, the full gate | `./build/dod.ps1` |
 | The local gate before a push | `./build/dod.ps1 -Fast` |
 | Only the tests a filter matches | `./build/dod.ps1 -Fast -Filter 'FullyQualifiedName~OrderStore'` |
+| Publish and run the Native AOT smoke application, as CI's `native-aot` job does | `./build/Test-Aot.ps1` |
 
 The Definition of Done checks the decision index, checks the Markdown links as CI's Markdown checks job does when Node.js is on `PATH`, builds in Release with warnings as errors, runs the tests, packs and ends with `Definition of Done: PASSED`. CI runs `./build/dod.ps1` on every pull request, and `./.template/Test-FileHeaders.ps1`, which fails on a source file without the copyright and SPDX license lines; `./.template/Test-FileHeaders.ps1 -Fix` adds them.
 

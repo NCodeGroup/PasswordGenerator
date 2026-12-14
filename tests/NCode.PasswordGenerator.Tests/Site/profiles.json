@@ -1,0 +1,16 @@
+{
+  "PasswordGenerator": {
+    "Profiles": {
+      "Admin": {
+        "Base": "Owasp",
+        "MinLength": 24,
+        "ExcludedCharacters": "0O1Il|"
+      },
+      "Wifi": {
+        "MinLength": 12,
+        "MaxLength": 12,
+        "MinSpecialCharacters": 0
+      }
+    }
+  }
+}

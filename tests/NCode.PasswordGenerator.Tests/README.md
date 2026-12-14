@@ -8,6 +8,7 @@ The unit tests for [NCode.PasswordGenerator](../../src/NCode.PasswordGenerator/R
 | File                                        | Covers                                                                           |
 |---------------------------------------------|----------------------------------------------------------------------------------|
 | `PasswordGeneratorTests.cs`                 | Generation, lengths, retries and errors                                          |
+| `PasswordGeneratorPropertyTests.cs`         | FsCheck property tests of the password rules                                     |
 | `PasswordGeneratorOptionsTests.cs`          | Options, setters, `IsValid`, `CharacterSet`, exclusions and the entropy estimate |
 | `PasswordGeneratorOptionsValidatorTests.cs` | The validation rules                                                             |
 | `PinnedPasswordBufferTests.cs`              | The pinned buffer and its zeroing                                                |

@@ -8,6 +8,8 @@ namespace NCode.PasswordGenerator.Tests.Site;
 
 public class ProfileSamples
 {
+    #region Create Tests
+
     [Fact]
     public void Create_WithABuiltInProfile_ReturnsOptionsThatGenerateAPassword()
     {
@@ -20,6 +22,10 @@ public class ProfileSamples
         Assert.InRange(password.Length, 15, 64);
         Assert.True(options.IsValid(password));
     }
+
+    #endregion
+
+    #region AddPasswordProfiles Tests
 
     [Fact]
     public async Task AddPasswordProfiles_WithAConfigurationSection_CreatesTheProfilesItDefines()
@@ -52,4 +58,6 @@ public class ProfileSamples
         Assert.Equal(0, wifiOptions.MinSpecialCharacters);
         Assert.Equal(["Default", "Owasp", "Nist", "PciDss", "Admin", "Wifi"], profiles.Names);
     }
+
+    #endregion
 }

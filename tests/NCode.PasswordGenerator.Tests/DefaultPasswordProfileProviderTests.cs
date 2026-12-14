@@ -13,24 +13,34 @@ public class DefaultPasswordProfileProviderTests : BaseTests
         "MinLowercaseCharacters, MinUppercaseCharacters, MinNumericCharacters, MinSpecialCharacters, " +
         "SpecialCharacters, ExcludedCharacters, MaxConsecutiveIdenticalCharacters, MaxAttempts, MaxEnumerations.";
 
-    private static IConfigurationRoot BuildConfiguration(params (string Key, string? Value)[] settings) =>
-        new ConfigurationBuilder()
-            .AddInMemoryCollection(settings.Select(setting => new KeyValuePair<string, string?>(setting.Key, setting.Value)))
+    private static IConfigurationRoot BuildConfiguration(params (string Key, string? Value)[] settings)
+    {
+        var pairs = settings.Select(setting => new KeyValuePair<string, string?>(setting.Key, setting.Value));
+        return new ConfigurationBuilder()
+            .AddInMemoryCollection(pairs)
             .Build();
+    }
 
     private static PasswordProfileSources BuildSources(params IConfiguration[] configurations)
     {
         var sources = new PasswordProfileSources();
-        sources.Sections.AddRange(configurations.Select(configuration => configuration.GetSection("Profiles")));
+        var sections = configurations.Select(configuration => configuration.GetSection("Profiles"));
+        sources.Sections.AddRange(sections);
         return sources;
     }
 
-    private static DefaultPasswordProfileProvider BuildProvider(params IConfiguration[] configurations) =>
-        new(Options.Create(BuildSources(configurations)));
+    private static DefaultPasswordProfileProvider BuildProvider(params IConfiguration[] configurations)
+    {
+        var sources = BuildSources(configurations);
+        var accessor = Options.Create(sources);
+        return new DefaultPasswordProfileProvider(accessor);
+    }
 
     private static string[] GetFailures(IConfiguration configuration)
     {
-        var result = new PasswordProfileSourcesValidator().Validate(null, BuildSources(configuration));
+        var validator = new PasswordProfileSourcesValidator();
+        var sources = BuildSources(configuration);
+        var result = validator.Validate(null, sources);
 
         Assert.True(result.Failed);
         Assert.NotNull(result.Failures);
@@ -120,7 +130,8 @@ public class DefaultPasswordProfileProviderTests : BaseTests
     {
         var configuration = BuildConfiguration(("Profiles:Admin:MinLength", "24"));
         var provider = BuildProvider(configuration);
-        Assert.Equal(24, provider.Create("Admin").MinLength);
+        var first = provider.Create("Admin");
+        Assert.Equal(24, first.MinLength);
 
         configuration["Profiles:Admin:MinLength"] = "30";
         var options = provider.Create("Admin");

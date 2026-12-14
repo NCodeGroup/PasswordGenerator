@@ -9,7 +9,7 @@ conduct_contact: ''
 contributions: curated
 coverage_gate: false
 csharp_format: false
-docs_url: ''
+docs_url: https://passwordgenerator.ncode.io/
 license: Apache-2.0
 main_project: src/NCode.PasswordGenerator/NCode.PasswordGenerator.csproj
 nuget_package: true

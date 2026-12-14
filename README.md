@@ -10,6 +10,7 @@
   <a href="https://www.nuget.org/packages/NCode.PasswordGenerator/"><img alt="NuGet downloads" src="https://img.shields.io/nuget/dt/NCode.PasswordGenerator?logo=nuget"></a>
   <a href="https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI" src="https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="https://www.nuget.org/packages/NCode.PasswordGenerator#supportedframeworks-body-tab"><img alt="Target framework" src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FPasswordGenerator%2Fmain%2Fsrc%2FNCode.PasswordGenerator%2FNCode.PasswordGenerator.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4"></a>
+  <a href="https://passwordgenerator.ncode.io/"><img alt="Documentation" src="https://img.shields.io/badge/docs-passwordgenerator.ncode.io-512BD4"></a>
   <a href="LICENSE.txt"><img alt="License" src="https://img.shields.io/github/license/NCodeGroup/PasswordGenerator"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/NCodeGroup/PasswordGenerator"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/NCodeGroup/PasswordGenerator/badge"></a>
   <a href="https://www.bestpractices.dev/projects/17267"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17267/badge"></a>
@@ -110,6 +111,7 @@ dotnet test
 ## Project
 
 <!-- template:readme-project -->
+- [Documentation site](https://passwordgenerator.ncode.io/): the guides and the API reference.
 - [Issues](https://github.com/NCodeGroup/PasswordGenerator/issues): report a bug or ask for a feature.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build, test and propose a change.
 - [SECURITY.md](SECURITY.md): how to report a vulnerability privately.

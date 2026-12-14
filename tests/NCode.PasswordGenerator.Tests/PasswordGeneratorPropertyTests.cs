@@ -64,16 +64,25 @@ public class PasswordGeneratorPropertyTests
     #region Generate Tests
 
     [Property(Replay = ReplaySeed)]
-    public Property Generate_GivenAnyValidRules_ReturnsPasswordInRangeThatIsValid() =>
+    public Property Generate_GivenAnyValidRules_ReturnsPasswordInRange() =>
         Prop.ForAll(RulesArbitrary, rules =>
         {
             var options = rules.ToOptions();
 
             var password = new PasswordGenerator().Generate(options);
 
-            return password.Length >= rules.MinLength &&
-                   password.Length <= rules.MaxLength &&
-                   options.IsValid(password);
+            return password.Length >= rules.MinLength && password.Length <= rules.MaxLength;
+        });
+
+    [Property(Replay = ReplaySeed)]
+    public Property Generate_GivenAnyValidRules_ReturnsValidPassword() =>
+        Prop.ForAll(RulesArbitrary, rules =>
+        {
+            var options = rules.ToOptions();
+
+            var password = new PasswordGenerator().Generate(options);
+
+            return options.IsValid(password);
         });
 
     [Property(Replay = ReplaySeed)]
@@ -114,10 +123,20 @@ public class PasswordGeneratorPropertyTests
 
             var password = new PasswordGenerator().Generate(options);
 
-            return password.Count(options.SpecialCharacters.Contains) >= rules.MinSpecial &&
-                   password.Count(char.IsAsciiDigit) >= rules.MinNumeric &&
-                   password.Count(char.IsAsciiLetterLower) >= rules.MinLowercase &&
-                   password.Count(char.IsAsciiLetterUpper) >= rules.MinUppercase;
+            var specialCount = password.Count(options.SpecialCharacters.Contains);
+            var numericCount = password.Count(char.IsAsciiDigit);
+            var lowercaseCount = password.Count(char.IsAsciiLetterLower);
+            var uppercaseCount = password.Count(char.IsAsciiLetterUpper);
+
+            var special = Prop.Label(specialCount >= rules.MinSpecial, "special");
+            var numeric = Prop.Label(numericCount >= rules.MinNumeric, "numeric");
+            var lowercase = Prop.Label(lowercaseCount >= rules.MinLowercase, "lowercase");
+            var uppercase = Prop.Label(uppercaseCount >= rules.MinUppercase, "uppercase");
+
+            var specialAndNumeric = Prop.And(special, numeric);
+            var lowercaseAndUppercase = Prop.And(lowercase, uppercase);
+
+            return Prop.And(specialAndNumeric, lowercaseAndUppercase);
         });
 
     #endregion

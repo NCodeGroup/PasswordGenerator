@@ -1,8 +1,55 @@
 ---
 title: Publish with trimming or Native AOT
+description: Publish an app that uses NCode.PasswordGenerator with trimming or Native AOT, and bind the options without reflection.
 sidebar:
   order: 6
   label: Trim and Native AOT
 ---
 
-Written by a later step.
+import { Pitfalls } from '@ncodegroup/docs/components';
+
+You publish an application with trimming or Native AOT and it uses NCode.PasswordGenerator. The package supports both,
+and the one step that is yours is binding the options from configuration without reflection.
+
+## What the package supports
+
+The package is trim-compatible and Native AOT-compatible. It sets `IsTrimmable` and `IsAotCompatible`, so its build
+reports any trim or AOT warning, and it uses no reflection that the trimmer can't see:
+
+```xml file=src/NCode.PasswordGenerator/NCode.PasswordGenerator.csproj from="<IsAotCompatible>" to="<IsTrimmable>"
+```
+
+## Bind the options from configuration
+
+Binding the options, as in [Load the options from configuration](/guides/load-options-from-configuration/), is your
+app's call to `Configure<PasswordGeneratorOptions>`. It binds without reflection through the configuration binding
+source generator. `PublishAot` turns the generator on. An app that only trims turns it on in its project file:
+
+```xml
+<PropertyGroup>
+  <EnableConfigurationBindingGenerator>true</EnableConfigurationBindingGenerator>
+</PropertyGroup>
+```
+
+## How CI proves it
+
+The `native-aot` job in CI runs `build/Test-Aot.ps1`. It publishes a smoke application with `PublishAot`. The
+application generates passwords, resolves the generator from dependency injection, binds the options from
+configuration and checks the validation on every change. This part of it binds the options:
+
+```cs file=tests/NCode.PasswordGenerator.AotSmoke/Program.cs from="var settings = new Dictionary" to="configuration binding"
+```
+
+[ADR-1006](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1006-the-library-is-native-aot-compatible-and-ci-publishes-a-smoke-application.md)
+records the decision.
+
+## Pitfalls
+
+<Pitfalls>
+
+- **Trimming without the binding generator.**
+  - *You write* `Configure<PasswordGeneratorOptions>(section)` in an app that trims and does not use `PublishAot`.
+  - *What happens:* the call binds by reflection, which trimming can break.
+  - *Write instead:* turn on `EnableConfigurationBindingGenerator` in the project file.
+
+</Pitfalls>

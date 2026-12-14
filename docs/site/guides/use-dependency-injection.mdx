@@ -1,8 +1,67 @@
 ---
 title: Use dependency injection
+description: Register the password generator with AddPasswordGenerator, keep a registration of your own, and learn when the options are validated.
 sidebar:
   order: 4
   label: Dependency injection
 ---
 
-Written by a later step.
+import { Pitfalls } from '@ncodegroup/docs/components';
+
+You have an application that builds a service collection and a class that needs passwords. `AddPasswordGenerator`
+registers the generator and its options, and the class takes an `IPasswordGenerator` in its constructor.
+
+## Register the generator
+
+`AddPasswordGenerator` registers `PasswordGenerator` as the singleton `IPasswordGenerator`. The class that needs a
+password takes the interface:
+
+```cs snippet=AccountService
+```
+
+Pass a callback to set the options:
+
+```cs snippet=AddPasswordGenerator
+```
+
+`AddPasswordGenerator()` without arguments uses the default options. To read the options from a configuration file
+instead, see [Load the options from configuration](/guides/load-options-from-configuration/).
+
+## Keep your own registration
+
+`AddPasswordGenerator` leaves an `IPasswordGenerator` that you registered earlier in place. The sample registers
+`PasswordGenerator.Default` first, and the container resolves that instance:
+
+```cs snippet=KeepYourOwnRegistration
+```
+
+## When the options are validated
+
+The options are validated when the host starts (`ValidateOnStart`) and when `IOptions<PasswordGeneratorOptions>` is
+first read. An app without a host reads them when it first resolves the generator. Options that can't generate a
+password throw `OptionsValidationException`, and its `Failures` list every broken rule, not only the first. This sample
+sets a `MinLength` of 0 and a `MaxLength` of 2:
+
+```cs snippet=ValidationFailures
+```
+
+`failures` then holds "MinLength must be at least 1, but is 0." and "The minimum character counts add up to 4, more than
+MaxLength (2).". [Set the rules](/guides/set-the-rules/) covers the rules that these checks enforce, and
+[Errors](/reference/errors/) lists the messages.
+
+## Pitfalls
+
+<Pitfalls>
+
+- **Expecting AddPasswordGenerator to throw.**
+  - *You write* `services.AddPasswordGenerator(options => options.SetMinLength(0))` and expect the call to throw.
+  - *What happens:* the call succeeds. The failure comes when the host starts or when the options are first read.
+  - *Write instead:* resolve the generator in a test, so that a broken rule fails there and not in production.
+- **Changing the shared options.**
+  - *You write* `provider.GetRequiredService<IOptions<PasswordGeneratorOptions>>().Value.SetExactLength(8)` to change
+    one call.
+  - *What happens:* the call changes the instance that the singleton generator holds, so every later call uses a length
+    of 8.
+  - *Write instead:* `generator.Generate(o => o.SetExactLength(8))` for one call. The callback runs on a copy.
+
+</Pitfalls>

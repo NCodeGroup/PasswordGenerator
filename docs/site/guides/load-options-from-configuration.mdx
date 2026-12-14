@@ -1,8 +1,57 @@
 ---
 title: Load the options from configuration
+description: Bind a configuration section to PasswordGeneratorOptions, and know which keys the binder reads and which it ignores.
 sidebar:
   order: 5
   label: Configuration
 ---
 
-Written by a later step.
+import { Pitfalls } from '@ncodegroup/docs/components';
+
+You keep the password rules in a configuration file, such as `appsettings.json`, and want the generator to use them. You
+register the generator and bind a configuration section to `PasswordGeneratorOptions`.
+
+## The configuration
+
+This file sets a length range of 20 to 32, at least two special characters, and the ambiguous characters excluded:
+
+```json file=tests/NCode.PasswordGenerator.Tests/Site/appsettings.json
+```
+
+## Bind the section
+
+Register the generator, then bind the section with `Configure<PasswordGeneratorOptions>`. The sample builds its own
+configuration so that it runs as a test. An ASP.NET Core app uses `builder.Configuration` and `builder.Services`
+instead.
+
+```cs snippet=BindFromConfiguration
+```
+
+`Configure` with an `IConfiguration` comes from `Microsoft.Extensions.Options.ConfigurationExtensions`, which ASP.NET
+Core and the .NET Generic Host already reference.
+
+## The keys
+
+The keys are the properties that have a getter and a setter: `MinLength`, `MaxLength`, `MinLowercaseCharacters`,
+`MinUppercaseCharacters`, `MinNumericCharacters`, `MinSpecialCharacters`, `SpecialCharacters`, `ExcludedCharacters`,
+`MaxConsecutiveIdenticalCharacters`, `MaxAttempts` and `MaxEnumerations`.
+
+The `MinLength` and `MaxLength` setters accept any value, so a section can set any range in any order, such as a
+`MinLength` of 80 and a `MaxLength` of 100. `AddPasswordGenerator` checks the pair when the host starts. See
+[Use dependency injection](/guides/use-dependency-injection/) for when that happens, and
+[Options](/reference/options/) for each option.
+
+## Pitfalls
+
+<Pitfalls>
+
+- **A misspelled key.**
+  - *You write* `"MinLenght": 20` in the section.
+  - *What happens:* the binder ignores the key, the default `MinLength` of 16 stays, and nothing reports it.
+  - *Write instead:* check each key against the list above, and read the options in a test to confirm the values.
+- **ExactLength in the section.**
+  - *You write* `"ExactLength": 24` in the section.
+  - *What happens:* `ExactLength` has a setter and no getter, so the binder skips it.
+  - *Write instead:* set `MinLength` and `MaxLength` to the same value.
+
+</Pitfalls>

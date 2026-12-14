@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 using NCode.PasswordGenerator;
 
 // Exercises the library the way an app publishes it with Native AOT: generation, dependency injection, binding
-// the options from configuration and validation. It exits 0 when every check holds.
+// the options from configuration, validation and profiles. It exits 0 when every check holds.
 const string configurationSection = "PasswordGenerator";
 
 var failures = new List<string>();
@@ -80,6 +80,27 @@ catch (OptionsValidationException)
 }
 
 Check(invalidRefused, "invalid options refused");
+
+var profileSettings = new Dictionary<string, string?>
+{
+    ["Profiles:Admin:Base"] = "Owasp",
+    ["Profiles:Admin:MinLength"] = "24",
+};
+var profileConfiguration = new ConfigurationBuilder().AddInMemoryCollection(profileSettings).Build();
+
+var profileServices = new ServiceCollection();
+profileServices.AddPasswordGenerator("Admin");
+profileServices.AddPasswordProfiles(profileConfiguration.GetSection("Profiles"));
+using var profileProvider = profileServices.BuildServiceProvider();
+
+var profiles = profileProvider.GetRequiredService<IPasswordProfileProvider>();
+var admin = profiles.Create("Admin");
+var pciDss = profiles.Create(PasswordProfiles.PciDss);
+Check(admin is { MinLength: 24, MaxLength: 64 } && pciDss is { MinLength: 12, MinSpecialCharacters: 0 }, "profiles");
+
+var profilePassword = profileProvider.GetRequiredService<IPasswordGenerator>().Generate();
+var profilePasswordIsValid = admin.IsValid(profilePassword);
+Check(profilePasswordIsValid, "profile as the default options");
 
 foreach (var failure in failures)
 {

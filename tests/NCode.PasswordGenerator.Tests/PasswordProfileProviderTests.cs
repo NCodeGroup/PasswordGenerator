@@ -28,6 +28,15 @@ public class PasswordProfileProviderTests : BaseTests
     private static PasswordProfileProvider BuildProvider(params IConfiguration[] configurations) =>
         new(Options.Create(BuildSources(configurations)));
 
+    private static string[] GetFailures(IConfiguration configuration)
+    {
+        var result = new PasswordProfileSourcesValidator().Validate(null, BuildSources(configuration));
+
+        Assert.True(result.Failed);
+        Assert.NotNull(result.Failures);
+        return [.. result.Failures];
+    }
+
     #region Create Tests
 
     [Fact]
@@ -130,6 +139,57 @@ public class PasswordProfileProviderTests : BaseTests
 
         Assert.Equal([UnknownKeyMessage], exception.Failures);
         Assert.Equal("Admin", exception.OptionsName);
+    }
+
+    #endregion
+
+    #region Validate Tests
+
+    [Theory]
+    [InlineData("Profiles:Admin:MinLenght", "24", UnknownKeyMessage)]
+    [InlineData("Profiles:Admin:MinLength", "long", "Profile 'Admin' has the value 'long' for 'MinLength', which isn't a whole number.")]
+    [InlineData("Profiles:Admin:MinLength", null, "Profile 'Admin' has no value for 'MinLength'.")]
+    [InlineData("Profiles:Admin:Base", "Missing", "Profile 'Admin' has the base profile 'Missing', which doesn't exist.")]
+    [InlineData("Profiles:owasp:MinLength", "24", "Profile 'owasp' has the name of a built-in profile. Give it another name.")]
+    public void Validate_WhenAProfileIsNotValid_ThenFailsWithItsMessage(string key, string? value, string expected)
+    {
+        var configuration = BuildConfiguration((key, value));
+
+        var failures = GetFailures(configuration);
+
+        Assert.Equal([expected], failures);
+    }
+
+    [Fact]
+    public void Validate_WhenBaseProfilesFormACycle_ThenFails()
+    {
+        var configuration = BuildConfiguration(("Profiles:Admin:Base", "Team"), ("Profiles:Team:Base", "Admin"));
+
+        var failures = GetFailures(configuration);
+
+        Assert.Contains("Profile 'Admin' has a cycle of base profiles: Admin -> Team -> Admin.", failures);
+        Assert.Contains("Profile 'Team' has a cycle of base profiles: Team -> Admin -> Team.", failures);
+    }
+
+    [Fact]
+    public void Validate_WhenTheRulesCannotGenerate_ThenFails()
+    {
+        const string expected = "Profile 'Admin': MinLength is 80, more than MaxLength (70).";
+        var configuration = BuildConfiguration(("Profiles:Admin:MinLength", "80"), ("Profiles:Admin:MaxLength", "70"));
+
+        var failures = GetFailures(configuration);
+
+        Assert.Equal([expected], failures);
+    }
+
+    [Fact]
+    public void Validate_WhenAProfileIsAnotherProfilesBase_ThenListsItsProblemOnce()
+    {
+        var configuration = BuildConfiguration(("Profiles:Admin:Base", "Team"), ("Profiles:Team:MaxAttempts", "0"));
+
+        var failures = GetFailures(configuration);
+
+        Assert.Equal(["Profile 'Team': MaxAttempts must be at least 1, but is 0."], failures);
     }
 
     #endregion

@@ -77,6 +77,27 @@ internal class PasswordProfileProvider : IPasswordProfileProvider
         return options;
     }
 
+    internal IReadOnlyList<string> GetErrors()
+    {
+        var errors = new List<string>();
+        foreach (var section in _sources.Sections)
+        {
+            foreach (var child in section.GetChildren())
+            {
+                if (PasswordProfiles.Names.Contains(child.Key, StringComparer.OrdinalIgnoreCase))
+                {
+                    errors.Add($"Profile '{child.Key}' has the name of a built-in profile. Give it another name.");
+                    continue;
+                }
+
+                Build(child.Key, [], errors);
+            }
+        }
+
+        // A profile that is another's base is built again for itself, so the same problem can be found twice.
+        return errors.Distinct().ToList();
+    }
+
     private IConfigurationSection? FindSection(string name)
     {
         for (var index = _sources.Sections.Count - 1; index >= 0; index--)

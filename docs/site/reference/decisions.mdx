@@ -1,7 +1,22 @@
 ---
 title: Decision records
+description: The decisions behind NCode.PasswordGenerator, one record each, with the reason for each choice and the options it set aside.
 sidebar:
   order: 4
 ---
 
-Written by a later step.
+Each decision of NCode.PasswordGenerator that someone would otherwise question again is a short record in the
+repository, changed in the same pull request as the code it explains. This page lists them in order, each with its
+decision.
+
+- [ADR-1000](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1000-the-library-targets-the-newest-dotnet-lts-release.md): The library targets the newest .NET LTS release only.
+- [ADR-1001](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1001-pinned-password-buffers-are-default-interface-members.md): Pinned password buffers are default interface members.
+- [ADR-1002](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1002-password-generator-options-are-validated-when-the-host-starts.md): Password generator options are validated when the host starts.
+- [ADR-1003](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1003-options-reject-an-out-of-range-value-with-argument-out-of-range-exception.md): Options reject an out-of-range value with ArgumentOutOfRangeException.
+- [ADR-1004](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1004-the-length-bounds-are-checked-as-a-pair-not-by-their-setters.md): The length bounds are checked as a pair, not by their setters (amends 1003).
+- [ADR-1005](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1005-the-generated-length-is-never-below-the-minimum-character-counts.md): The generated length is never below the minimum character counts (amends 1002).
+- [ADR-1006](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1006-the-library-is-native-aot-compatible-and-ci-publishes-a-smoke-application.md): The library is Native AOT compatible, and CI publishes a smoke application to prove it.
+- [ADR-1007](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1007-the-documentation-site-is-served-at-passwordgenerator-ncode-io.md): The documentation site is served at passwordgenerator.ncode.io.
+
+The records numbered below 1000 are the project template's, in the
+[project template's decision records](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/project-template/README.md).

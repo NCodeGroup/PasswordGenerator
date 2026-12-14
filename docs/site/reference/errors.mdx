@@ -1,0 +1,59 @@
+---
+title: Errors
+description: The exception types and messages that options, generators and pinned buffers produce, with the rule that raises each one.
+sidebar:
+  order: 3
+---
+
+Each message below is the library's own text, except the one from .NET that a section names. A `{Name}` in a message
+stands for the value of that option or number.
+
+## Options refused at start
+
+`AddPasswordGenerator` rejects options that can't generate a password with an `OptionsValidationException`, and its
+`Failures` list holds one message for each rule that is broken. The messages come in this order:
+
+- `At least one character set must have a minimum greater than zero.`
+- `MinLength must be at least 1, but is {MinLength}.`
+- `MinLength is {MinLength}, more than MaxLength ({MaxLength}).`
+- `The minimum character counts add up to {sum}, more than MaxLength ({MaxLength}).`
+- `MaxAttempts must be at least 1, but is {MaxAttempts}.`
+- `MaxConsecutiveIdenticalCharacters must be at least 1, but is {MaxConsecutiveIdenticalCharacters}.`
+- `MinLowercaseCharacters is {MinLowercaseCharacters}, but no lowercase character is left to choose from.`
+- `MinUppercaseCharacters is {MinUppercaseCharacters}, but no uppercase character is left to choose from.`
+- `MinNumericCharacters is {MinNumericCharacters}, but no numeric character is left to choose from.`
+- `MinSpecialCharacters is {MinSpecialCharacters}, but no special character is left to choose from.`
+
+## Errors from a generator
+
+`Generate` and `GeneratePinned` throw `InvalidOperationException` with one of these messages:
+
+- `MinLength cannot be greater than MaxLength.`
+- `The requested password length is too small.`
+- `The requested password length is too large.`
+- `At least one character set must have a minimum greater than zero.`
+- `The provided destination buffer is too small to hold the minimum amount of required characters.`
+- `Too many attempts.`
+
+`Too many attempts.` means that no valid password was found in `MaxAttempts` tries. The buffer is cleared before the
+exception is thrown.
+
+They throw `ArgumentException` when a class with a minimum above 0 has no character left. This happens only for options
+that `AddPasswordGenerator` didn't validate. The exception comes from .NET's `RandomNumberGenerator.GetItems`, not from
+the library, so its message is .NET's: on the current .NET LTS release it is
+`Span may not be empty. (Parameter 'choices')`.
+
+## Errors from the options
+
+These members throw `ArgumentOutOfRangeException`:
+
+- `SetLengthRange` throws it with the message `minLength cannot be greater than maxLength.` when `minLength` is above
+  `maxLength`.
+- `EstimateEntropyBits` throws it when `length` is negative.
+
+## Errors from a pinned buffer
+
+- `Memory` throws `ObjectDisposedException` after you dispose the owner.
+- An `IPasswordGenerator` that is implemented outside the library throws `NotSupportedException` from `GeneratePinned`
+  unless it overrides it. The message is:
+  `This IPasswordGenerator implementation doesn't generate passwords into pinned buffers.`

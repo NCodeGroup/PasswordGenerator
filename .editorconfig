@@ -15,6 +15,10 @@ indent_size = 2
 [*.{htm,html,cshtml,css,scss,js,jsx,ts,tsx,mjs,cjs}]
 indent_size = 2
 
+# The documentation site's pages and components (docs/site) take the 2-space indent of the other web files.
+[*.{mdx,astro}]
+indent_size = 2
+
 [*.md]
 trim_trailing_whitespace = false
 

@@ -1,0 +1,51 @@
+---
+title: Options
+description: Every PasswordGeneratorOptions property with its default and its rule, the methods and constants, and the default special characters.
+sidebar:
+  order: 2
+---
+
+`PasswordGeneratorOptions` holds the rules a generator follows. This page lists each option with its default, the
+methods that act on the options, and the default special characters.
+
+## Options and defaults
+
+Each option has a `Set<Name>` method that sets it and returns the options, so calls chain. For example,
+`SetMinLength` sets `MinLength`.
+
+| Option | Default | Rule |
+| --- | --- | --- |
+| `MinLength` | `16` | The shortest password, unless the minimum character counts add up to more. |
+| `MaxLength` | `64` | The longest password. |
+| `ExactLength` (set only) | none | Sets both length bounds to one value. |
+| `MinLowercaseCharacters` | `1` | The fewest lowercase characters. |
+| `MinUppercaseCharacters` | `1` | The fewest uppercase characters. |
+| `MinNumericCharacters` | `1` | The fewest numeric characters. |
+| `MinSpecialCharacters` | `1` | The fewest special characters. |
+| `SpecialCharacters` | 29 characters, listed below | The characters that count as special. |
+| `ExcludedCharacters` | empty | Characters that never appear in a password. |
+| `MaxConsecutiveIdenticalCharacters` | `2` | The longest run of one character. |
+| `MaxAttempts` | `10000` | The tries before the generator gives up. |
+| `MaxEnumerations` | `100` | The passwords an enumeration yields. |
+
+## Methods and constants
+
+- `SetLengthRange(min, max)` sets both length bounds at once and throws `ArgumentOutOfRangeException` when `min` is
+  above `max`.
+- `Reset()` restores the defaults.
+- `Clone()` copies the options.
+- `CharacterSet` is every character that a password can contain. A class whose minimum is 0 is left out of it, and
+  excluded characters are removed from every class.
+- `IsValid(password)` checks a password against the rules, and rejects one that holds an excluded character.
+- `EstimateEntropyBits(length)` returns the length times the base 2 logarithm of the number of distinct characters in
+  `CharacterSet`, an upper bound on the strength.
+- `AmbiguousCharacters` is `0O1Il|`, the characters that look alike, to pass to `SetExcludedCharacters`.
+
+## The default special characters
+
+The lowercase characters are `a` to `z`, the uppercase characters are `A` to `Z`, and the numeric characters are `0` to
+`9`. The default special characters are these 29:
+
+````text
+!#$%&()*+,-./:;<=>?@[]^_`{|}~
+````

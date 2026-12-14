@@ -10,6 +10,7 @@
   <a href="https://www.nuget.org/packages/NCode.PasswordGenerator/"><img alt="NuGet downloads" src="https://img.shields.io/nuget/dt/NCode.PasswordGenerator?logo=nuget"></a>
   <a href="https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI" src="https://github.com/NCodeGroup/PasswordGenerator/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="https://www.nuget.org/packages/NCode.PasswordGenerator#supportedframeworks-body-tab"><img alt="Target framework" src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FPasswordGenerator%2Fmain%2Fsrc%2FNCode.PasswordGenerator%2FNCode.PasswordGenerator.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4"></a>
+  <a href="https://passwordgenerator.ncode.io/"><img alt="Documentation" src="https://img.shields.io/badge/docs-passwordgenerator.ncode.io-512BD4"></a>
   <a href="LICENSE.txt"><img alt="License" src="https://img.shields.io/github/license/NCodeGroup/PasswordGenerator"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/NCodeGroup/PasswordGenerator"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/NCodeGroup/PasswordGenerator/badge"></a>
   <a href="https://www.bestpractices.dev/projects/17267"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17267/badge"></a>
@@ -78,8 +79,9 @@ the options from configuration in a trimmed or Native AOT app.
 
 ### More
 
-The [package README](src/NCode.PasswordGenerator/README.md) is the full guide: the options and their defaults,
-binding from configuration, spans, pinned buffers, errors and entropy. It is also the page that nuget.org shows.
+The [documentation site](https://passwordgenerator.ncode.io/) has the concepts, a guide for each task, the security
+guarantees and the reference. The [package README](src/NCode.PasswordGenerator/README.md) is the page that nuget.org
+shows: the options and their defaults, binding from configuration, spans, pinned buffers, errors and entropy.
 
 ## Repository layout
 
@@ -89,6 +91,7 @@ binding from configuration, spans, pinned buffers, errors and entropy. It is als
 | `tests/NCode.PasswordGenerator.Tests/` | The unit tests. See its [README](tests/NCode.PasswordGenerator.Tests/README.md). |
 | `tests/NCode.PasswordGenerator.AotSmoke/` | The Native AOT smoke application. See its [README](tests/NCode.PasswordGenerator.AotSmoke/README.md). |
 | `docs/` | The architecture, the assurance case and the decision records. See its [README](docs/README.md). |
+| `docs/site/` | The pages of the documentation site. |
 | `build/` | The Definition of Done script, the Native AOT check and the build helpers. |
 
 ## Building from source
@@ -110,6 +113,7 @@ dotnet test
 ## Project
 
 <!-- template:readme-project -->
+- [Documentation site](https://passwordgenerator.ncode.io/): the guides and the API reference.
 - [Issues](https://github.com/NCodeGroup/PasswordGenerator/issues): report a bug or ask for a feature.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build, test and propose a change.
 - [SECURITY.md](SECURITY.md): how to report a vulnerability privately.

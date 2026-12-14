@@ -22,6 +22,8 @@ offers. Every document in `docs/` has a line here.
   span the project defines, which dashboards and alerts are built against.
 - [api-compatibility.md](api-compatibility.md): how the public API of the published packages evolves and is checked, and
   how the package validation baseline is kept.
+- [site/](site/index.mdx): the pages of the documentation site at <https://passwordgenerator.ncode.io/>, which
+  `build/site.mjs` builds; each C# sample on them is a region of a test that runs.
 
 ## Rules
 

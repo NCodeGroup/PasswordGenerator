@@ -1,0 +1,39 @@
+---
+title: Quick start
+description: Install NCode.PasswordGenerator and generate a password with the default generator or from dependency injection.
+---
+
+## Install
+
+```sh
+dotnet add package NCode.PasswordGenerator
+```
+
+The package targets the current .NET LTS release. The samples on this site use `using NCode.PasswordGenerator;`.
+
+## Generate a password
+
+`PasswordGenerator.Default` is a shared generator with the default rules: 16 to 64 characters, at least one lowercase,
+one uppercase, one numeric and one special character, and no more than 2 identical characters in a row.
+
+```cs snippet=GenerateDefault
+```
+
+## Use it with dependency injection
+
+`AddPasswordGenerator` registers the generator as the singleton `IPasswordGenerator`. A class takes it in its
+constructor.
+
+```cs snippet=AccountService
+```
+
+The sample registers the generator with its rules, resolves the class and asks it for a password.
+
+```cs snippet=AddPasswordGenerator
+```
+
+## Next
+
+- [Generate a password](/guides/generate-a-password/) covers strings, spans and several passwords.
+- [Set the rules](/guides/set-the-rules/) covers each option.
+- [Use dependency injection](/guides/use-dependency-injection/) says when the options are validated.

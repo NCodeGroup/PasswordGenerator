@@ -56,6 +56,25 @@ public class RulesSamples
     }
 
     [Fact]
+    public void Generate_WithOwaspSpecialCharacters_ReturnsOnlyThoseSpecialCharacters()
+    {
+        // begin-snippet: OwaspSpecialCharacters
+        var options = new PasswordGeneratorOptions()
+            .SetMinSpecialCharacters(2)
+            .SetSpecialCharacters(" !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~");
+
+        string password = PasswordGenerator.Default.Generate(options);
+        // end-snippet
+
+        var isValid = options.IsValid(password);
+        var onlyAllowed = password.All(c => char.IsLetterOrDigit(c) || options.SpecialCharacters.Contains(c));
+
+        Assert.Equal(33, options.SpecialCharacters.Length);
+        Assert.True(isValid);
+        Assert.True(onlyAllowed);
+    }
+
+    [Fact]
     public void Generate_WithAmbiguousCharactersExcluded_ReturnsNoAmbiguousCharacter()
     {
         // begin-snippet: RulesExcludeAmbiguous

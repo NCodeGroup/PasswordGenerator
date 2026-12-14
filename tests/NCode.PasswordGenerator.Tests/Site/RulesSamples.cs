@@ -5,8 +5,10 @@ namespace NCode.PasswordGenerator.Tests.Site;
 
 public class RulesSamples
 {
+    #region Generate Tests
+
     [Fact]
-    public void SetLengthRange_GeneratesWithinTheRange()
+    public void Generate_WithLengthRange_ReturnsPasswordWithinTheRange()
     {
         // begin-snippet: RulesLengthRange
         var options = new PasswordGeneratorOptions().SetLengthRange(20, 32);
@@ -18,7 +20,7 @@ public class RulesSamples
     }
 
     [Fact]
-    public void SetMinimumCounts_GeneratesAtLeastThoseCounts()
+    public void Generate_WithMinimumCounts_ReturnsPasswordWithAtLeastThoseCounts()
     {
         // begin-snippet: RulesMinimumCounts
         var options = new PasswordGeneratorOptions()
@@ -36,7 +38,7 @@ public class RulesSamples
     }
 
     [Fact]
-    public void SetSpecialCharacters_GeneratesOnlyFromTheGivenSpecialCharacters()
+    public void Generate_WithSpecialCharacters_ReturnsOnlyThoseSpecialCharacters()
     {
         // begin-snippet: RulesSpecialCharacters
         var options = new PasswordGeneratorOptions()
@@ -54,7 +56,7 @@ public class RulesSamples
     }
 
     [Fact]
-    public void SetExcludedCharacters_GeneratesNoExcludedCharacter()
+    public void Generate_WithAmbiguousCharactersExcluded_ReturnsNoAmbiguousCharacter()
     {
         // begin-snippet: RulesExcludeAmbiguous
         var options = new PasswordGeneratorOptions()
@@ -67,7 +69,7 @@ public class RulesSamples
     }
 
     [Fact]
-    public void SetMinSpecialCharacters_WithZero_GeneratesNoSpecialCharacter()
+    public void Generate_WithNoMinSpecialCharacters_ReturnsNoSpecialCharacter()
     {
         // begin-snippet: RulesNoSpecial
         var options = new PasswordGeneratorOptions().SetMinSpecialCharacters(0);
@@ -80,8 +82,12 @@ public class RulesSamples
         Assert.False(hasSpecial);
     }
 
+    #endregion
+
+    #region IsValid Tests
+
     [Fact]
-    public void IsValid_ChecksAPasswordAgainstTheRules()
+    public void IsValid_WithLengthRange_AcceptsOnlyPasswordsInTheRange()
     {
         // begin-snippet: RulesIsValid
         var options = new PasswordGeneratorOptions().SetLengthRange(8, 12);
@@ -94,8 +100,12 @@ public class RulesSamples
         Assert.False(tooShort);
     }
 
+    #endregion
+
+    #region EstimateEntropyBits Tests
+
     [Fact]
-    public void EstimateEntropyBits_ReturnsTheUpperBound()
+    public void EstimateEntropyBits_WithAndWithoutAmbiguousCharacters_ReturnsTheUpperBound()
     {
         // begin-snippet: EstimateEntropy
         double defaults = new PasswordGeneratorOptions().EstimateEntropyBits(16);
@@ -108,4 +118,6 @@ public class RulesSamples
         Assert.InRange(defaults, 104.0, 104.2);
         Assert.InRange(unambiguous, 102.5, 102.6);
     }
+
+    #endregion
 }

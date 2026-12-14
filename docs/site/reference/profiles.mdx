@@ -11,12 +11,12 @@ each one follows, and the keys a profile in configuration has. To use a profile,
 
 ## Built-in profiles
 
-| Profile | Length | Minimum of each class | Special characters | Follows |
-| --- | --- | --- | --- | --- |
-| `Default` | 16 to 64 | 1 lowercase, 1 uppercase, 1 numeric, 1 special | the 29 of [Options](/reference/options/#the-default-special-characters) | The default options. |
-| `Owasp` | 15 to 64 | 1 lowercase, 1 uppercase, 1 numeric, 1 special | OWASP's 33 | OWASP ASVS 5.0 and its list of special characters. |
-| `Nist` | 15 to 64 | 1 lowercase, 1 uppercase, 1 numeric, 1 special | the 29 | NIST SP 800-63B-4, for a password used alone. |
-| `PciDss` | 12 to 64 | 1 lowercase, 1 uppercase, 1 numeric, no special | none | PCI DSS 4.0 requirement 8.3.6. |
+| Profile | Shortest | Longest | Class minimums | Special characters | Follows |
+| --- | --- | --- | --- | --- | --- |
+| `Default` | 16 | 64 | 1 of each class | the 29 of [Options](/reference/options/#the-default-special-characters) | The default options. |
+| `Owasp` | 15 | 64 | 1 of each class | OWASP's 33 | OWASP ASVS 5.0 and its list of special characters. |
+| `Nist` | 15 | 64 | 1 of each class | the 29 | NIST SP 800-63B-4, for a password used alone. |
+| `PciDss` | 12 | 64 | 1 lowercase, 1 uppercase, 1 numeric | none | PCI DSS 4.0 requirement 8.3.6. |
 
 `PasswordProfiles.Names` lists the names, `PasswordProfiles.Create(name)` creates the options of one in any case, and
 every other value is the default of `PasswordGeneratorOptions`.

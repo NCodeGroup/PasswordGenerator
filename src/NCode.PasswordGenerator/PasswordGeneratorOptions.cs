@@ -141,7 +141,8 @@ public class PasswordGeneratorOptions
     /// </summary>
     /// <remarks>
     /// Any value is accepted, so the bounds can be set in any order; options whose <see cref="MinLength"/> is greater
-    /// than <see cref="MaxLength"/> can't generate a password.
+    /// than <see cref="MaxLength"/> can't generate a password. A generated password is never shorter than the sum of
+    /// the minimum character counts, whatever <see cref="MinLength"/> is.
     /// </remarks>
     public int MinLength
     {

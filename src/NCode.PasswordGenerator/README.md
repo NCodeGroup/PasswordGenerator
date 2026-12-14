@@ -106,7 +106,7 @@ instance from dependency injection.
 ### Strings
 
 `Generate()` uses the generator's own options. The length of the string is drawn at random from `MinLength` to
-`MaxLength`, both included:
+`MaxLength`, both included, except that it is never below the sum of the minimum character counts:
 
 ```csharp
 string password = generator.Generate();
@@ -183,7 +183,7 @@ options.
 
 | Property | Setter | Default | Rule |
 | --- | --- | --- | --- |
-| `MinLength` | `SetMinLength` | `16` | The shortest password. |
+| `MinLength` | `SetMinLength` | `16` | The shortest password, unless the minimum character counts add up to more. |
 | `MaxLength` | `SetMaxLength` | `64` | The longest password. |
 | `ExactLength` (set only) | `SetExactLength` | none | Sets both length bounds to one value. |
 | `MinLowercaseCharacters` | `SetMinLowercaseCharacters` | `1` | The fewest lowercase characters. |

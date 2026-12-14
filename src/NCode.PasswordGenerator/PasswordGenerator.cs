@@ -265,7 +265,8 @@ public class PasswordGenerator : IPasswordGenerator
 
     /// <summary>
     /// Picks the length of the next password: the minimum length when the minimum and maximum lengths are equal,
-    /// and otherwise a random length from the minimum to the maximum, both included.
+    /// and otherwise a random length from the larger of the minimum length and the sum of the minimum character
+    /// counts, capped at the maximum length, to the maximum length, both included.
     /// </summary>
     /// <param name="options">The <see cref="PasswordGeneratorOptions"/> that set the length range.</param>
     /// <returns>The length to generate.</returns>
@@ -276,9 +277,12 @@ public class PasswordGenerator : IPasswordGenerator
     {
         ThrowIfLengthRangeInverted(options);
 
+        var minimumLength = Math.Max(options.MinLength, options.MinimumCharacterCount);
+        var lowestLength = Math.Min(minimumLength, options.MaxLength);
+
         var length = options.MinLength == options.MaxLength
             ? options.MinLength
-            : GetRandomInt32(options.MinLength, options.MaxLength + 1);
+            : GetRandomInt32(lowestLength, options.MaxLength + 1);
 
         if (length <= 0)
             throw new InvalidOperationException(LengthTooSmallMessage);

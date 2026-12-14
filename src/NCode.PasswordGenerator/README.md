@@ -260,6 +260,24 @@ double unambiguous = new PasswordGeneratorOptions()
 // about 103 bits: 16 characters from a set of 85
 ```
 
+## Trimming and Native AOT
+
+The package is trim-compatible and Native AOT-compatible: it sets `IsTrimmable` and `IsAotCompatible`, so its build
+reports any trim or AOT warning, and it uses no reflection that the trimmer can't see. A smoke application that CI
+publishes with `PublishAot` generates passwords, resolves the generator from dependency injection, binds the options
+from configuration and checks the validation on every change
+([the decision](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1006-the-library-is-native-aot-compatible-and-ci-publishes-a-smoke-application.md)).
+
+Binding the options from configuration, as in "Binding from configuration" above, is your app's call to
+`Configure<PasswordGeneratorOptions>`, which binds without reflection through the configuration binding source
+generator. `PublishAot` turns the generator on. An app that only trims turns it on in its project file:
+
+```xml
+<PropertyGroup>
+  <EnableConfigurationBindingGenerator>true</EnableConfigurationBindingGenerator>
+</PropertyGroup>
+```
+
 ## Learn more
 
 - [Repository](https://github.com/NCodeGroup/PasswordGenerator)

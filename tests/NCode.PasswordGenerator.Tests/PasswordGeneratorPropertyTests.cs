@@ -12,7 +12,7 @@ public class PasswordGeneratorPropertyTests
     // Pins the generated rule sets, so every run checks the same cases; the passwords themselves stay random.
     private const string ReplaySeed = "20261213,20261213";
 
-    private static readonly string[] ExcludableCharacters = ["0", "O", "1", "I", "l", "|", "a", "Z", "5", "-"];
+    private static string[] ExcludableCharacters { get; } = ["0", "O", "1", "I", "l", "|", "a", "Z", "5", "-"];
 
     private sealed record Rules(
         int MinLength,
@@ -49,6 +49,7 @@ public class PasswordGeneratorPropertyTests
         from maxLength in Gen.Choose(minLength, 32)
         from maxConsecutive in Gen.Choose(1, 4)
         from excluded in Gen.SubListOf(ExcludableCharacters)
+        let excludedCharacters = string.Concat(excluded)
         select new Rules(
             minLength,
             maxLength,
@@ -57,7 +58,7 @@ public class PasswordGeneratorPropertyTests
             minLowercase,
             minUppercase,
             maxConsecutive,
-            string.Concat(excluded)));
+            excludedCharacters));
 
     #region Generate Tests
 
@@ -78,7 +79,9 @@ public class PasswordGeneratorPropertyTests
     public Property Generate_GivenExcludedCharacters_NeverReturnsOne() =>
         Prop.ForAll(RulesArbitrary, rules =>
         {
-            var password = new PasswordGenerator().Generate(rules.ToOptions());
+            var options = rules.ToOptions();
+
+            var password = new PasswordGenerator().Generate(options);
 
             return password.AsSpan().IndexOfAny(rules.Excluded) < 0;
         });
@@ -87,7 +90,9 @@ public class PasswordGeneratorPropertyTests
     public Property Generate_GivenMaxConsecutiveIdenticalCharacters_NeverRepeatsMore() =>
         Prop.ForAll(RulesArbitrary, rules =>
         {
-            var password = new PasswordGenerator().Generate(rules.ToOptions());
+            var options = rules.ToOptions();
+
+            var password = new PasswordGenerator().Generate(options);
 
             var longestRun = 1;
             var run = 1;

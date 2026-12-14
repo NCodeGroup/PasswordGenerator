@@ -36,8 +36,8 @@ public class PasswordGeneratorPropertyTests
             }.SetLengthRange(MinLength, MaxLength);
     }
 
-    // Every rule set is one the library accepts: the minimum counts add up to at most MinLength, so each length
-    // the generator can pick holds them, and the excluded characters leave every character class a large enough pool.
+    // Every rule set is one the library accepts: the minimum counts add up to at most MaxLength, and the excluded
+    // characters leave every character class a large enough pool.
     private static Arbitrary<Rules> RulesArbitrary { get; } = Arb.From(
         from minSpecial in Gen.Choose(0, 3)
         from minNumeric in Gen.Choose(0, 3)
@@ -45,8 +45,9 @@ public class PasswordGeneratorPropertyTests
         from minUppercase in Gen.Choose(0, 3)
         let minimumCount = minSpecial + minNumeric + minLowercase + minUppercase
         where minimumCount > 0
-        from minLength in Gen.Choose(minimumCount, 24)
-        from maxLength in Gen.Choose(minLength, 32)
+        from minLength in Gen.Choose(1, 24)
+        let lowestMaxLength = Math.Max(minLength, minimumCount)
+        from maxLength in Gen.Choose(lowestMaxLength, 32)
         from maxConsecutive in Gen.Choose(1, 4)
         from excluded in Gen.SubListOf(ExcludableCharacters)
         let excludedCharacters = string.Concat(excluded)

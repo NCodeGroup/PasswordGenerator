@@ -22,8 +22,13 @@ reports any trim or AOT warning, and it uses no reflection that the trimmer can'
 ## Bind the options from configuration
 
 Binding the options, as in [Load the options from configuration](/guides/load-options-from-configuration/), is your
-app's call to `Configure<PasswordGeneratorOptions>`. It binds without reflection through the configuration binding
-source generator. `PublishAot` turns the generator on. An app that only trims turns it on in its project file:
+app's call to `Configure<PasswordGeneratorOptions>`, as in this sample from that guide:
+
+```cs snippet=BindFromConfiguration
+```
+
+The call binds without reflection through the configuration binding source generator. `PublishAot` turns the
+generator on. An app that only trims turns it on in its project file:
 
 ```xml
 <PropertyGroup>
@@ -35,10 +40,9 @@ source generator. `PublishAot` turns the generator on. An app that only trims tu
 
 The `native-aot` job in CI runs `build/Test-Aot.ps1`. It publishes a smoke application with `PublishAot`. The
 application generates passwords, resolves the generator from dependency injection, binds the options from
-configuration and checks the validation on every change. This part of it binds the options:
-
-```cs file=tests/NCode.PasswordGenerator.AotSmoke/Program.cs from="var settings = new Dictionary" to="configuration binding"
-```
+configuration with the same `Configure<PasswordGeneratorOptions>` call, and checks the validation on every change.
+[Program.cs](https://github.com/NCodeGroup/PasswordGenerator/blob/main/tests/NCode.PasswordGenerator.AotSmoke/Program.cs)
+holds its code.
 
 [ADR-1006](https://github.com/NCodeGroup/PasswordGenerator/blob/main/docs/decisions/1006-the-library-is-native-aot-compatible-and-ci-publishes-a-smoke-application.md)
 records the decision.

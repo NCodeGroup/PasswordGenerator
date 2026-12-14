@@ -21,6 +21,8 @@ rules. You can use it with dependency injection or on its own.
 - Output as a `string`, into your own `Span<char>`, or into a pinned buffer that is zeroed when you dispose it.
 - `AddPasswordGenerator` registers the generator with dependency injection, and the options are validated when the
   host starts.
+- Profiles, which are named sets of rules: built-in ones for OWASP, NIST and PCI DSS, and ones that configuration
+  defines.
 - An estimate of a password's entropy in bits.
 - Trim-compatible and Native AOT-compatible.
 
@@ -95,6 +97,53 @@ ASP.NET Core and the .NET Generic Host already reference.
 
 The `MinLength` and `MaxLength` setters accept any value, so a section can set any range, such as a `MinLength` of 80
 and a `MaxLength` of 100, whatever the order of its keys. `AddPasswordGenerator` checks the pair when the host starts.
+
+### Profiles
+
+A profile is a named set of rules. The built-in profiles are `Default`; `Owasp`, with 15 to 64 characters and OWASP's 33
+special characters; `Nist`, with 15 to 64 characters; and `PciDss`, with 12 to 64 letters and digits. The names are not
+case-sensitive:
+
+```csharp
+var options = PasswordProfiles.Create(PasswordProfiles.Owasp);
+
+string password = PasswordGenerator.Default.Generate(options);
+```
+
+A profile becomes the generator's options when you pass its name to `AddPasswordGenerator`, with an optional callback.
+`AddPasswordProfiles` adds the profiles of a configuration section:
+
+```csharp
+builder.Services.AddPasswordGenerator("Admin");
+builder.Services.AddPasswordProfiles(builder.Configuration.GetSection("PasswordGenerator:Profiles"));
+```
+
+```json
+{
+  "PasswordGenerator": {
+    "Profiles": {
+      "Admin": {
+        "Base": "Owasp",
+        "MinLength": 24,
+        "ExcludedCharacters": "0O1Il|"
+      }
+    }
+  }
+}
+```
+
+A profile has a `Base`, which is `Default` when it is missing, and the options' own keys. It can't take the name of a
+built-in profile. The profiles are validated when the host starts, and the library reads the keys itself, with no
+reflection.
+
+`IPasswordProfileProvider` creates the options of a profile by name:
+
+```csharp
+var profiles = provider.GetRequiredService<IPasswordProfileProvider>();
+PasswordGeneratorOptions options = profiles.Create("Admin");
+
+string password = generator.Generate(options);
+```
 
 ## Generating passwords
 

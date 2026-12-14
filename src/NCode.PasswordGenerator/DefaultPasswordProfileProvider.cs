@@ -57,9 +57,8 @@ internal class DefaultPasswordProfileProvider(IOptions<PasswordProfileSources> s
 
         if (FindSection(name) is null)
         {
-            throw new ArgumentException(
-                $"Unknown password profile '{name}'. The profiles are {string.Join(", ", Names)}.",
-                nameof(name));
+            var names = string.Join(", ", Names);
+            throw new ArgumentException($"Unknown password profile '{name}'. The profiles are {names}.", nameof(name));
         }
 
         var errors = new List<string>();
@@ -171,7 +170,8 @@ internal class DefaultPasswordProfileProvider(IOptions<PasswordProfileSources> s
         var property = Keys.FirstOrDefault(known => string.Equals(known, key.Key, StringComparison.OrdinalIgnoreCase));
         if (property is null)
         {
-            errors.Add($"Profile '{name}' has the unknown key '{key.Key}'. The keys are {string.Join(", ", Keys)}.");
+            var keys = string.Join(", ", Keys);
+            errors.Add($"Profile '{name}' has the unknown key '{key.Key}'. The keys are {keys}.");
             return;
         }
 

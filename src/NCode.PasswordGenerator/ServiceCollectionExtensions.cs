@@ -94,7 +94,11 @@ public static class ServiceCollectionExtensions
 
         AddServices(services);
         services.AddOptions<PasswordGeneratorOptions>()
-            .Configure<IPasswordProfileProvider>((options, profiles) => options.CopyFrom(profiles.Create(profile)))
+            .Configure<IPasswordProfileProvider>((options, profiles) =>
+            {
+                var profileOptions = profiles.Create(profile);
+                options.CopyFrom(profileOptions);
+            })
             .Configure(configureOptions)
             .ValidateOnStart();
         return services;

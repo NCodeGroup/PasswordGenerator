@@ -13,7 +13,9 @@ internal class PasswordProfileSourcesValidator : IValidateOptions<PasswordProfil
     /// <inheritdoc />
     public ValidateOptionsResult Validate(string? name, PasswordProfileSources options)
     {
-        var errors = new DefaultPasswordProfileProvider(Options.Create(options)).GetErrors();
+        var accessor = Options.Create(options);
+        var provider = new DefaultPasswordProfileProvider(accessor);
+        var errors = provider.GetErrors();
         return errors.Count == 0 ? ValidateOptionsResult.Success : ValidateOptionsResult.Fail(errors);
     }
 }

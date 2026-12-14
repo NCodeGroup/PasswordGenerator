@@ -72,8 +72,7 @@ public static class PasswordProfiles
                 .SetMinSpecialCharacters(0);
         }
 
-        throw new ArgumentException(
-            $"Unknown password profile '{name}'. The built-in profiles are {string.Join(", ", Names)}.",
-            nameof(name));
+        var names = string.Join(", ", Names);
+        throw new ArgumentException($"Unknown password profile '{name}'. The built-in profiles are {names}.", nameof(name));
     }
 }

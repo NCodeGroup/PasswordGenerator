@@ -79,8 +79,9 @@ the options from configuration in a trimmed or Native AOT app.
 
 ### More
 
-The [package README](src/NCode.PasswordGenerator/README.md) is the full guide: the options and their defaults,
-binding from configuration, spans, pinned buffers, errors and entropy. It is also the page that nuget.org shows.
+The [documentation site](https://passwordgenerator.ncode.io/) has the concepts, a guide for each task, the security
+guarantees and the reference. The [package README](src/NCode.PasswordGenerator/README.md) is the page that nuget.org
+shows: the options and their defaults, binding from configuration, spans, pinned buffers, errors and entropy.
 
 ## Repository layout
 
@@ -90,6 +91,7 @@ binding from configuration, spans, pinned buffers, errors and entropy. It is als
 | `tests/NCode.PasswordGenerator.Tests/` | The unit tests. See its [README](tests/NCode.PasswordGenerator.Tests/README.md). |
 | `tests/NCode.PasswordGenerator.AotSmoke/` | The Native AOT smoke application. See its [README](tests/NCode.PasswordGenerator.AotSmoke/README.md). |
 | `docs/` | The architecture, the assurance case and the decision records. See its [README](docs/README.md). |
+| `docs/site/` | The pages of the documentation site. |
 | `build/` | The Definition of Done script, the Native AOT check and the build helpers. |
 
 ## Building from source

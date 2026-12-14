@@ -144,6 +144,22 @@ public class PasswordGeneratorTests : BaseTests
     }
 
     [Fact]
+    public void Generate_GivenMinimumCountsAboveMinLength_ThenAlwaysValid()
+    {
+        DefaultOptions.SetLengthRange(1, 8);
+
+        for (var i = 0; i < 200; ++i)
+        {
+            var password = PasswordGenerator.Generate(DefaultOptions);
+
+            Assert.InRange(password.Length, 4, 8);
+
+            var isValid = DefaultOptions.IsValid(password);
+            Assert.True(isValid);
+        }
+    }
+
+    [Fact]
     public void Generate_GivenOptions_WhenTooManyAttempts_ThenThrows()
     {
         const string password = nameof(password);
@@ -277,6 +293,10 @@ public class PasswordGeneratorTests : BaseTests
     [Fact]
     public void Generate_GivenRangeFromZero_WhenZeroDrawn_ThenThrows()
     {
+        DefaultOptions.MinSpecialCharacters = 0;
+        DefaultOptions.MinNumericCharacters = 0;
+        DefaultOptions.MinLowercaseCharacters = 0;
+        DefaultOptions.MinUppercaseCharacters = 0;
         DefaultOptions.SetLengthRange(0, 10);
 
         MockPasswordGenerator
@@ -366,9 +386,9 @@ public class PasswordGeneratorTests : BaseTests
     [Fact]
     public void GetLength_GivenNonEqualMinMax_ThenRandom()
     {
-        const int min = 3;
-        const int max = 7;
-        const int length = 5;
+        const int min = 5;
+        const int max = 9;
+        const int length = 7;
 
         var options = new PasswordGeneratorOptions
         {
@@ -378,6 +398,50 @@ public class PasswordGeneratorTests : BaseTests
 
         MockPasswordGenerator
             .Setup(_ => _.GetRandomInt32(min, max + 1))
+            .Returns(length)
+            .Verifiable();
+
+        var result = PasswordGenerator.GetLength(options);
+        Assert.Equal(length, result);
+    }
+
+    [Fact]
+    public void GetLength_GivenMinimumCountsAboveMinLength_ThenDrawsFromTheirSum()
+    {
+        const int min = 2;
+        const int max = 9;
+        const int length = 6;
+
+        var options = new PasswordGeneratorOptions
+        {
+            MinLength = min,
+            MaxLength = max
+        };
+
+        MockPasswordGenerator
+            .Setup(_ => _.GetRandomInt32(4, max + 1))
+            .Returns(length)
+            .Verifiable();
+
+        var result = PasswordGenerator.GetLength(options);
+        Assert.Equal(length, result);
+    }
+
+    [Fact]
+    public void GetLength_GivenMinimumCountsAboveMaxLength_ThenDrawsFromMaxLength()
+    {
+        const int min = 2;
+        const int max = 3;
+        const int length = 3;
+
+        var options = new PasswordGeneratorOptions
+        {
+            MinLength = min,
+            MaxLength = max
+        };
+
+        MockPasswordGenerator
+            .Setup(_ => _.GetRandomInt32(max, max + 1))
             .Returns(length)
             .Verifiable();
 

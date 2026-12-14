@@ -74,5 +74,45 @@ public class PasswordGeneratorPropertyTests
                    options.IsValid(password);
         });
 
+    [Property(Replay = ReplaySeed)]
+    public Property Generate_GivenExcludedCharacters_NeverReturnsOne() =>
+        Prop.ForAll(RulesArbitrary, rules =>
+        {
+            var password = new PasswordGenerator().Generate(rules.ToOptions());
+
+            return password.AsSpan().IndexOfAny(rules.Excluded) < 0;
+        });
+
+    [Property(Replay = ReplaySeed)]
+    public Property Generate_GivenMaxConsecutiveIdenticalCharacters_NeverRepeatsMore() =>
+        Prop.ForAll(RulesArbitrary, rules =>
+        {
+            var password = new PasswordGenerator().Generate(rules.ToOptions());
+
+            var longestRun = 1;
+            var run = 1;
+            for (var i = 1; i < password.Length; ++i)
+            {
+                run = password[i] == password[i - 1] ? run + 1 : 1;
+                longestRun = Math.Max(longestRun, run);
+            }
+
+            return longestRun <= rules.MaxConsecutive;
+        });
+
+    [Property(Replay = ReplaySeed)]
+    public Property Generate_GivenMinimumCounts_ReturnsAtLeastThatManyOfEachClass() =>
+        Prop.ForAll(RulesArbitrary, rules =>
+        {
+            var options = rules.ToOptions();
+
+            var password = new PasswordGenerator().Generate(options);
+
+            return password.Count(options.SpecialCharacters.Contains) >= rules.MinSpecial &&
+                   password.Count(char.IsAsciiDigit) >= rules.MinNumeric &&
+                   password.Count(char.IsAsciiLetterLower) >= rules.MinLowercase &&
+                   password.Count(char.IsAsciiLetterUpper) >= rules.MinUppercase;
+        });
+
     #endregion
 }

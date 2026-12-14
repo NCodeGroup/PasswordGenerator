@@ -10,7 +10,7 @@ public class PasswordProfilesTests : BaseTests
     #region Names Property Tests
 
     [Fact]
-    public void Names_ThenListsTheBuiltInProfiles()
+    public void Names_WhenRead_ThenListsTheBuiltInProfiles()
     {
         var names = PasswordProfiles.Names;
 
@@ -60,9 +60,10 @@ public class PasswordProfilesTests : BaseTests
 
         var errors = options.GetConfigurationErrors();
         var password = PasswordGenerator.Default.Generate(options);
+        var isValid = options.IsValid(password);
 
         Assert.Empty(errors);
-        Assert.True(options.IsValid(password));
+        Assert.True(isValid);
     }
 
     [Fact]
@@ -74,6 +75,30 @@ public class PasswordProfilesTests : BaseTests
 
         Assert.Equal(expected, exception.Message);
         Assert.Equal("name", exception.ParamName);
+    }
+
+    [Fact]
+    public void Create_GivenANullName_ThenThrows()
+    {
+        var exception = Assert.Throws<ArgumentNullException>(() => PasswordProfiles.Create(null!));
+
+        Assert.Equal("name", exception.ParamName);
+    }
+
+    #endregion
+
+    #region IsBuiltIn Tests
+
+    [Theory]
+    [InlineData("Default", true)]
+    [InlineData("OWASP", true)]
+    [InlineData("pcidss", true)]
+    [InlineData("Admin", false)]
+    public void IsBuiltIn_GivenAName_ThenTellsWhetherItIsABuiltInProfile(string name, bool expected)
+    {
+        var isBuiltIn = PasswordProfiles.IsBuiltIn(name);
+
+        Assert.Equal(expected, isBuiltIn);
     }
 
     #endregion

@@ -29,12 +29,35 @@ public static class PasswordProfiles
     /// </summary>
     public const string PciDss = "PciDss";
 
+    /// <summary>
+    /// The special characters of OWASP's list, the space included, which the <see cref="Owasp"/> profile uses.
+    /// </summary>
     private const string OwaspSpecialCharacters = " !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
 
     /// <summary>
     /// Gets the names of the built-in profiles.
     /// </summary>
     public static IReadOnlyList<string> Names { get; } = [Default, Owasp, Nist, PciDss];
+
+    /// <summary>
+    /// Determines whether a name is the name of a built-in profile, in any case.
+    /// </summary>
+    /// <param name="name">The name to look up.</param>
+    /// <returns>
+    /// <see langword="true"/> when <paramref name="name"/> names a built-in profile; otherwise <see langword="false"/>.
+    /// </returns>
+    internal static bool IsBuiltIn(string name)
+    {
+        for (var index = 0; index < Names.Count; index++)
+        {
+            if (string.Equals(Names[index], name, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     /// <summary>
     /// Creates the <see cref="PasswordGeneratorOptions"/> of a built-in profile.

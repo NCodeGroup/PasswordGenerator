@@ -148,11 +148,13 @@ public class PasswordGeneratorTests : BaseTests
     {
         DefaultOptions.SetLengthRange(1, 8);
 
+        var minimumCount = DefaultOptions.MinimumCharacterCount;
+
         for (var i = 0; i < 200; ++i)
         {
             var password = PasswordGenerator.Generate(DefaultOptions);
 
-            Assert.InRange(password.Length, 4, 8);
+            Assert.InRange(password.Length, minimumCount, 8);
 
             var isValid = DefaultOptions.IsValid(password);
             Assert.True(isValid);
@@ -415,11 +417,11 @@ public class PasswordGeneratorTests : BaseTests
         var options = new PasswordGeneratorOptions
         {
             MinLength = min,
-            MaxLength = max
+            MaxLength = max,
         };
 
         MockPasswordGenerator
-            .Setup(_ => _.GetRandomInt32(4, max + 1))
+            .Setup(x => x.GetRandomInt32(4, max + 1))
             .Returns(length)
             .Verifiable();
 
@@ -437,11 +439,55 @@ public class PasswordGeneratorTests : BaseTests
         var options = new PasswordGeneratorOptions
         {
             MinLength = min,
-            MaxLength = max
+            MaxLength = max,
         };
 
         MockPasswordGenerator
-            .Setup(_ => _.GetRandomInt32(max, max + 1))
+            .Setup(x => x.GetRandomInt32(max, max + 1))
+            .Returns(length)
+            .Verifiable();
+
+        var result = PasswordGenerator.GetLength(options);
+        Assert.Equal(length, result);
+    }
+
+    [Fact]
+    public void GetLength_GivenMinimumCountsEqualToMinLength_ThenDrawsFromMinLength()
+    {
+        const int min = 4;
+        const int max = 9;
+        const int length = 6;
+
+        var options = new PasswordGeneratorOptions
+        {
+            MinLength = min,
+            MaxLength = max,
+        };
+
+        MockPasswordGenerator
+            .Setup(x => x.GetRandomInt32(4, max + 1))
+            .Returns(length)
+            .Verifiable();
+
+        var result = PasswordGenerator.GetLength(options);
+        Assert.Equal(length, result);
+    }
+
+    [Fact]
+    public void GetLength_GivenMinimumCountsEqualToMaxLength_ThenDrawsFromMaxLength()
+    {
+        const int min = 1;
+        const int max = 4;
+        const int length = 4;
+
+        var options = new PasswordGeneratorOptions
+        {
+            MinLength = min,
+            MaxLength = max,
+        };
+
+        MockPasswordGenerator
+            .Setup(x => x.GetRandomInt32(4, max + 1))
             .Returns(length)
             .Verifiable();
 

@@ -5,7 +5,8 @@ sidebar:
   order: 3
 ---
 
-Each message below is the text in the code. A `{Name}` in a message stands for the value of that option or number.
+Each message below is the library's own text, except the one from .NET that a section names. A `{Name}` in a message
+stands for the value of that option or number.
 
 ## Options refused at start
 
@@ -37,8 +38,10 @@ Each message below is the text in the code. A `{Name}` in a message stands for t
 `Too many attempts.` means that no valid password was found in `MaxAttempts` tries. The buffer is cleared before the
 exception is thrown.
 
-They throw `ArgumentException` with the message `Span may not be empty.` when a class with a minimum above 0 has no
-character left. This happens only for options that `AddPasswordGenerator` didn't validate.
+They throw `ArgumentException` when a class with a minimum above 0 has no character left. This happens only for options
+that `AddPasswordGenerator` didn't validate. The exception comes from .NET's `RandomNumberGenerator.GetItems`, not from
+the library, so its message is .NET's: on the current .NET LTS release it is
+`Span may not be empty. (Parameter 'choices')`.
 
 ## Errors from the options
 

@@ -116,22 +116,31 @@ public class ServiceCollectionExtensionsTests : BaseTests
     [Fact]
     public async Task AddPasswordGenerator_GivenAProfileAndACallback_ThenTheCallbackChangesTheProfile()
     {
-        await using var provider = new ServiceCollection()
-            .AddPasswordGenerator(PasswordProfiles.Owasp, options => options.SetExactLength(20))
-            .BuildServiceProvider();
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection([new("Profiles:Admin:MinLength", "24"), new("Profiles:Admin:SpecialCharacters", "!?")])
+            .Build();
+        var section = configuration.GetSection("Profiles");
+        var services = new ServiceCollection().AddPasswordGenerator("Admin", options => options.SetExactLength(20));
+        services.AddPasswordProfiles(section);
+        await using var provider = services.BuildServiceProvider();
         var accessor = provider.GetRequiredService<IOptions<PasswordGeneratorOptions>>();
 
         var options = accessor.Value;
 
         Assert.Equal(20, options.MinLength);
         Assert.Equal(20, options.MaxLength);
-        Assert.Equal(33, options.SpecialCharacters.Length);
+        Assert.Equal("!?", options.SpecialCharacters);
     }
 
     [Fact]
     public async Task AddPasswordGenerator_GivenAProfileAndConfigureAfterwards_ThenConfigureChangesTheProfile()
     {
-        var services = new ServiceCollection().AddPasswordGenerator(PasswordProfiles.Owasp);
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection([new("Profiles:Admin:MinLength", "24"), new("Profiles:Admin:SpecialCharacters", "!?")])
+            .Build();
+        var section = configuration.GetSection("Profiles");
+        var services = new ServiceCollection().AddPasswordGenerator("Admin");
+        services.AddPasswordProfiles(section);
         services.Configure<PasswordGeneratorOptions>(options => options.MinLength = 30);
         await using var provider = services.BuildServiceProvider();
         var accessor = provider.GetRequiredService<IOptions<PasswordGeneratorOptions>>();
@@ -139,7 +148,7 @@ public class ServiceCollectionExtensionsTests : BaseTests
         var options = accessor.Value;
 
         Assert.Equal(30, options.MinLength);
-        Assert.Equal(33, options.SpecialCharacters.Length);
+        Assert.Equal("!?", options.SpecialCharacters);
     }
 
     [Fact]

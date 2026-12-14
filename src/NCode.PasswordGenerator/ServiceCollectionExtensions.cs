@@ -132,17 +132,29 @@ public static class ServiceCollectionExtensions
         return services;
     }
 
+    /// <summary>
+    /// Adds the generator, the validator of its options and the services of the profiles, each unless it is already
+    /// added.
+    /// </summary>
+    /// <param name="services">The <see cref="IServiceCollection"/> to add services to.</param>
     private static void AddServices(IServiceCollection services)
     {
-        services.TryAdd(ServiceDescriptor.Singleton<IPasswordGenerator, PasswordGenerator>());
+        var generator = ServiceDescriptor.Singleton<IPasswordGenerator, PasswordGenerator>();
+        services.TryAdd(generator);
         var validator = ServiceDescriptor.Singleton<IValidateOptions<PasswordGeneratorOptions>, PasswordGeneratorOptionsValidator>();
         services.TryAddEnumerable(validator);
         AddProfileServices(services);
     }
 
+    /// <summary>
+    /// Adds the profile provider and the validator of the configured profiles, each unless it is already added, and
+    /// has the profiles validated when the host starts.
+    /// </summary>
+    /// <param name="services">The <see cref="IServiceCollection"/> to add services to.</param>
     private static void AddProfileServices(IServiceCollection services)
     {
-        services.TryAdd(ServiceDescriptor.Singleton<IPasswordProfileProvider, DefaultPasswordProfileProvider>());
+        var provider = ServiceDescriptor.Singleton<IPasswordProfileProvider, DefaultPasswordProfileProvider>();
+        services.TryAdd(provider);
         var validator = ServiceDescriptor.Singleton<IValidateOptions<PasswordProfileSources>, PasswordProfileSourcesValidator>();
         services.TryAddEnumerable(validator);
         services.AddOptions<PasswordProfileSources>().ValidateOnStart();

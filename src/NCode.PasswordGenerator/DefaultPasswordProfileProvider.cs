@@ -114,6 +114,12 @@ internal class DefaultPasswordProfileProvider(IOptions<PasswordProfileSources> s
             return null;
         }
 
+        if (section.Value is not null)
+        {
+            errors.Add($"Profile '{name}' has the value '{section.Value}', but a profile is a section of keys.");
+            return null;
+        }
+
         if (chain.Contains(name, StringComparer.OrdinalIgnoreCase))
         {
             var cycle = string.Join(" -> ", [.. chain, name]);

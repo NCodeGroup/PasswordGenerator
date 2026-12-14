@@ -162,6 +162,7 @@ public class DefaultPasswordProfileProviderTests : BaseTests
     [InlineData("Profiles:Admin:MinLength", null, "Profile 'Admin' has no value for 'MinLength'.")]
     [InlineData("Profiles:Admin:Base", "Missing", "Profile 'Admin' has the base profile 'Missing', which doesn't exist.")]
     [InlineData("Profiles:owasp:MinLength", "24", "Profile 'owasp' has the name of a built-in profile. Give it another name.")]
+    [InlineData("Profiles:Admin", "24", "Profile 'Admin' has the value '24', but a profile is a section of keys.")]
     public void Validate_WhenAProfileIsNotValid_ThenFailsWithItsMessage(string key, string? value, string expected)
     {
         var configuration = BuildConfiguration((key, value));

@@ -57,7 +57,7 @@ How the application stores, sends or shows a password is outside the boundary.
 [//]: # "Maintainers: say how the design applies economy of mechanism, fail-safe defaults, complete mediation, least
 privilege and open design."
 
-- **Economy of mechanism.** Four public types, two direct package dependencies and one source of randomness
+- **Economy of mechanism.** Six public types, three direct package dependencies and one source of randomness
   ([architecture.md](architecture.md#components)).
 - **Fail-safe defaults.** The default options ask for 16 to 64 characters with at least one lowercase, uppercase,
   numeric and special character, and a password that fails its options is never returned (R2, R3).

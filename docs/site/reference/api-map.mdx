@@ -22,8 +22,16 @@ page that explains it.
 
 <ApiMap group="options" />
 
+## Profiles
+
+`PasswordProfiles` creates the options of a built-in profile and `IPasswordProfileProvider` also creates the configured
+ones.
+
+<ApiMap group="profiles" />
+
 ## Dependency injection
 
-`AddPasswordGenerator` registers the generator and its options with a service collection.
+`AddPasswordGenerator` registers the generator and its options with a service collection, and `AddPasswordProfiles` adds
+the profiles that configuration defines.
 
 <ApiMap group="registration" />

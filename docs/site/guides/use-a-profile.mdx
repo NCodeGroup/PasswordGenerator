@@ -1,0 +1,69 @@
+---
+title: Use a profile
+description: Start from a built-in profile such as OWASP's, define your own profiles in configuration, and make one of them the options of the generator.
+sidebar:
+  order: 6
+---
+
+import { Pitfalls } from '@ncodegroup/docs/components';
+
+A profile is a named set of rules. The library has profiles for OWASP, NIST and PCI DSS, and it reads your own profiles
+from a configuration section. [Profiles](/reference/profiles/) lists each built-in profile and its source.
+
+## Use a built-in profile
+
+`PasswordProfiles.Create` returns new options for a profile. Pass them to `Generate`, or change them first:
+
+```cs snippet=UseABuiltInProfile
+```
+
+To make a profile the options of the generator, pass its name to `AddPasswordGenerator`, with a callback to change it.
+The generator then uses the profile for every call to `Generate()`.
+
+## Define profiles in configuration
+
+`AddPasswordProfiles` takes a section whose children are profiles. This file defines two:
+
+```json file=tests/NCode.PasswordGenerator.Tests/Site/profiles.json
+```
+
+A profile has a `Base`, which is a built-in profile or another profile of the section and is `Default` when missing,
+and any key that [Load the options from configuration](/guides/load-options-from-configuration/) lists. Names and keys
+aren't case-sensitive.
+
+`IPasswordProfileProvider.Create` creates the options of a profile by name, and `Names` lists the built-in profiles
+first:
+
+```cs snippet=ProfilesFromConfiguration
+```
+
+To use a configured profile as the options of the generator, pass its name to `AddPasswordGenerator`. The profile is
+looked up when the options are first read, so `AddPasswordProfiles` can come before or after `AddPasswordGenerator`.
+
+The provider reads the section on every call, so a profile follows a configuration that reloads.
+
+## When the profiles are checked
+
+The profiles are checked when the host starts and when the provider is first resolved. An unknown key, a value that
+isn't a whole number, a missing `Base`, a cycle and rules that can't generate a password throw
+`OptionsValidationException`, and its `Failures` list every problem, not only the first. [Errors](/reference/errors/)
+lists the messages.
+
+## Pitfalls
+
+<Pitfalls>
+
+- **Naming a profile like a built-in one.**
+  - *You write* a configured profile named `Owasp`.
+  - *What happens:* the validation fails at startup, since a configured profile can't take a built-in name.
+  - *Write instead:* a profile named `OwaspLong` with `"Base": "Owasp"`.
+- **Configuring the options before the profile.**
+  - *You write* `services.Configure<PasswordGeneratorOptions>(section)` before `AddPasswordGenerator("Owasp")`.
+  - *What happens:* the profile sets every rule, so it replaces what the section set.
+  - *Write instead:* call `AddPasswordGenerator("Owasp")` first, then `Configure`.
+- **Binding the section that holds the profiles.**
+  - *You write* `Configure<PasswordGeneratorOptions>` on the section that holds `Profiles`.
+  - *What happens:* the binder ignores the `Profiles` key, so no profile is added.
+  - *Write instead:* `AddPasswordProfiles` with the section whose children are the profiles.
+
+</Pitfalls>

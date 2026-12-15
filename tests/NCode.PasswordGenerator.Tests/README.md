@@ -11,6 +11,8 @@ The unit tests for [NCode.PasswordGenerator](../../src/NCode.PasswordGenerator/R
 | `PasswordGeneratorPropertyTests.cs`         | FsCheck property tests of the password rules                                     |
 | `PasswordGeneratorOptionsTests.cs`          | Options, setters, `IsValid`, `CharacterSet`, exclusions and the entropy estimate |
 | `PasswordGeneratorOptionsValidatorTests.cs` | The validation rules                                                             |
+| `PasswordProfilesTests.cs`                  | The built-in password profiles                                                   |
+| `DefaultPasswordProfileProviderTests.cs`    | Profiles that configuration defines, and their validation                        |
 | `PinnedPasswordBufferTests.cs`              | The pinned buffer and its zeroing                                                |
 | `ServiceCollectionExtensionsTests.cs`       | `AddPasswordGenerator` registration and startup validation                       |
 | `BaseTests.cs`                              | The base class that the other test classes inherit                               |

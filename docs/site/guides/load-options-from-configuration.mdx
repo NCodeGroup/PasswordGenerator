@@ -34,7 +34,8 @@ Core and the .NET Generic Host already reference.
 
 The keys are the properties that have a getter and a setter: `MinLength`, `MaxLength`, `MinLowercaseCharacters`,
 `MinUppercaseCharacters`, `MinNumericCharacters`, `MinSpecialCharacters`, `SpecialCharacters`, `ExcludedCharacters`,
-`MaxConsecutiveIdenticalCharacters`, `MaxAttempts` and `MaxEnumerations`.
+`MaxConsecutiveIdenticalCharacters`, `MaxAttempts` and `MaxEnumerations`. To keep several named sets of these keys, see
+[Use a profile](/guides/use-a-profile/).
 
 The `MinLength` and `MaxLength` setters accept any value, so a section can set any range in any order, such as a
 `MinLength` of 80 and a `MaxLength` of 100. `AddPasswordGenerator` checks the pair when the host starts. See

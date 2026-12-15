@@ -1,5 +1,9 @@
 #nullable enable
 const NCode.PasswordGenerator.PasswordGeneratorOptions.AmbiguousCharacters = "0O1Il|" -> string!
+const NCode.PasswordGenerator.PasswordProfiles.Default = "Default" -> string!
+const NCode.PasswordGenerator.PasswordProfiles.Nist = "Nist" -> string!
+const NCode.PasswordGenerator.PasswordProfiles.Owasp = "Owasp" -> string!
+const NCode.PasswordGenerator.PasswordProfiles.PciDss = "PciDss" -> string!
 NCode.PasswordGenerator.IPasswordGenerator
 NCode.PasswordGenerator.IPasswordGenerator.Generate() -> string!
 NCode.PasswordGenerator.IPasswordGenerator.Generate(NCode.PasswordGenerator.PasswordGeneratorOptions! options, System.Span<char> password) -> void
@@ -10,6 +14,9 @@ NCode.PasswordGenerator.IPasswordGenerator.Generate(System.Span<char> password) 
 NCode.PasswordGenerator.IPasswordGenerator.GeneratePinned() -> System.Buffers.IMemoryOwner<char>!
 NCode.PasswordGenerator.IPasswordGenerator.GeneratePinned(NCode.PasswordGenerator.PasswordGeneratorOptions! options) -> System.Buffers.IMemoryOwner<char>!
 NCode.PasswordGenerator.IPasswordGenerator.GeneratePinned(System.Action<NCode.PasswordGenerator.PasswordGeneratorOptions!>! optionsConfigurator) -> System.Buffers.IMemoryOwner<char>!
+NCode.PasswordGenerator.IPasswordProfileProvider
+NCode.PasswordGenerator.IPasswordProfileProvider.Create(string! name) -> NCode.PasswordGenerator.PasswordGeneratorOptions!
+NCode.PasswordGenerator.IPasswordProfileProvider.Names.get -> System.Collections.Generic.IReadOnlyList<string!>!
 NCode.PasswordGenerator.PasswordGenerator
 NCode.PasswordGenerator.PasswordGenerator.Generate() -> string!
 NCode.PasswordGenerator.PasswordGenerator.Generate(NCode.PasswordGenerator.PasswordGeneratorOptions! options, System.Span<char> password) -> void
@@ -66,8 +73,14 @@ NCode.PasswordGenerator.PasswordGeneratorOptions.SetMinUppercaseCharacters(int v
 NCode.PasswordGenerator.PasswordGeneratorOptions.SetSpecialCharacters(string! value) -> NCode.PasswordGenerator.PasswordGeneratorOptions!
 NCode.PasswordGenerator.PasswordGeneratorOptions.SpecialCharacters.get -> string!
 NCode.PasswordGenerator.PasswordGeneratorOptions.SpecialCharacters.set -> void
+NCode.PasswordGenerator.PasswordProfiles
 NCode.PasswordGenerator.ServiceCollectionExtensions
 static NCode.PasswordGenerator.PasswordGenerator.Default.get -> NCode.PasswordGenerator.IPasswordGenerator!
+static NCode.PasswordGenerator.PasswordProfiles.Create(string! name) -> NCode.PasswordGenerator.PasswordGeneratorOptions!
+static NCode.PasswordGenerator.PasswordProfiles.Names.get -> System.Collections.Generic.IReadOnlyList<string!>!
+static NCode.PasswordGenerator.ServiceCollectionExtensions.AddPasswordGenerator(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! profile, System.Action<NCode.PasswordGenerator.PasswordGeneratorOptions!>! configureOptions) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static NCode.PasswordGenerator.ServiceCollectionExtensions.AddPasswordGenerator(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! profile) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
 static NCode.PasswordGenerator.ServiceCollectionExtensions.AddPasswordGenerator(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<NCode.PasswordGenerator.PasswordGeneratorOptions!>! configureOptions) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
 static NCode.PasswordGenerator.ServiceCollectionExtensions.AddPasswordGenerator(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static NCode.PasswordGenerator.ServiceCollectionExtensions.AddPasswordProfiles(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! profiles) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
 virtual NCode.PasswordGenerator.PasswordGenerator.Generate(NCode.PasswordGenerator.PasswordGeneratorOptions! options) -> string!

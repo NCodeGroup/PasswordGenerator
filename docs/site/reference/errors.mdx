@@ -2,7 +2,7 @@
 title: Errors
 description: The exception types and messages that options, generators and pinned buffers produce, with the rule that raises each one.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 Each message below is the library's own text, except the one from .NET that a section names. A `{Name}` in a message
@@ -50,6 +50,28 @@ These members throw `ArgumentOutOfRangeException`:
 - `SetLengthRange` throws it with the message `minLength cannot be greater than maxLength.` when `minLength` is above
   `maxLength`.
 - `EstimateEntropyBits` throws it when `length` is negative.
+
+## Errors from profiles
+
+`PasswordProfiles.Create` and `IPasswordProfileProvider.Create` throw `ArgumentException` (`ParamName` `name`) for a name
+that isn't a profile:
+
+- `Unknown password profile '{name}'. The built-in profiles are {names}.` from `PasswordProfiles.Create`.
+- `Unknown password profile '{name}'. The profiles are {names}.` from `IPasswordProfileProvider.Create`.
+
+`AddPasswordProfiles` rejects invalid profiles with an `OptionsValidationException` when the host starts and when the
+provider is first resolved, and `Create` throws it for a profile that has become invalid since. Its `Failures` hold
+one message for each problem:
+
+- `Profile '{name}' has the name of a built-in profile. Give it another name.`
+- `Profile '{name}' has the value '{value}', but a profile is a section of keys.`
+- `Profile '{name}' has the unknown key '{key}'. The keys are {keys}.`
+- `Profile '{name}' has no value for '{key}'.`
+- `Profile '{name}' has the value '{value}' for '{key}', which isn't a whole number.`
+- `Profile '{name}' has the base profile '{base}', which doesn't exist.`
+- `Profile '{name}' has a cycle of base profiles: {names joined by ->}.`
+- `Profile '{name}': {message}` for each message of [Options refused at start](#options-refused-at-start) that the
+  profile's rules break.
 
 ## Errors from a pinned buffer
 

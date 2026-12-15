@@ -1,0 +1,57 @@
+---
+title: Profiles
+description: The built-in password profiles with the standard each one follows, and the keys a profile in configuration has.
+sidebar:
+  order: 3
+---
+
+A profile is a named set of `PasswordGeneratorOptions` values. This page lists the built-in profiles with the standard
+each one follows, and the keys a profile in configuration has. To use a profile, see
+[Use a profile](/guides/use-a-profile/).
+
+## Built-in profiles
+
+| Profile | Shortest | Longest | Class minimums | Special characters | Follows |
+| --- | --- | --- | --- | --- | --- |
+| `Default` | 16 | 64 | 1 of each class | the 29 of [Options](/reference/options/#the-default-special-characters) | The default options. |
+| `Owasp` | 15 | 64 | 1 of each class | OWASP's 33 | OWASP ASVS 5.0 and its list of special characters. |
+| `Nist` | 15 | 64 | 1 of each class | the 29 | NIST SP 800-63B-4, for a password used alone. |
+| `PciDss` | 12 | 64 | 1 lowercase, 1 uppercase, 1 numeric | none | PCI DSS 4.0 requirement 8.3.6. |
+
+`PasswordProfiles.Names` lists the names, `PasswordProfiles.Create(name)` creates the options of one in any case, and
+every other value is the default of `PasswordGeneratorOptions`.
+
+## What each profile follows
+
+These facts were read on 2026-12-14.
+
+- `Owasp`: ASVS 5.0 V6.2.1 asks for at least 8 characters and strongly recommends 15, and V6.2.9 asks that 64 or more
+  are permitted ([ASVS](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x15-V6-Authentication.md)). The 33 special
+  characters are [OWASP's list](https://owasp.org/www-community/password-special-characters), the space included. See
+  [How it relates to OWASP guidance](/security/owasp-guidance/).
+- `Nist`: [SP 800-63B-4 section 3.1.1.2](https://pages.nist.gov/800-63-4/sp800-63b/authenticators/) requires 15
+  characters for a password used alone and 8 when used only with multi-factor authentication, and says a verifier
+  should permit at least 64. `"Base": "Nist"` with a `MinLength` of 8 sets the multi-factor case.
+- `PciDss`: requirement 8.3.6 of PCI DSS v4.0 asks for 12 characters, 8 where the system can't take 12, with numeric
+  and alphabetic characters
+  ([summary](https://www.pcicompliancehub.com/docs/pci-dss/requirements/8-authentication/8-3-6)).
+  `"Base": "PciDss"` with a `MinSpecialCharacters` of 1 adds special characters.
+
+ASVS and SP 800-63B-4 say an application shouldn't require a mix of character types in a password a person chooses,
+which governs what you accept, not what you generate. The profiles claim no compliance, because only the application as
+a whole can meet a standard. The page follows the documents as they read on 2026-12-14.
+
+## Keys of a profile in configuration
+
+A profile is a section whose key is its name, with these keys and no others:
+
+| Key | Value |
+| --- | --- |
+| `Base` | The name of the profile it starts from, `Default` when missing. |
+| `MinLength`, `MaxLength` | Whole numbers. |
+| `MinLowercaseCharacters`, `MinUppercaseCharacters`, `MinNumericCharacters`, `MinSpecialCharacters` | Whole numbers. |
+| `MaxConsecutiveIdenticalCharacters`, `MaxAttempts`, `MaxEnumerations` | Whole numbers. |
+| `SpecialCharacters`, `ExcludedCharacters` | Text. |
+
+`ExactLength` is not a key: set `MinLength` and `MaxLength` to one value. A key the profile doesn't set keeps its base's
+value. A profile can't take a built-in name. Bases can't form a cycle.

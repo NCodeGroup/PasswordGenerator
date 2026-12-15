@@ -10,7 +10,8 @@ requirements.
 
 NCode.PasswordGenerator is one library, `src/NCode.PasswordGenerator`, which targets `net10.0`
 ([ADR-1000](decisions/1000-the-library-targets-the-newest-dotnet-lts-release.md)); its only direct package
-dependencies are `Microsoft.Extensions.DependencyInjection.Abstractions` and `Microsoft.Extensions.Options`.
+dependencies are `Microsoft.Extensions.Configuration.Abstractions`,
+`Microsoft.Extensions.DependencyInjection.Abstractions` and `Microsoft.Extensions.Options`.
 
 ```mermaid
 flowchart LR
@@ -26,7 +27,9 @@ flowchart LR
 | `IPasswordGenerator` | What applications call: `Generate` overloads that return a `string` or fill the caller's `Span<char>`, and `GeneratePinned` overloads that return a pinned buffer zeroed when disposed ([ADR-1001](decisions/1001-pinned-password-buffers-are-default-interface-members.md)), with the default options, options passed in, or a callback that adjusts a copy of the defaults. Enumerating it yields `MaxEnumerations` passwords. |
 | `PasswordGenerator` | The implementation, and `PasswordGenerator.Default`, a shared instance with the default options. It places each character class's minimum count, fills the rest from the allowed character set, shuffles the result, and repeats until `PasswordGeneratorOptions.IsValid` accepts it or `MaxAttempts` runs out. |
 | `PasswordGeneratorOptions` | The rules: the length range, the minimum count of lowercase, uppercase, numeric and special characters, the special characters, the excluded characters, the longest run of identical characters, `MaxAttempts` and `MaxEnumerations`. `IsValid` checks a password against them. `EstimateEntropyBits` estimates a password's strength in bits. |
-| `ServiceCollectionExtensions` | `AddPasswordGenerator`, which registers `PasswordGenerator` as the singleton `IPasswordGenerator` and configures its options through `Microsoft.Extensions.Options`, and validates them when the host starts ([ADR-1002](decisions/1002-password-generator-options-are-validated-when-the-host-starts.md)). |
+| `PasswordProfiles` | The built-in profiles, `Default`, `Owasp`, `Nist` and `PciDss`: named sets of `PasswordGeneratorOptions` values that follow a standard ([ADR-1008](decisions/1008-password-profiles-are-named-option-sets-and-configuration-defines-them-without-reflection.md)). |
+| `IPasswordProfileProvider` | Creates the options of a profile by name and lists the names: the built-in profiles and the ones a configuration section defines, which it reads by key, without reflection, and validates when the host starts. |
+| `ServiceCollectionExtensions` | `AddPasswordGenerator`, which registers `PasswordGenerator` as the singleton `IPasswordGenerator` and configures its options through `Microsoft.Extensions.Options`, and validates them when the host starts ([ADR-1002](decisions/1002-password-generator-options-are-validated-when-the-host-starts.md)). `AddPasswordGenerator(profile)` starts the options from a profile, and `AddPasswordProfiles` adds the profiles that a configuration section defines. |
 | `RandomNumberGenerator` | The platform's cryptographically secure random number generator, `System.Security.Cryptography.RandomNumberGenerator`: the only source of a password's length, characters and order. |
 
 ## Design Rules

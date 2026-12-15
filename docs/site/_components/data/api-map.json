@@ -11,6 +11,10 @@
       "title": "Options"
     },
     {
+      "id": "profiles",
+      "title": "Profiles"
+    },
+    {
       "id": "registration",
       "title": "Dependency injection"
     }
@@ -136,16 +140,73 @@
       "page": "/guides/set-the-rules/"
     },
     {
+      "id": "profiles-type",
+      "group": "profiles",
+      "type": "PasswordProfiles",
+      "member": null,
+      "signatures": [
+        "public static class PasswordProfiles"
+      ],
+      "summary": "Provides the built-in profiles, named sets of `PasswordGeneratorOptions` values that follow OWASP ASVS 5.0, NIST SP 800-63B-4 and PCI DSS 4.0.",
+      "page": "/reference/profiles/"
+    },
+    {
+      "id": "profiles-create",
+      "group": "profiles",
+      "type": "PasswordProfiles",
+      "member": "Create",
+      "signatures": [
+        "public static PasswordGeneratorOptions Create(string name)"
+      ],
+      "summary": "Creates the `PasswordGeneratorOptions` of a built-in profile from its name in any case, and throws `ArgumentException` for a name that isn't built in.",
+      "page": "/guides/use-a-profile/"
+    },
+    {
+      "id": "profiles-names",
+      "group": "profiles",
+      "type": "PasswordProfiles",
+      "member": "Names",
+      "signatures": [
+        "public static IReadOnlyList<string> Names { get; }"
+      ],
+      "summary": "Gets the names of the built-in profiles.",
+      "page": "/reference/profiles/"
+    },
+    {
+      "id": "profiles-provider",
+      "group": "profiles",
+      "type": "IPasswordProfileProvider",
+      "member": null,
+      "signatures": [
+        "public interface IPasswordProfileProvider"
+      ],
+      "summary": "Creates the `PasswordGeneratorOptions` of a profile by name, from the built-in profiles and the profiles that were added from configuration.",
+      "page": "/guides/use-a-profile/"
+    },
+    {
       "id": "service-collection-extensions",
       "group": "registration",
       "type": "ServiceCollectionExtensions",
       "member": "AddPasswordGenerator",
       "signatures": [
         "public static IServiceCollection AddPasswordGenerator(this IServiceCollection services)",
-        "public static IServiceCollection AddPasswordGenerator(this IServiceCollection services, Action<PasswordGeneratorOptions> configureOptions)"
+        "public static IServiceCollection AddPasswordGenerator(this IServiceCollection services, Action<PasswordGeneratorOptions> configureOptions)",
+        "public static IServiceCollection AddPasswordGenerator(this IServiceCollection services, string profile)",
+        "public static IServiceCollection AddPasswordGenerator(this IServiceCollection services, string profile, Action<PasswordGeneratorOptions> configureOptions)"
       ],
-      "summary": "Registers `IPasswordGenerator` as a singleton and its options, which are validated when the host starts and when they are first read.",
+      "summary": "Registers `IPasswordGenerator` as a singleton and its options, from the defaults or from a profile, which are validated when the host starts and when they are first read.",
       "page": "/guides/use-dependency-injection/"
+    },
+    {
+      "id": "service-collection-profiles",
+      "group": "registration",
+      "type": "ServiceCollectionExtensions",
+      "member": "AddPasswordProfiles",
+      "signatures": [
+        "public static IServiceCollection AddPasswordProfiles(this IServiceCollection services, IConfiguration profiles)"
+      ],
+      "summary": "Adds the profiles that a configuration section defines, each child named after its key, which are validated when the host starts and when `IPasswordProfileProvider` is first resolved.",
+      "page": "/guides/use-a-profile/"
     }
   ]
 }

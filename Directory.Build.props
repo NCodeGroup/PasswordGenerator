@@ -6,7 +6,7 @@
 
   <PropertyGroup>
 
-    <PackageValidationBaselineVersion>2.1.5</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>2.2.0</PackageValidationBaselineVersion>
 
   </PropertyGroup>
 </Project>

@@ -6,6 +6,56 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-15
+
+### Added
+
+- Password profiles, named sets of rules. `PasswordProfiles` creates the options of the built-in profiles `Default`, `Owasp`, `Nist` and `PciDss`, which follow OWASP ASVS 5.0, NIST SP 800-63B-4 and PCI DSS 4.0. `AddPasswordProfiles` adds the profiles that a configuration section defines, each starting from a `Base` profile, and `AddPasswordGenerator(profile)` makes a profile the options of the generator. `IPasswordProfileProvider` creates the options of a profile by name. A misspelled key, a missing base or rules that can't generate a password fail when the host starts. A guide and a reference page on the documentation site describe them. ([ADR-1008](docs/decisions/1008-password-profiles-are-named-option-sets-and-configuration-defines-them-without-reflection.md))
+
+### Changed
+
+- The package depends on `Microsoft.Extensions.Configuration.Abstractions`, which uses no reflection, to read profiles from configuration. ([ADR-1008](docs/decisions/1008-password-profiles-are-named-option-sets-and-configuration-defines-them-without-reflection.md))
+
+## [2.1.5] - 2026-12-14
+
+### Added
+
+- A documentation page, [How it relates to OWASP guidance](https://passwordgenerator.ncode.io/security/owasp-guidance/), that sets each OWASP ASVS 5.0 and Authentication Cheat Sheet requirement for generated and user-set passwords against what the library does and what stays with the application, and a callout to it on the home page. The sample that draws from OWASP's 33 special characters is a region of a test that runs with the suite.
+
+### Changed
+
+- Package validation compares each package with the published 2.1.4 package.
+- The package description, which nuget.org shows, says what the library does: it generates cryptographically random passwords that meet rules you set. It no longer says that the passwords meet the OWASP requirements, which ask for no composition rules on the passwords people choose; [How it relates to OWASP guidance](https://passwordgenerator.ncode.io/security/owasp-guidance/) sets each requirement against what the library does. ([#101](https://github.com/NCodeGroup/PasswordGenerator/issues/101))
+
+## [2.1.4] - 2026-12-14
+
+### Added
+
+- A documentation site at <https://passwordgenerator.ncode.io/>: a quick start, concepts, a guide for each task, the security guarantees, and a reference for the options, errors, API and decision records. Every C# sample on it is a region of a test that runs with the suite. ([ADR-1007](docs/decisions/1007-the-documentation-site-is-served-at-passwordgenerator-ncode-io.md))
+
+### Changed
+
+- Package validation compares each package with the published 2.1.3 package.
+- `AGENTS.md` records that a script under `build/` has no offline test: the CI job that runs it, such as `native-aot` for `build/Test-Aot.ps1`, is its coverage, so a review finding that asks for an offline test of such a script is declined. ([#89](https://github.com/NCodeGroup/PasswordGenerator/issues/89))
+- `AGENTS.md` says that a plan that changes only CI, decision records, tests or repository docs has no `Release:` line and publishes nothing, yet still writes its changelog entries in a file of its own in `changelog.d/`, which the next release takes into its notes. ([#94](https://github.com/NCodeGroup/PasswordGenerator/issues/94))
+- The package's project website on nuget.org is the documentation site, and the repository's readme and the package readme link it. ([ADR-1007](docs/decisions/1007-the-documentation-site-is-served-at-passwordgenerator-ncode-io.md))
+
+## [2.1.3] - 2026-12-14
+
+### Added
+
+- A Native AOT smoke application, `tests/NCode.PasswordGenerator.AotSmoke`, that CI publishes with `PublishAot` and runs: it generates passwords, resolves the generator from dependency injection, binds the options from configuration and checks that invalid options are refused, so a change that breaks trimming or Native AOT fails the build. ([ADR-1006](docs/decisions/1006-the-library-is-native-aot-compatible-and-ci-publishes-a-smoke-application.md))
+
+### Changed
+
+- The package README has a "Trimming and Native AOT" section: what is compatible, and how to bind the options from configuration in a trimmed or Native AOT app with the configuration binding source generator. ([ADR-1006](docs/decisions/1006-the-library-is-native-aot-compatible-and-ci-publishes-a-smoke-application.md))
+
+## [2.1.2] - 2026-12-14
+
+### Added
+
+- FsCheck property tests check that every password `PasswordGenerator` returns for generated option sets meets the length range, the excluded characters, the limit on consecutive identical characters and the minimum count of each character class. ([#55](https://github.com/NCodeGroup/PasswordGenerator/issues/55))
+
 ### Changed
 
 - Package validation compares each package with the published 2.1.1 package.
@@ -41,6 +91,99 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
   [ADR-0080](docs/decisions/project-template/0080-a-push-workflow-that-doesnt-run-on-a-merge-commit-stops-the-line.md),
   [ADR-0081](docs/decisions/project-template/0081-changelog-entries-are-a-file-per-plan-and-the-merge-settles-the-version.md),
   [ADR-0084](docs/decisions/project-template/0084-a-merge-queues-codeql-run-analyzes-nothing.md))
+- Updated the project to project-template v0.166.0: `./.template/Publish-Release.ps1 -Notes <version> -OutFile <file>`
+  writes a release's notes from `CHANGELOG.md` and the entry files in `changelog.d/`, and tags and publishes nothing,
+  as `changelog.d/README.md` now says; and the comments above the step that reads whether the repository is public,
+  in `scorecard.yml`, `dependency-review.yml` and `tag-release.yml`, say where a project lists its own copies of
+  that step.
+  ([ADR-0087](docs/decisions/project-template/0087-notes-come-from-publish-release-and-release-none-folds-every-entry-file.md))
+- Updated the project to project-template v0.167.1: `/run-epic` asks once whether to run one pass or run on
+  autopilot, passes back to back until the epic closes or every story left waits on a person, and `mode:pass` or
+  `mode:autopilot` answers up front; and a pull request that a renumber or merge step merged the default branch into
+  merges with a merge commit, else a squash, never by rebasing.
+  ([ADR-0088](docs/decisions/project-template/0088-the-epic-runner-asks-once-whether-to-run-one-pass-or-run-on-autopilot.md),
+  [ADR-0089](docs/decisions/project-template/0089-a-pull-request-holding-a-merge-of-the-default-branch-never-lands-by-rebasing.md))
+- Updated the project to project-template v0.173.0: Claude Code keeps no auto memory, and a lesson no change holds
+  goes into an issue; `build/Install-Dotnet.ps1`, `build/Test-DotnetSupport.ps1`, `build/Update-Baseline.ps1` and
+  `.template/Test-ReproducibleBuild.ps1` need PowerShell 7.6 or later, as `CONTRIBUTING.md`'s prerequisites now
+  say; `.template/Test-MergeGate.ps1 -Landing -PullRequest <number>` counts NCode Review's approver as set up when
+  its approval of the pull request's head is the evidence it can read; the planning commands stop on a story a
+  `/run-epic` run holds; and the workflow commands hand work over as one command or one decision.
+  ([ADR-0090](docs/decisions/project-template/0090-claude-codes-auto-memory-is-off-and-a-lesson-no-change-holds-is-an-issue.md),
+  [ADR-0091](docs/decisions/project-template/0091-the-landing-check-counts-the-approvers-approval-of-the-head-where-its-secret-cant-be-read.md))
+- Updated the project to project-template v0.175.0: every workflow command and prompt, except `execute-step`, and
+  the planner, reviewer and orchestrator agents end by filing what their run taught as issues, the template's
+  problems in the repository `AGENTS.md`'s new `template-feedback` line names and the project's lessons as
+  follow-ups; a plan's follow-up whose files are in another repository is filed there; a template update records
+  each template version it takes as a decision its pull request lists; `/run-epic` doesn't start a story another
+  session planned between two passes; the update names a package's `Description` or `PackageTags` only when the
+  build has lost it; and `AGENTS.md` and `README.md` name PowerShell 7.6 or later.
+  ([ADR-0092](docs/decisions/project-template/0092-every-command-files-the-problems-and-lessons-of-its-run-as-issues.md),
+  [ADR-0093](docs/decisions/project-template/0093-a-follow-up-is-filed-in-the-repository-whose-files-it-changes.md),
+  [ADR-0158](docs/decisions/project-template/0158-package-metadata-drift-names-only-lost-metadata.md))
+- Updated the project to project-template v0.181.0: a template update's plan writes its changelog entries right
+  before its gate, and a plan step that changes no file says `- Files: none` and gets no commit; the workflow
+  commands quote every `gh api` path that holds `{owner}` and `{repo}`; `/run-issues`, `/run-issues-all-in` and
+  `/run-feedback` recommend no merge until every check run on the pull request's head has passed;
+  `/run-issues-all-in` takes the maintainer's word in the session as authorizing protected paths;
+  `./build/dod.ps1` checks the Markdown links in a `Markdown` stage, in `-Fast` too, when Node.js is on `PATH`,
+  and `CONTRIBUTING.md` says so and names PowerShell 7.6 or later throughout; `build/Update-PublicApi.ps1` lists
+  each RS0017 symbol only under the project whose build reported it, and `docs/api-compatibility.md` says an
+  extension-block member takes both its member line and its static form; and a decision record sets the stack of
+  a web frontend.
+  ([ADR-0094](docs/decisions/project-template/0094-a-maintainers-word-in-the-session-authorizes-protected-paths-in-a-filter-run.md),
+  [ADR-0095](docs/decisions/project-template/0095-a-web-frontend-uses-typescript-react-and-mui-and-a-documentation-site-uses-starlight.md))
+- Updated the project to project-template v0.191.0: planning and re-planning run on Opus and every other workflow
+  stage on Sonnet, as `AGENTS.md` now says; the runs that open or wait on a pull request watch it until it merges and
+  fix what holds it back, and `/run-issues` takes a `parallel:<n>` word; a release from 1.0.0 on runs
+  `./build/Update-PublicApi.ps1 -Release`, as `docs/api-compatibility.md` now says; `dotnet pack` fails with
+  `PT0205` on a packable project without a description of its own; `.github/workflows/raise-baseline.yml` raises
+  the baseline again on the default branch as it is, writes a new major version's suppressions again and retires
+  earlier raises, for which `publish.yml` grants it `pull-requests: read`; and a follow-up only a person can do gets
+  the `needs-person` label.
+  ([ADR-0097](docs/decisions/project-template/0097-planning-runs-on-opus-and-every-other-stage-on-sonnet.md),
+  [ADR-0098](docs/decisions/project-template/0098-runs-watch-their-pull-requests-fix-what-blocks-them-and-run-independent-work-side-by-side.md),
+  [ADR-0099](docs/decisions/project-template/0099-epic-workers-reach-their-storys-repositories-and-person-only-work-stays-off-the-epic.md),
+  [ADR-0205](docs/decisions/project-template/0205-a-package-without-a-description-of-its-own-fails-its-pack.md))
+- Updated the project to project-template v0.203.0: every public repository merges through a merge queue once
+  each required check runs on `merge_group`, and `.template/Test-MergeGate.ps1` counts a queue that merges one pull
+  request at a time in place of the up-to-date requirement; `.template/find-merge-hotspots.mjs` lists the files the
+  merges change and conflict in most; a plan lists work only a CI run can do under `## After the first CI run`, and
+  the runs re-run each failed check once before judging it; a `protected:yes` word authorizes protected paths from
+  the start; the `required_checks` and `mutable_releases` answers record the checks the merge gate requires and
+  mutable releases; and `.github/workflows/code-review.yml` runs NCode Review v1.8.0.
+  ([ADR-0900](docs/decisions/project-template/0900-the-templates-every-project-records-continue-from-0900.md),
+  [ADR-0901](docs/decisions/project-template/0901-a-protected-yes-word-in-the-request-authorizes-protected-paths-from-the-start.md),
+  [ADR-0902](docs/decisions/project-template/0902-the-shipped-commands-improve-through-measured-changes-to-their-text.md),
+  [ADR-0903](docs/decisions/project-template/0903-a-repositorys-answers-record-every-setting-the-baseline-takes-for-it.md),
+  [ADR-0904](docs/decisions/project-template/0904-a-public-repository-merges-through-a-merge-queue-and-a-high-churn-file-takes-the-paved-path.md))
+- Updated the project to project-template v0.205.0: a Copilot session whose subagent tool can't start the
+  repository's custom agents runs each stage of the coordinating commands on a general-purpose subagent on the
+  model the stage's agent file names; `/ship-plan` waits for a release workflow run still going on the merge
+  commit before it tags or publishes; the planning commands bring a plan branch up to the default branch before
+  they read code and before they write `PLAN.md`; `/plan-issue` checks whether an issue's work has already
+  landed; `/address-feedback` answers a review bot's question with `Autopilot: not changed`; `/run-issues` waits
+  for NCode Review's review of the head before it appends a step, and `/run-issues` and `/ship-plan` merge in a
+  head someone else pushed that adds nothing their branch lacks; `.template/check-markdown.mjs` skips a fenced
+  block indented under a list item; and `.template/Test-MergeGate.ps1` reads a `required_checks` answer that
+  names a check with its comma written twice.
+  ([ADR-0905](docs/decisions/project-template/0905-the-evals-sign-in-to-claude-through-workload-identity-federation.md))
+- Updated the project to project-template v0.208.0: the Copilot skills read their steps from parts in their own
+  `references/` folders, each file within a read limit; `/ship-plan` takes the extra instruction `answered`, which
+  `/run-issues`, `/run-feedback` and `/run-epic` give it; `.template/Get-PlanState.ps1` prints `protected-paths`, the
+  protected paths a branch changes, which `/ship-plan` lists in the pull request; `/replan-step` reads `PLAN.md`
+  itself and `/review-plan-diff` runs every command a plan's Review checklist names; `/plan-issue` acts only on the
+  comments of the run's own login or of an owner, member or collaborator; `/run-issues` and `/address-feedback`
+  judge a finding about a command's behavior by running the command on a fixture; the Best Practices map answers
+  `dynamic_analysis_unsafe` by checking for `unsafe` code; and the Claude Code commands `/plan-fable` and
+  `/replan-fable` plan and re-plan on the Fable model when a person starts them.
+  ([ADR-0906](docs/decisions/project-template/0906-a-shipped-skill-longer-than-one-read-is-split-into-parts-in-its-own-folder.md),
+  [ADR-0907](docs/decisions/project-template/0907-a-split-skills-files-keep-within-a-read-limit-and-a-split-proves-its-text-unchanged.md),
+  [ADR-0908](docs/decisions/project-template/0908-a-person-starts-plan-fable-and-replan-fable-to-plan-on-fable.md))
+
+### Fixed
+
+- Options whose minimum character counts add up to more than `MinLength`, and at most `MaxLength`, generate a password every time: `Generate` draws the length from the larger of `MinLength` and that sum, where a shorter draw threw "The provided destination buffer is too small to hold the minimum amount of required characters." ([#55](https://github.com/NCodeGroup/PasswordGenerator/issues/55))
 
 ## [2.1.1] - 2026-11-30
 
@@ -121,7 +264,12 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 - Initial release: `IPasswordGenerator`, its implementation `PasswordGenerator`, `PasswordGeneratorOptions` and the `AddPasswordGenerator` registration, for .NET Standard 2.1.
 
-[Unreleased]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.1...HEAD
+[Unreleased]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.5...v2.2.0
+[2.1.5]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.4...v2.1.5
+[2.1.4]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.3...v2.1.4
+[2.1.3]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.2...v2.1.3
+[2.1.2]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/NCodeGroup/PasswordGenerator/compare/v1.0.1...v2.0.0

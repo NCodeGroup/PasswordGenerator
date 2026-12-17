@@ -27,7 +27,7 @@ Once in each clone, run `git config core.hooksPath .githooks`. It turns on `.git
 | Publish and run the Native AOT smoke application, as CI's `native-aot` job does | `./build/Test-Aot.ps1` |
 | Build the documentation site, with the NCodeGroup/docs toolchain cloned beside this repository and Node.js 26 | `node build/site.mjs build --out <folder>` |
 
-The Definition of Done checks the decision index, checks the Markdown links as CI's Markdown checks job does when Node.js is on `PATH`, builds in Release with warnings as errors, runs the tests, packs and ends with `Definition of Done: PASSED`. CI runs `./build/dod.ps1` on every pull request, and `./.template/Test-FileHeaders.ps1`, which fails on a source file without the copyright and SPDX license lines; `./.template/Test-FileHeaders.ps1 -Fix` adds them.
+The Definition of Done checks the decision index, checks the library's README layout as CI does, checks the Markdown links as CI's Markdown checks job does when Node.js is on `PATH`, builds in Release with warnings as errors, runs the tests, packs and ends with `Definition of Done: PASSED`. CI runs `./build/dod.ps1` on every pull request, and `./.template/Test-FileHeaders.ps1`, which fails on a source file without the copyright and SPDX license lines; `./.template/Test-FileHeaders.ps1 -Fix` adds them.
 
 ## Make a Change
 

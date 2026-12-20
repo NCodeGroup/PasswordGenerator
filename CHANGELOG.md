@@ -6,6 +6,40 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-18
+
+### Changed
+
+- Package validation compares each package with the published 2.2.0 package.
+- Updated the project to project-template v0.212.0: `.template/Test-NestedCalls.ps1` names each call or `new`
+  expression nested in another call's arguments in C# files, and `/review-plan-diff` runs it on a change's C# files;
+  `build/dod.ps1` checks a library's README layout and takes `-SkipCoverage`; `build/Update-Baseline.ps1` replaces
+  an earlier baseline entry file that no release published; `.github/workflows/raise-baseline.yml` keeps the whole
+  history; `/ship-plan` files a plan's follow-ups only once the plan has landed; `/run-issues` recommends a pull
+  request whose plan names in its Goal each failed run it fixes; `/run-issues` and `/address-feedback` check a
+  review finding's claim about a command only with a command the repository itself defines or carries; the
+  template's `.mjs` scripts carry its copyright and license lines; `/best-practices` suggests `FsCheck.Xunit.v3` for
+  property tests in an xUnit v3 project; the plan format, `/plan-issue`, `/replan-step`, `/review-plan-diff` and
+  `/triage-issues` cover more cases; and `/plan-fable` and `/replan-fable` work from a session on any model.
+  ([ADR-0909](docs/decisions/project-template/0909-a-session-on-any-model-starts-plan-fable-which-hands-the-planning-to-a-subagent-on-fable.md),
+  [ADR-0910](docs/decisions/project-template/0910-the-templates-javascript-modules-carry-the-templates-copyright-and-license.md),
+  [ADR-0911](docs/decisions/project-template/0911-property-tests-use-the-fscheck-package-for-the-projects-xunit-version.md),
+  [ADR-0912](docs/decisions/project-template/0912-a-pull-request-whose-plan-fixes-the-failed-runs-lands-while-the-line-is-stopped.md))
+- Updated the project to project-template v0.213.1: the package's release notes link `CHANGELOG.md` and the
+  `changelog.d` entries no release section holds yet, each only where it exists; `build/Update-Baseline.ps1` and
+  `.template/Test-Readme.ps1` read a project's `IsPackable` through MSBuild; `build/Update-PublicApi.ps1` exits 0
+  when every project builds, 2 when lines need a hand edit and 1 when a build fails, and adds the `*REMOVED*` line
+  of each shipped entry an experimental ID replaces; `.template/Publish-Release.ps1` starts the publishing workflow
+  again after a failed dispatch; the CI runs no second README layout check, since `build/dod.ps1` runs it; the code
+  review checks out the default branch with its tags; an issue that waits on an event no issue tracks opens with a
+  `Waits on` callout; and the plan format and the `/plan-issue`, `/replan-step`, `/review-plan-diff`, `/ship-plan`,
+  `/run-issues` and `/run-feedback` commands cover more cases.
+  ([ADR-0913](docs/decisions/project-template/0913-a-new-projects-landing-section-starts-with-merge-auto.md),
+  [ADR-0914](docs/decisions/project-template/0914-an-issue-that-waits-on-an-event-no-issue-tracks-opens-with-a-waits-on-callout.md),
+  [ADR-0917](docs/decisions/project-template/0917-the-default-branch-check-reads-workflow-triggers-without-a-package.md),
+  [ADR-0918](docs/decisions/project-template/0918-the-default-branch-check-prints-its-state-and-one-line-per-finding.md),
+  [ADR-0919](docs/decisions/project-template/0919-a-default-branch-check-that-cant-run-stops-the-line.md))
+
 ## [2.2.0] - 2026-12-15
 
 ### Added
@@ -264,7 +298,8 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 - Initial release: `IPasswordGenerator`, its implementation `PasswordGenerator`, `PasswordGeneratorOptions` and the `AddPasswordGenerator` registration, for .NET Standard 2.1.
 
-[Unreleased]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.2.1...HEAD
+[2.2.1]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.5...v2.2.0
 [2.1.5]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.4...v2.1.5
 [2.1.4]: https://github.com/NCodeGroup/PasswordGenerator/compare/v2.1.3...v2.1.4

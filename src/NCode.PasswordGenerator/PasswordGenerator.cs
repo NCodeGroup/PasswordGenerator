@@ -17,6 +17,7 @@ namespace NCode.PasswordGenerator;
 /// Enumerating a generator yields a finite sequence: <see cref="PasswordGeneratorOptions.MaxEnumerations"/> passwords,
 /// 100 unless the default options set another number, each generated with the default options.
 /// </remarks>
+/// <seealso href="/guides/generate-a-password/"/>
 public interface IPasswordGenerator : IEnumerable<string>
 {
     /// <summary>
@@ -106,6 +107,7 @@ public interface IPasswordGenerator : IEnumerable<string>
 /// <summary>
 /// Provides a default implementation of the <see cref="IPasswordGenerator"/> interface.
 /// </summary>
+/// <seealso href="/guides/generate-a-password/"/>
 public class PasswordGenerator : IPasswordGenerator
 {
     /// <summary>

@@ -7,6 +7,7 @@ namespace NCode.PasswordGenerator;
 /// Provides the built-in password profiles: named sets of <see cref="PasswordGeneratorOptions"/> values that follow
 /// OWASP ASVS 5.0, NIST SP 800-63B-4 and PCI DSS 4.0.
 /// </summary>
+/// <seealso href="/reference/profiles/"/>
 public static class PasswordProfiles
 {
     /// <summary>

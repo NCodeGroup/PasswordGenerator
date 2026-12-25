@@ -6,6 +6,7 @@
   "package": { "id": "NCode.PasswordGenerator", "bestPractices": "17267" },
   "repository": { "url": "https://github.com/NCodeGroup/PasswordGenerator", "branch": "main" },
   "site": { "url": "https://passwordgenerator.ncode.io" },
+  "apiReference": { "projects": ["src/NCode.PasswordGenerator/NCode.PasswordGenerator.csproj"] },
   "sidebar": [
     { "label": "Start", "items": [{ "slug": "index", "label": "Overview" }, "start/quick-start"] },
     { "label": "Concepts", "items": [{ "autogenerate": { "directory": "concepts" } }] },

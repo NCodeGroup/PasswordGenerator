@@ -9,6 +9,7 @@ namespace NCode.PasswordGenerator;
 /// Creates the <see cref="PasswordGeneratorOptions"/> of a password profile by name. The profiles are the built-in
 /// profiles of <see cref="PasswordProfiles"/> and the profiles that were added from configuration.
 /// </summary>
+/// <seealso href="/guides/use-a-profile/"/>
 public interface IPasswordProfileProvider
 {
     /// <summary>

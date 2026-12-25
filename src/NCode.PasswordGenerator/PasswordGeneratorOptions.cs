@@ -10,6 +10,7 @@ namespace NCode.PasswordGenerator;
 /// <summary>
 /// Contains the various rules and options for password generation.
 /// </summary>
+/// <seealso href="/reference/options/"/>
 public class PasswordGeneratorOptions
 {
     private const int DefaultMaxEnumerations = 100;

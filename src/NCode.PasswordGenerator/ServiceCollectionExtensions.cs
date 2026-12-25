@@ -11,6 +11,7 @@ namespace NCode.PasswordGenerator;
 /// <summary>
 /// Provides extension methods for adding <see cref="IPasswordGenerator"/> to the DI container.
 /// </summary>
+/// <seealso href="/guides/use-dependency-injection/"/>
 public static class ServiceCollectionExtensions
 {
     /// <summary>
